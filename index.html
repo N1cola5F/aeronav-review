@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Introduction à la Navigation Aérienne (AV 7001) — 双语学术复习平台</title>
+  <title>Introduction to Air Navigation (AV 7001) — English Exam &amp; Bilingual Review Platform</title>
   <link rel="preconnect" href="https://fonts.googleapis.cn" />
   <link href="https://fonts.googleapis.cn/css2?family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="vendor/katex/katex.min.css" />
@@ -19,25 +19,25 @@
       <button class="mobile-menu-btn" id="btn-mobile-menu" aria-label="Menu">☰</button>
       <div class="brand-icon">✈</div>
       <div>
-        <div class="brand-title">Introduction à la Navigation Aérienne</div>
-        <span class="brand-meta">AV 7001 · Beihang–ENAC · 6 Séances + 9 Labs Interactifs</span>
+        <div class="brand-title">Introduction to Air Navigation</div>
+        <span class="brand-meta">AV 7001 · Beihang–ENAC · English Exam Edition · 6 Lectures + 4 TDs + 9 Interactive Labs</span>
       </div>
     </div>
 
     <div class="header-search">
       <span class="search-icon">⌕</span>
-      <input type="text" id="global-search" placeholder="Rechercher terme, formule, lab... / 搜索术语或公式" autocomplete="off" />
+      <input type="text" id="global-search" placeholder="Search term, formula, TD, LFMT, lab..." autocomplete="off" />
       <div class="search-results-dropdown" id="search-dropdown"></div>
     </div>
 
     <div class="header-actions">
-      <button class="pill-btn bilingual-active" id="btn-bilingual" title="Basculer le mode bilingue FR/ZH (Touche B)">
-        🇫🇷+🇨🇳 中法对照：开 <span class="kbd-hint">B</span>
+      <button class="pill-btn bilingual-active" id="btn-bilingual" title="Toggle EN/CN Bilingual Mode (Key B)">
+        🇬🇧+🇨🇳 EN/CN Bilingual: ON <span class="kbd-hint">B</span>
       </button>
-      <button class="pill-btn" id="btn-formulas" title="Les 10 formules du cours (Touche F)">
-        ∑ 10 Formules <span class="kbd-hint">F</span>
+      <button class="pill-btn" id="btn-formulas" title="Open 10 Master Formulas (Key F)">
+        ∑ 10 Formulas <span class="kbd-hint">F</span>
       </button>
-      <button class="pill-btn" id="btn-theme" title="Changer de thème">
+      <button class="pill-btn" id="btn-theme" title="Switch Theme">
         🌙 Night EFIS
       </button>
     </div>
@@ -52,44 +52,52 @@
     <aside class="left-sidebar" id="left-sidebar">
       <div class="progress-card">
         <div class="progress-header">
-          <span>Progression · 复习进度</span>
-          <span class="num-tabular" id="progress-text">0/7 (0%)</span>
+          <span>Study Progress · 复习进度</span>
+          <span class="num-tabular" id="progress-text">0/9 (0%)</span>
         </div>
         <div class="progress-track">
           <div class="progress-fill" id="progress-fill"></div>
         </div>
       </div>
 
-      <div class="nav-group-label">Blocs Thématiques · 知识大块</div>
+      <div class="nav-group-label">Core Syllabus · 课程六大模块</div>
       <a class="nav-link active" href="#mod-1">
         <span class="nav-badge">01</span>
-        <span>Fondamentaux &amp; 3D<span class="nav-sub-zh">基础概念、空域与运动学 (S1)</span></span>
+        <span>Fundamentals &amp; Airspace<span class="nav-sub-zh">基础概念、空域与三维运动学 (S1)</span></span>
       </a>
       <a class="nav-link" href="#mod-2">
         <span class="nav-badge">02</span>
-        <span>Terre, WGS-84 &amp; UTC<span class="nav-sub-zh">地球模型、大圆距离与时间 (S2/S4)</span></span>
+        <span>Earth, WGS-84 &amp; UTC<span class="nav-sub-zh">地球模型、大圆距离与时间 (S2/S4)</span></span>
       </a>
       <a class="nav-link" href="#mod-3">
         <span class="nav-badge">03</span>
-        <span>3 Nords, ADF &amp; VOR<span class="nav-sub-zh">三北换算链与无线电方位 (S2/S3)</span></span>
+        <span>3 Norths, ADF &amp; VOR<span class="nav-sub-zh">三北换算链与无线电方位 (S2/S3)</span></span>
       </a>
       <a class="nav-link" href="#mod-4">
         <span class="nav-badge">04</span>
-        <span>Triangle des Vitesses<span class="nav-sub-zh">速度三角形、风偏与航位推算 (S4)</span></span>
+        <span>Wind Triangle &amp; DR<span class="nav-sub-zh">速度三角形、风偏与航位推算 (S4)</span></span>
       </a>
       <a class="nav-link" href="#mod-5">
         <span class="nav-badge">05</span>
-        <span>Cartes &amp; Vol IFR<span class="nav-sub-zh">地图投影、真实航图与 IFR (S5)</span></span>
+        <span>Charts, DME &amp; IFR<span class="nav-sub-zh">地图投影、真实航图与 IFR (S5)</span></span>
       </a>
       <a class="nav-link" href="#mod-6">
         <span class="nav-badge">06</span>
-        <span>VNAV &amp; Intégration A→B<span class="nav-sub-zh">气压高度、3°规则与七问简令 (S6)</span></span>
+        <span>VNAV &amp; Point A→B Brief<span class="nav-sub-zh">气压高度、3°规则与七问简令 (S6)</span></span>
       </a>
 
-      <div class="nav-group-label">Révision Active · 考前冲刺</div>
+      <div class="nav-group-label">Exam Focus · TD 与专题冲刺</div>
+      <a class="nav-link" href="#mod-exam-td">
+        <span class="nav-badge">TD</span>
+        <span>Exam Priorities &amp; TD 1–4<span class="nav-sub-zh">考试题型拆解、重点分级与TD精讲</span></span>
+      </a>
+      <a class="nav-link" href="#mod-lfmt">
+        <span class="nav-badge">11-1</span>
+        <span>LFMT 11-1 Plate Deep Dive<span class="nav-sub-zh">蒙彼利埃 ILS/LOC 30R 图全解</span></span>
+      </a>
       <a class="nav-link" href="#mod-revision">
         <span class="nav-badge">★</span>
-        <span>Pièges, Lexique &amp; Quiz<span class="nav-sub-zh">12易错点、三语词表与18题自测</span></span>
+        <span>24 QCM, Traps &amp; Glossary<span class="nav-sub-zh">12易错点、英中词表与24题全真自测</span></span>
       </a>
     </aside>
 
@@ -99,69 +107,69 @@
       <!-- HERO BANNER -->
       <section class="hero-banner">
         <div class="hero-inner">
-          <div class="hero-kicker">Cours d'Ingénierie Aéronautique · Beihang–ENAC · Franck Dubarry</div>
-          <h1>Introduction à la Navigation Aérienne</h1>
+          <div class="hero-kicker">Aeronautical Engineering · Beihang–ENAC · Franck Dubarry · English Exam Mode</div>
+          <h1>Introduction to Air Navigation</h1>
           <p class="hero-sub">
-            « La navigation ne consiste pas seulement à savoir où l'on est ; c'est la certitude absolue de savoir où l'on doit aller et comment y arriver en toute sécurité. »
+            "Navigation is not only knowing where you are; it is the absolute certainty of knowing where you must go and how to get there safely."
           </p>
           <div class="zh zh-pane">
-            《空中导航导论》全学期（第 1–6 讲 + 4 份复习指南）互动双语复习站。核心知识点均保留课件<strong>法语原文</strong>，公式由 \(\LaTeX\) 引擎排版渲染；点击右上角按钮或按 <kbd>B</kbd> 键即可一键开启/关闭<strong>中法双语对照</strong>；按 <kbd>F</kbd> 键随时调出全课十大公式。
+            <strong>全英文期末考试专项升级版：</strong>依据任课教师对试卷结构的最新说明（<strong>Part 1 少数英文 QCM + Part 2 核心综合大题</strong>），全站核心术语、公式、图例、9 个交互实验室与自测题库均已切换为<strong>标准航空英文 + 中文对照</strong>，并新增 <strong>TD 1–4 考前重点与精讲（Module 07）</strong> 及去笔记复原版 <strong>LFMT 11-1 仪表进近图全解析专题（Module 08）</strong>。按 <kbd>B</kbd> 键切换中文对照，按 <kbd>F</kbd> 键调出十大核心公式。
           </div>
           <div class="hero-stats">
-            <span class="hero-stat-pill">6 Séances · 190 Slides</span>
-            <span class="hero-stat-pill">9 Simulateurs Interactifs</span>
-            <span class="hero-stat-pill">7 Vraies Cartes &amp; Instruments</span>
-            <span class="hero-stat-pill">18 Questions Quiz Bilingues</span>
+            <span class="hero-stat-pill">6 Lectures + 4 TDs</span>
+            <span class="hero-stat-pill">9 Interactive Simulators</span>
+            <span class="hero-stat-pill">LFMT 11-1 Clean Plate Decoder</span>
+            <span class="hero-stat-pill">24 English Exam QCMs</span>
           </div>
         </div>
       </section>
 
       <!-- ==================================================================
-           MODULE 1 · FONDAMENTAUX, UNITÉS, ESPACE AÉRIEN & LNAV/VNAV
+           MODULE 1 · FUNDAMENTALS, UNITS, AIRSPACE & LNAV/VNAV
            ================================================================== -->
       <section class="module-section" id="mod-1">
         <div class="module-header">
           <div>
-            <div class="module-kicker">Module 01 · Classe 1</div>
-            <h2>Fondamentaux, Unités &amp; Cinématique 3D <span class="zh zh-inline">基础概念、空域与三维运动学</span></h2>
+            <div class="module-kicker">Module 01 · Class 1 &amp; TD 1</div>
+            <h2>Fundamentals, Units &amp; 3D Kinematics <span class="zh zh-inline">基础概念、空域与三维运动学</span></h2>
           </div>
-          <button class="master-toggle" data-master="mod-1">○ Marquer maîtrisé</button>
+          <button class="master-toggle" data-master="mod-1">○ Mark Mastered</button>
         </div>
 
         <div class="card">
-          <h3><span class="tag">S1</span> Spécificité 3D, 5 Questions &amp; 6 Paramètres <span class="zh zh-inline">三维流体本质、五大问题与六大参数</span></h3>
+          <h3><span class="tag">S1</span> 3D Air Mass Motion, 6 Navigation Questions &amp; 6 Parameters <span class="zh zh-inline">三维流体本质、六大问题与六大参数</span></h3>
           <div class="axiom-box">
-            <div class="axiom-fr">« L'avion évolue dans une masse d'air en mouvement tridimensionnelle — l'arrêt est impossible et le vent modifie directement la trajectoire. »</div>
+            <div class="axiom-fr">"An aircraft evolves inside a moving 3D air mass — stopping in mid-air is impossible and wind directly adds to aircraft motion."</div>
             <div class="zh zh-pane">与二维受约束的陆地导航不同，航空器在三维运动气团中持续高速飞行：<strong>绝不能停住</strong>，且风矢量会直接叠加在飞机运动上。</div>
           </div>
 
           <div class="grid-2">
             <div class="mini-box">
-              <strong>Les 5 Questions Fondamentales</strong><span class="zh zh-inline">导航 5 大核心问题</span>
+              <strong>The Key Navigation Questions</strong> <span class="zh zh-inline">导航核心问题</span>
               <ol style="margin:8px 0 0;padding-left:18px;font-size:0.9rem;">
-                <li><strong>Where am I?</strong> (Où suis-je ?) <span class="zh zh-inline">我在哪里？</span></li>
-                <li><strong>Where do I want to go?</strong> (Où veux-je aller ?) <span class="zh zh-inline">去哪里？</span></li>
-                <li><strong>How do I get there?</strong> (Comment y aller ?) <span class="zh zh-inline">怎么去？</span></li>
-                <li><strong>How long will it take?</strong> (Combien de temps ?) <span class="zh zh-inline">飞多久？</span></li>
-                <li><strong>At what altitude should I fly?</strong> (À quelle altitude ?) <span class="zh zh-inline">飞多高？</span></li>
+                <li><strong>Where am I?</strong> → Position \((\varphi, \lambda)\) <span class="zh zh-inline">我在哪里？</span></li>
+                <li><strong>Where do I want to go?</strong> → Destination <span class="zh zh-inline">去哪里？</span></li>
+                <li><strong>How do I get there?</strong> → Track / Heading &amp; Distance <span class="zh zh-inline">怎么去？</span></li>
+                <li><strong>How long will it take?</strong> → Speed &amp; Time (EET / ETA) <span class="zh zh-inline">飞多久？</span></li>
+                <li><strong>At what altitude should I fly?</strong> → Altitude / FL <span class="zh zh-inline">飞多高？</span></li>
               </ol>
             </div>
             <div class="mini-box">
-              <strong>Les 6 Paramètres Majeurs</strong><span class="zh zh-inline">连续求解的 6 大参数</span>
+              <strong>The 6 Continuous Parameters</strong> <span class="zh zh-inline">连续求解的 6 大参数</span>
               <ul style="margin:8px 0 0;padding-left:18px;font-size:0.9rem;">
                 <li><strong>Position</strong> (\(\varphi, \lambda\)) <span class="zh zh-inline">地理位置</span></li>
-                <li><strong>Direction</strong> (Cap / Route) <span class="zh zh-inline">航向 / 航迹</span></li>
-                <li><strong>Distance</strong> (\(d\) en NM) <span class="zh zh-inline">距离（海里）</span></li>
-                <li><strong>Vitesse</strong> (IAS / TAS / GS en kt) <span class="zh zh-inline">空速 / 地速（节）</span></li>
-                <li><strong>Temps</strong> (UTC / ETE / ETA) <span class="zh zh-inline">时间（协调世界时）</span></li>
-                <li><strong>Altitude</strong> (\(Z\) / FL en ft) <span class="zh zh-inline">高度 / 高度层（英尺）</span></li>
+                <li><strong>Direction</strong> (Heading / Track) <span class="zh zh-inline">航向 / 航迹</span></li>
+                <li><strong>Distance</strong> (\(d\) in NM) <span class="zh zh-inline">距离（海里）</span></li>
+                <li><strong>Speed</strong> (IAS / TAS / GS in kt) <span class="zh zh-inline">空速 / 地速（节）</span></li>
+                <li><strong>Time</strong> (UTC / ETE / ETA) <span class="zh zh-inline">时间（协调世界时）</span></li>
+                <li><strong>Altitude</strong> (\(Z\) / FL in ft) <span class="zh zh-inline">高度 / 高度层（英尺）</span></li>
               </ul>
             </div>
           </div>
         </div>
 
         <div class="card">
-          <h3><span class="tag tag-amber">RÈGLE D'OR</span> Hiérarchie des Tâches &amp; Découplage LNAV / VNAV <span class="zh zh-inline">任务优先级与三维轨迹解耦</span></h3>
+          <h3><span class="tag tag-amber">GOLDEN RULE</span> Task Priority Hierarchy &amp; LNAV / VNAV Decoupling <span class="zh zh-inline">任务优先级与三维轨迹解耦</span></h3>
           <div class="formula-strip">
             <div class="formula-pill">
               <span class="f-label">Operational Hierarchy</span>
@@ -169,28 +177,28 @@
               <div class="zh f-zh">第一操纵（姿态/速度）\(\rightarrow\) 第二导航（3D轨迹）\(\rightarrow\) 第三通信（ATC）</div>
             </div>
             <div class="formula-pill">
-              <span class="f-label">Trajectoire 3D</span>
+              <span class="f-label">3D Trajectory</span>
               \[\text{Position}(t) = \big[\,\varphi(t),\;\lambda(t),\;Z(t)\,\big]\]
               <div class="zh f-zh">水平导航 LNAV \((X,Y \cdot \text{ND})\) + 垂直导航 VNAV \((Z,t \cdot \text{PFD})\)</div>
             </div>
           </div>
           <div class="trap-box danger">
-            <div class="trap-label">Axiome de Sécurité · 安全公理与误入 IMC 案例</div>
-            <div>« Si l'avion n'est pas contrôlé (Aviate), la navigation n'a plus aucun sens. » — Pilote VFR face aux IMC en montagne : demi-tour immédiat à 180° (désorientation spatiale vestibulaire moyenne : <strong>178 secondes</strong>).</div>
+            <div class="trap-label">Safety Axiom · 安全公理与误入 IMC 案例</div>
+            <div>"If the aircraft is not controlled (Aviate), navigation loses all meaning." — VFR pilot inadvertently entering IMC near terrain: execute an immediate 180° turn (mean vestibular spatial disorientation survival time: <strong>178 seconds</strong>).</div>
             <div class="zh zh-pane">如果飞机失去操纵，导航就彻底失去意义。仅具 VFR 资质的飞行员遇恶劣天气（IMC）唯一正确决策是立即 180° 返航，否则失去目视参照后平均仅约 178 秒即引发致命空间定向障碍。</div>
           </div>
 
           <div class="table-wrap">
             <table>
               <thead>
-                <tr><th>Critère</th><th>VFR (Visual Flight Rules)</th><th>IFR (Instrument Flight Rules)</th><th>Dead Reckoning (À l'estime)</th></tr>
+                <tr><th>Criterion</th><th>VFR (Visual Flight Rules)</th><th>IFR (Instrument Flight Rules)</th><th>Dead Reckoning (DR)</th></tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>Principe</strong><div class="zh zh-sub">核心原理</div></td>
-                  <td>Repères visuels + carte ; visibilité \(\gt 5\,\text{km}\), hors nuages.<div class="zh zh-sub">目视地标+航图，好天气、云外飞行</div></td>
-                  <td>Instruments (PFD/ND/FMS) + procédures ; toutes conditions météo, ATC obligatoire.<div class="zh zh-sub">全天候靠仪表与程序，全程强制 ATC 管制</div></td>
-                  <td>Estimer la position sans signal externe : Position connue + Cap + Vitesse + Temps.<div class="zh zh-sub">无外部信号时按已知起点+航向+速度+时间推算</div></td>
+                  <td><strong>Principle</strong><div class="zh zh-sub">核心原理</div></td>
+                  <td>Visual landmarks + chart; VMC visibility &gt; 5 km, clear of clouds.<div class="zh zh-sub">目视地标+航图，好天气、云外飞行</div></td>
+                  <td>Flight instruments (PFD/ND/FMS) + published procedures; all weather, mandatory ATC.<div class="zh zh-sub">全天候靠仪表与程序，全程强制 ATC 管制</div></td>
+                  <td>Estimate position without external signals: Known fix + Heading + Speed + Time.<div class="zh zh-sub">无外部信号时按已知起点+航向+速度+时间推算</div></td>
                 </tr>
               </tbody>
             </table>
@@ -202,15 +210,15 @@
           <div class="lab-header">
             <div class="lab-title-group">
               <span class="lab-badge">LAB 01</span>
-              <h4>Unités Aéronautiques (ft / NM / kt) &amp; Classes d'Espace Aérien A–G</h4>
+              <h4>Aeronautical Units (ft / NM / kt) &amp; ICAO Airspace Classes A–G</h4>
             </div>
             <div class="preset-bar">
-              <button class="preset-btn anim-toggle" data-anim-toggle="lab1" title="Pause / Lecture animation">⏸ Animation</button>
+              <button class="preset-btn anim-toggle" data-anim-toggle="lab1" title="Pause / Play animation">⏸ Animation</button>
             </div>
           </div>
           <div class="lab-body">
             <div class="lab-visual" style="padding:18px;align-items:stretch;justify-content:flex-start;">
-              <div style="color:#E2B857;font-size:0.78rem;letter-spacing:0.06em;margin-bottom:8px;font-weight:600;">CLASSES D'ESPACE AÉRIEN (A → G : niveau de contrôle ATC décroissant)</div>
+              <div style="color:#E2B857;font-size:0.78rem;letter-spacing:0.06em;margin-bottom:8px;font-weight:600;">AIRSPACE CLASSES (A → G: Decreasing ATC Control Level)</div>
               <svg id="svg-airspace" viewBox="0 0 500 260" style="width:100%;height:auto;border-radius:8px;background:#040C1A;">
                 <defs>
                   <filter id="airspace-glow" x="-15%" y="-15%" width="130%" height="130%">
@@ -221,52 +229,52 @@
                 <!-- Left vertical altitude ruler -->
                 <line x1="68" y1="14" x2="68" y2="232" stroke="#475569" stroke-width="1"/>
                 <text x="63" y="42" text-anchor="end" fill="#94A3B8" font-family="'Times New Roman', serif" font-size="10">FL 180</text>
-                <text x="63" y="84" text-anchor="end" fill="#94A3B8" font-family="'Times New Roman', serif" font-size="10">10 000 ft</text>
-                <text x="63" y="132" text-anchor="end" fill="#94A3B8" font-family="'Times New Roman', serif" font-size="10">4 000 ft</text>
-                <text x="63" y="162" text-anchor="end" fill="#94A3B8" font-family="'Times New Roman', serif" font-size="10">2 500 ft</text>
-                <text x="63" y="192" text-anchor="end" fill="#94A3B8" font-family="'Times New Roman', serif" font-size="10">1 200 ft</text>
-                <text x="63" y="230" text-anchor="end" fill="#94A3B8" font-family="'Times New Roman', serif" font-size="10">SOL</text>
+                <text x="63" y="84" text-anchor="end" fill="#94A3B8" font-family="'Times New Roman', serif" font-size="10">10,000 ft</text>
+                <text x="63" y="132" text-anchor="end" fill="#94A3B8" font-family="'Times New Roman', serif" font-size="10">4,000 ft</text>
+                <text x="63" y="162" text-anchor="end" fill="#94A3B8" font-family="'Times New Roman', serif" font-size="10">2,500 ft</text>
+                <text x="63" y="192" text-anchor="end" fill="#94A3B8" font-family="'Times New Roman', serif" font-size="10">1,200 ft</text>
+                <text x="63" y="230" text-anchor="end" fill="#94A3B8" font-family="'Times New Roman', serif" font-size="10">SFC</text>
 
-                <!-- Class A: FL 180 and above (full width) -->
+                <!-- Class A: FL 180 and above -->
                 <rect class="airspace-pill" data-airspace="A" x="76" y="12" width="412" height="36" rx="4" fill="#C81E4B" fill-opacity="0.32" stroke="#FB7185" stroke-width="1.5"/>
-                <text x="282" y="23" text-anchor="middle" fill="#FDA4AF" font-family="'Times New Roman', serif" font-size="11" font-weight="bold">CLASSE A · FL 180 et au-dessus (IFR uniquement)</text>
+                <text x="282" y="23" text-anchor="middle" fill="#FDA4AF" font-family="'Times New Roman', serif" font-size="11" font-weight="bold">CLASS A · FL 180 and above (IFR only)</text>
 
-                <!-- Class E: Controlled airspace around B/C/D from 1 200 ft AGL up to FL 180 -->
+                <!-- Class E: Controlled airspace around B/C/D -->
                 <path class="airspace-pill" data-airspace="E" d="M 76,54 L 488,54 L 488,104 L 414,104 L 414,162 L 488,162 L 488,190 L 348,190 L 348,160 L 296,160 L 296,190 L 268,190 L 268,128 L 194,128 L 194,190 L 160,190 L 160,80 L 90,80 L 90,190 L 76,190 Z" fill="#1F5FA8" fill-opacity="0.18" stroke="#60A5FA" stroke-dasharray="5,4" stroke-width="1.3"/>
-                <text x="282" y="67" text-anchor="middle" fill="#93C5FD" font-family="'Times New Roman', serif" font-size="11" font-weight="bold">CLASSE E · Espace contrôlé (IFR clairance · jusqu'à FL 180)</text>
+                <text x="282" y="67" text-anchor="middle" fill="#93C5FD" font-family="'Times New Roman', serif" font-size="11" font-weight="bold">CLASS E · Controlled airspace (IFR clearance · up to FL 180)</text>
 
-                <!-- Class B: 3-tier inverted wedding cake reaching all the way to SOL -->
+                <!-- Class B -->
                 <polygon class="airspace-pill" data-airspace="B" points="86,82 178,82 178,118 162,118 162,158 148,158 148,232 116,232 116,158 102,158 102,118 86,118" fill="#1F5FA8" fill-opacity="0.52" stroke="#60A5FA" stroke-width="1.7"/>
                 <text x="132" y="96" text-anchor="middle" fill="#E0F2FE" font-family="'Times New Roman', serif" font-size="11" font-weight="bold">CL. B</text>
                 <text x="132" y="110" text-anchor="middle" fill="#BAE6FD" font-family="'Times New Roman', serif" font-size="9">SFC→10k</text>
 
-                <!-- Class C: 2-tier reaching SOL -->
+                <!-- Class C -->
                 <polygon class="airspace-pill" data-airspace="C" points="196,128 270,128 270,164 252,164 252,232 214,232 214,164 196,164" fill="#6D4AFF" fill-opacity="0.46" stroke="#C4B5FD" stroke-width="1.7"/>
                 <text x="233" y="142" text-anchor="middle" fill="#EDE9FE" font-family="'Times New Roman', serif" font-size="11" font-weight="bold">CL. C</text>
                 <text x="233" y="156" text-anchor="middle" fill="#DDD6FE" font-family="'Times New Roman', serif" font-size="9">SFC→4k</text>
 
-                <!-- Class D: Cylinder reaching SOL -->
+                <!-- Class D -->
                 <rect class="airspace-pill" data-airspace="D" x="296" y="160" width="52" height="72" rx="3" fill="#0F766E" fill-opacity="0.52" stroke="#5EEAD4" stroke-width="1.7"/>
                 <text x="322" y="176" text-anchor="middle" fill="#CCFBF1" font-family="'Times New Roman', serif" font-size="11" font-weight="bold">CL. D</text>
-                <text x="322" y="190" text-anchor="middle" fill="#99F6E4" font-family="'Times New Roman', serif" font-size="9">2 500</text>
+                <text x="322" y="190" text-anchor="middle" fill="#99F6E4" font-family="'Times New Roman', serif" font-size="9">2,500</text>
 
-                <!-- Class F: Advisory corridor on the right -->
+                <!-- Class F -->
                 <rect class="airspace-pill" data-airspace="F" x="414" y="104" width="74" height="58" rx="5" fill="#B8892B" fill-opacity="0.40" stroke="#FBBF24" stroke-width="1.6"/>
                 <text x="451" y="119" text-anchor="middle" fill="#FEF3C7" font-family="'Times New Roman', serif" font-size="11" font-weight="bold">CL. F</text>
                 <text x="451" y="133" text-anchor="middle" fill="#FDE68A" font-family="'Times New Roman', serif" font-size="9">Advisory</text>
 
-                <!-- Class G: Surface uncontrolled ONLY in the gaps outside B, C, D -->
+                <!-- Class G -->
                 <path class="airspace-pill" data-airspace="G" d="M 76,190 L 116,190 L 116,232 L 76,232 Z M 148,190 L 214,190 L 214,232 L 148,232 Z M 252,190 L 296,190 L 296,232 L 252,232 Z M 348,190 L 488,190 L 488,232 L 348,232 Z" fill="#1B7A5A" fill-opacity="0.34" stroke="#34D399" stroke-width="1.2"/>
-                <text x="418" y="205" text-anchor="middle" fill="#A7F3D0" font-family="'Times New Roman', serif" font-size="10.5" font-weight="bold">CL. G (Non contrôlé)</text>
+                <text x="418" y="205" text-anchor="middle" fill="#A7F3D0" font-family="'Times New Roman', serif" font-size="10.5" font-weight="bold">CL. G (Uncontrolled)</text>
 
-                <!-- Ground & Airport Runway Markers under B, C, D -->
+                <!-- Ground & Airport Runway Markers -->
                 <rect x="76" y="232" width="412" height="20" fill="#1E293B"/>
                 <rect x="122" y="230" width="20" height="4" fill="#E2E8F0"/>
                 <rect x="223" y="230" width="20" height="4" fill="#E2E8F0"/>
                 <rect x="312" y="230" width="20" height="4" fill="#E2E8F0"/>
-                <text x="282" y="246" text-anchor="middle" fill="#94A3B8" font-family="'Times New Roman', serif" font-size="10">SURFACE / SOL · Cliquez sur une zone (A–G)</text>
+                <text x="282" y="246" text-anchor="middle" fill="#94A3B8" font-family="'Times New Roman', serif" font-size="10">SURFACE / GND · Click any zone (A–G)</text>
 
-                <!-- Animated cruising aircraft marker moved dynamically by initLab1 -->
+                <!-- Animated aircraft marker -->
                 <g id="airspace-ac-marker" transform="translate(282, 40)">
                   <circle r="6.5" fill="#FBBF24" fill-opacity="0.22" stroke="#FBBF24" stroke-width="1.2"/>
                   <polygon points="6,0 -3.6,-3.2 -1.8,0 -3.6,3.2" fill="#FBBF24"/>
@@ -285,14 +293,14 @@
             </div>
 
             <div class="lab-controls">
-              <div style="font-weight:700;font-size:0.95rem;">Convertisseur d'Unités Aéronautiques <span class="zh zh-inline">航空单位实时换算</span></div>
+              <div style="font-weight:700;font-size:0.95rem;">Aeronautical Unit Converter <span class="zh zh-inline">航空单位实时换算</span></div>
               <div class="control-row">
                 <label class="control-label"><span>Distance (\(1\,\text{NM} = 1'\text{ lat.}\))</span></label>
                 <input type="number" class="num-input" id="u-nm" value="560" min="0" step="10" />
                 <div class="num-tabular" style="font-size:0.84rem;color:var(--accent-primary);" id="u-nm-out">—</div>
               </div>
               <div class="control-row">
-                <label class="control-label"><span>Vitesse (\(1\,\text{kt} = 1\,\text{NM/h}\))</span></label>
+                <label class="control-label"><span>Speed (\(1\,\text{kt} = 1\,\text{NM/h}\))</span></label>
                 <input type="number" class="num-input" id="u-kt" value="240" min="1" step="10" />
                 <div class="num-tabular" style="font-size:0.84rem;color:var(--accent-primary);" id="u-kt-out">—</div>
               </div>
@@ -302,7 +310,7 @@
                 <div class="num-tabular" style="font-size:0.84rem;color:var(--accent-primary);" id="u-ft-out">—</div>
               </div>
               <div class="readout-cell ok">
-                <span class="r-lbl">Temps de vol sans vent (\(t = d / V\)) · 算例 1 校验 (560 NM / 240 kt)</span>
+                <span class="r-lbl">No-Wind Time (\(t = d / V\)) · Class 1 Verify (560 NM / 240 kt)</span>
                 <span class="r-val" id="u-time-out">2 h 20 min</span>
               </div>
             </div>
@@ -311,93 +319,93 @@
       </section>
 
       <!-- ==================================================================
-           MODULE 2 · LA TERRE, WGS-84, GÉOMÉTRIE SPHÉRIQUE & TEMPS UTC
+           MODULE 2 · EARTH MODELS, WGS-84, SPHERICAL GEOMETRY & UTC TIME
            ================================================================== -->
       <section class="module-section" id="mod-2">
         <div class="module-header">
           <div>
-            <div class="module-kicker">Module 02 · Classe 2 &amp; Classe 4 (Bloc 1)</div>
-            <h2>Modèles de la Terre, Distances &amp; Temps UTC <span class="zh zh-inline">地球参考系、球面距离与协调世界时</span></h2>
+            <div class="module-kicker">Module 02 · Class 2, Class 4 &amp; TD 1–2</div>
+            <h2>Earth Models, Distances &amp; UTC Time <span class="zh zh-inline">地球参考系、球面距离与协调世界时</span></h2>
           </div>
-          <button class="master-toggle" data-master="mod-2">○ Marquer maîtrisé</button>
+          <button class="master-toggle" data-master="mod-2">○ Mark Mastered</button>
         </div>
 
         <div class="card">
-          <h3><span class="tag">S2</span> Progression des Modèles de la Terre <span class="zh zh-inline">地球模型四级递进</span></h3>
+          <h3><span class="tag">S2</span> Four-Stage Progression of Earth Models <span class="zh zh-inline">地球模型四级递进</span></h3>
           <div class="grid-2">
             <div class="mini-box">
-              <strong>1. Sphère (Modèle idéal)</strong><span class="zh zh-inline">理想球体</span>
-              <div style="font-size:0.89rem;margin-top:4px;">Circonférence = \(40\,000\,\text{km}\). Deux angles (\(\varphi, \lambda\)) suffisent pour localiser tout point.</div>
+              <strong>1. Sphere (Ideal Model)</strong> <span class="zh zh-inline">理想球体</span>
+              <div style="font-size:0.89rem;margin-top:4px;">Circumference \(= 40\,000\,\text{km}\). Two angles (\(\varphi, \lambda\)) locate any point on Earth.</div>
               <div class="zh zh-sub">理想模型，仅凭经纬度即可定位，但忽略了两极略扁的事实。</div>
             </div>
             <div class="mini-box">
-              <strong>2. Géoïde (Niveau moyen)</strong><span class="zh zh-inline">大地水准面</span>
-              <div style="font-size:0.89rem;margin-top:4px;">Surface équipotentielle tenant compte des <strong>anomalies de gravité</strong> — physiquement réel mais irrégulier, non calculable par formule simple.</div>
+              <strong>2. Geoid (Mean Sea Level)</strong> <span class="zh zh-inline">大地水准面</span>
+              <div style="font-size:0.89rem;margin-top:4px;">Equipotential surface accounting for <strong>gravity anomalies</strong> — physically real, but irregular and unsuitable for closed formulas.</div>
               <div class="zh zh-sub">最接近物理真实海平面，但受重力不均影响曲面不规则，无法简单公式化。</div>
             </div>
             <div class="mini-box">
-              <strong>3. Ellipsoïde de révolution</strong><span class="zh zh-inline">旋转椭球体</span>
-              <div style="font-size:0.89rem;margin-top:4px;">« Meilleur ajustement » (<em>best fit</em>) : <em>sacrifie une part de réalité physique pour la calculabilité mathématique</em>.</div>
+              <strong>3. Ellipsoid of Revolution</strong> <span class="zh zh-inline">旋转椭球体</span>
+              <div style="font-size:0.89rem;margin-top:4px;">Mathematical <em>best fit</em>: trades physical irregularity for mathematical computability.</div>
               <div class="zh zh-sub">以部分物理真实性换取数学可计算性，用规则旋转椭球拟合大地水准面。</div>
             </div>
             <div class="mini-box" style="border-color:var(--accent-primary);">
-              <strong>4. WGS-84 (« Langue commune »)</strong><span class="zh zh-inline">全球统一基准</span>
+              <strong>4. WGS-84 ("Common Datum")</strong> <span class="zh zh-inline">全球统一基准</span>
               <div style="font-size:0.88rem;margin-top:4px;color:var(--accent-primary);">\(a = 6\,378\,137\,\text{m} \quad\cdot\quad f = \dfrac{a-b}{a} = \dfrac{1}{298.257223563}\)</div>
               <div class="zh zh-sub">参数固定的全球大地基准，所有 GPS/GNSS 与 FMS 均以此为唯一标准。</div>
             </div>
           </div>
 
           <div class="trap-box danger">
-            <div class="trap-label">Règle Vitale · 海里量距铁律</div>
-            <div>\(1\,\text{NM} = 1'\text{ d'arc de méridien} = 1.852\,\text{km}\) — mesuré EXCLUSIVEMENT sur un méridien (Grand Cercle). Sur un parallèle (Petit Cercle, sauf équateur) : \(1'\text{ de longitude} = \cos\varphi\,\text{NM}\) et \(D = \Delta\lambda^\circ \times 60 \times \cos\varphi\).</div>
+            <div class="trap-label">Vital Distance Rule · 海里量距铁律</div>
+            <div>\(1\,\text{NM} = 1'\text{ of meridian arc} = 1.852\,\text{km}\) — valid EXCLUSIVELY along meridians (Great Circles). Along a parallel (Small Circle, except Equator): \(1'\text{ lon} = \cos\varphi\,\text{NM}\) and \(D = \Delta\lambda^\circ \times 60 \times \cos\varphi\).</div>
             <div class="zh zh-pane">绝不能把经度差直接当海里！沿纬线东西向飞行，距离 \(=\) 经差(\(^\circ\)) \(\times 60 \times \cos(\text{纬度})\)。例如在 \(60^\circ\text{N}\) 上 \(1^\circ\) 经度仅为 \(30\,\text{NM}\)。</div>
           </div>
         </div>
 
-        <!-- INTERACTIVE LAB 2: EARTH GEOMETRY -->
+        <!-- INTERACTIVE LAB 2A: EARTH GEOMETRY -->
         <div class="lab-card" data-lab="2a">
           <div class="lab-header">
             <div class="lab-title-group">
               <span class="lab-badge">LAB 02A</span>
-              <h4>Simulateur Orthodromie vs Loxodromie &amp; Parallèle (\(\times\cos\varphi\))</h4>
+              <h4>Great Circle vs. Rhumb Line &amp; Parallel Scaling (\(\times\cos\varphi\))</h4>
             </div>
             <div class="preset-bar">
-              <button class="preset-btn" data-earth-preset="30.4,122.4">Cours 4 Réel (5 909 vs 6 235)</button>
+              <button class="preset-btn" data-earth-preset="30.4,122.4">Class 4 Case (5,909 vs 6,235)</button>
               <button class="preset-btn" data-earth-preset="30,120">30°N · 120°</button>
-              <button class="preset-btn" data-earth-preset="60,1">Piège 60°N (1° lon)</button>
-              <button class="preset-btn" data-earth-preset="0,120">Équateur (0°)</button>
-              <button class="preset-btn anim-toggle" data-anim-toggle="lab2a" title="Pause / Lecture">⏸</button>
+              <button class="preset-btn" data-earth-preset="60,1">60°N Trap (1° lon)</button>
+              <button class="preset-btn" data-earth-preset="0,120">Equator (0°)</button>
+              <button class="preset-btn anim-toggle" data-anim-toggle="lab2a" title="Pause / Play">⏸</button>
             </div>
           </div>
           <div class="lab-body">
             <div class="lab-visual">
               <canvas id="canvas-earth" width="520" height="340" data-interactive="drag"></canvas>
-              <div class="canvas-hint">Glisser sur le globe pour orienter la vue 3D · 拖拽旋转地球</div>
+              <div class="canvas-hint">Drag on the 3D globe to rotate view · 拖拽旋转地球</div>
             </div>
             <div class="lab-controls">
               <div class="control-row">
-                <div class="control-label"><span>Latitude \(\varphi\) (Parallèle)</span><span class="control-val" id="earth-lat-val">30° N</span></div>
+                <div class="control-label"><span>Latitude \(\varphi\) (Parallel)</span><span class="control-val" id="earth-lat-val">30° N</span></div>
                 <input type="range" id="earth-lat" min="0" max="75" value="30" step="0.1" />
               </div>
               <div class="control-row">
-                <div class="control-label"><span>Écart de longitude \(\Delta\lambda\)</span><span class="control-val" id="earth-dlon-val">120°</span></div>
+                <div class="control-label"><span>Longitude Difference \(\Delta\lambda\)</span><span class="control-val" id="earth-dlon-val">120°</span></div>
                 <input type="range" id="earth-dlon" min="1" max="180" value="120" step="0.1" />
               </div>
               <div class="readout-grid">
                 <div class="readout-cell ok">
-                  <span class="r-lbl">Orthodromie (Grand Cercle · 最短)</span>
-                  <span class="r-val" id="earth-ortho">5 909 NM</span>
+                  <span class="r-lbl">Great Circle (Shortest · 最短)</span>
+                  <span class="r-val" id="earth-ortho">5,831 NM</span>
                 </div>
                 <div class="readout-cell warn">
-                  <span class="r-lbl">Loxodromie (\(\Delta\lambda \times 60 \times \cos\varphi\))</span>
-                  <span class="r-val" id="earth-loxo">6 235 NM</span>
+                  <span class="r-lbl">Rhumb Line (\(\Delta\lambda \times 60 \times \cos\varphi\))</span>
+                  <span class="r-val" id="earth-loxo">6,235 NM</span>
                 </div>
                 <div class="readout-cell highlight">
-                  <span class="r-lbl">Écart gagné par l'orthodromie</span>
-                  <span class="r-val" id="earth-gain">326 NM</span>
+                  <span class="r-lbl">Distance Saved (GC Advantage)</span>
+                  <span class="r-val" id="earth-gain">405 NM</span>
                 </div>
                 <div class="readout-cell">
-                  <span class="r-lbl">Facteur d'échelle parallèle</span>
+                  <span class="r-lbl">Parallel Scale Factor</span>
                   <span class="r-val" id="earth-factor">1′ lon = 0.866 NM</span>
                 </div>
               </div>
@@ -411,13 +419,13 @@
           <div class="lab-header">
             <div class="lab-title-group">
               <span class="lab-badge">LAB 02B</span>
-              <h4>Gestion du Temps : Conversion UTC en 3 Étapes (\(15^\circ = 1\,\text{h} \cdot 1^\circ = 4\,\text{min}\))</h4>
+              <h4>Time Management: 3-Step UTC Conversion (\(15^\circ = 1\,\text{h} \cdot 1^\circ = 4\,\text{min}\))</h4>
             </div>
             <div class="preset-bar">
-              <button class="preset-btn" data-utc-preset="9,0,1,11,30,8">Paris Hiver (UTC+1) → Shanghai</button>
-              <button class="preset-btn" data-utc-preset="10,0,2,9,0,8">Paris Été (UTC+2) → Shanghai</button>
+              <button class="preset-btn" data-utc-preset="9,0,1,11,30,8">Paris Winter (UTC+1) → Shanghai</button>
+              <button class="preset-btn" data-utc-preset="10,0,2,9,0,8">Paris Summer (UTC+2) → Shanghai</button>
               <button class="preset-btn" data-utc-preset="9,0,0,0,33,1">Class 6 A→B (09:00 UTC)</button>
-              <button class="preset-btn anim-toggle" data-anim-toggle="lab2b" title="Pause / Lecture">⏸</button>
+              <button class="preset-btn anim-toggle" data-anim-toggle="lab2b" title="Pause / Play">⏸</button>
             </div>
           </div>
           <div class="lab-body" style="grid-template-columns:1fr;">
@@ -427,40 +435,40 @@
             <div class="lab-controls">
               <div class="grid-3">
                 <div class="mini-box">
-                  <strong style="font-size:0.86rem;">Départ Local &amp; Fuseau</strong>
+                  <strong style="font-size:0.86rem;">Dep Local Time &amp; Zone</strong>
                   <div class="control-input-row" style="margin-top:6px;">
-                    <input type="number" class="num-input" id="utc-dep-h" value="9" min="0" max="23" title="Heures" />
+                    <input type="number" class="num-input" id="utc-dep-h" value="9" min="0" max="23" title="Hours" />
                     <input type="number" class="num-input" id="utc-dep-m" value="0" min="0" max="59" title="Minutes" />
                   </div>
-                  <label class="control-label" style="margin-top:6px;"><span>Fuseau départ (UTC ±)</span></label>
+                  <label class="control-label" style="margin-top:6px;"><span>Dep Time Zone (UTC ±)</span></label>
                   <input type="number" class="num-input" id="utc-tz-dep" value="1" min="-12" max="14" />
                 </div>
                 <div class="mini-box">
-                  <strong style="font-size:0.86rem;">Temps de Vol (EET)</strong>
+                  <strong style="font-size:0.86rem;">Flight Time (EET)</strong>
                   <div class="control-input-row" style="margin-top:6px;">
-                    <input type="number" class="num-input" id="utc-eet-h" value="11" min="0" max="24" title="Heures" />
+                    <input type="number" class="num-input" id="utc-eet-h" value="11" min="0" max="24" title="Hours" />
                     <input type="number" class="num-input" id="utc-eet-m" value="30" min="0" max="59" title="Minutes" />
                   </div>
                   <div class="zh zh-sub" style="margin-top:6px;">地球自转 \(360^\circ / 24\,\text{h} \rightarrow\) 每 \(15^\circ\) 经度差 1 小时</div>
                 </div>
                 <div class="mini-box">
-                  <strong style="font-size:0.86rem;">Fuseau Arrivée (UTC ±)</strong>
+                  <strong style="font-size:0.86rem;">Arrival Time Zone (UTC ±)</strong>
                   <input type="number" class="num-input" id="utc-tz-arr" value="8" min="-12" max="14" style="margin-top:6px;" />
                   <div class="zh zh-sub" style="margin-top:6px;">注意冬夏令时：巴黎冬 UTC+1、夏 UTC+2</div>
                 </div>
               </div>
               <div class="grid-3" style="margin-top:4px;">
                 <div class="readout-cell">
-                  <span class="r-lbl">① Départ Local − Fuseau = Départ UTC</span>
+                  <span class="r-lbl">① Dep Local − Zone = Dep UTC</span>
                   <span class="r-val" id="utc-step1">08:00 UTC</span>
                 </div>
                 <div class="readout-cell highlight">
-                  <span class="r-lbl">② Départ UTC + EET = Arrivée UTC</span>
+                  <span class="r-lbl">② Dep UTC + EET = Arr UTC</span>
                   <span class="r-val" id="utc-step2">19:30 UTC</span>
                 </div>
                 <div class="readout-cell ok">
-                  <span class="r-lbl">③ Arrivée UTC + Fuseau = Heure Locale</span>
-                  <span class="r-val" id="utc-step3">03:30 (J+1) loc.</span>
+                  <span class="r-lbl">③ Arr UTC + Zone = Arr Local</span>
+                  <span class="r-val" id="utc-step3">03:30 (Day+1) loc.</span>
                 </div>
               </div>
             </div>
@@ -469,50 +477,50 @@
       </section>
 
       <!-- ==================================================================
-           MODULE 3 · TROIS NORDS, CHAÎNE DES CAPS, ADF / VOR / ND
+           MODULE 3 · THREE NORTHS, HEADING CHAIN, ADF / VOR / ND
            ================================================================== -->
       <section class="module-section" id="mod-3">
         <div class="module-header">
           <div>
-            <div class="module-kicker">Module 03 · Classe 2 (Partie 2) &amp; Classe 3</div>
-            <h2>Trois Nords, Chaîne des Caps &amp; Radio-Navigation <span class="zh zh-inline">三北换算链、相对方位与 VOR/ADF</span></h2>
+            <div class="module-kicker">Module 03 · Class 2 (Part 2), Class 3 &amp; TD 2</div>
+            <h2>Three Norths, Heading Chain &amp; Radio Navigation <span class="zh zh-inline">三北换算链、相对方位与 VOR/ADF</span></h2>
           </div>
-          <button class="master-toggle" data-master="mod-3">○ Marquer maîtrisé</button>
+          <button class="master-toggle" data-master="mod-3">○ Mark Mastered</button>
         </div>
 
         <div class="card">
-          <h3><span class="tag">S2–S3</span> De la Carte au Cockpit &amp; Changement de Repère <span class="zh zh-inline">核心换算链与坐标系变换</span></h3>
+          <h3><span class="tag">S2–S3</span> Chart to Cockpit &amp; Frame Transformation <span class="zh zh-inline">核心换算链与坐标系变换</span></h3>
           <div class="formula-strip">
             <div class="formula-pill">
-              <span class="f-label">Chaîne Carte → Cockpit</span>
-              \[R_m = R_v - D_m \quad|\quad C_m = R_m - X \quad|\quad C_c = C_m - d\]
-              <div class="zh f-zh">口诀：真\(\rightarrow\)磁「东减西加」，磁\(\rightarrow\)真「东加西减」；\(D_m\) 东(\(+\))西(\(-\))，\(X\) 右(\(+\))左(\(-\))</div>
+              <span class="f-label">Chart → Cockpit Chain</span>
+              \[\text{MT} = \text{TT} - \text{Var} \quad|\quad \text{MH} = \text{MT} - X \quad|\quad \text{CH} = \text{MH} - \text{Dev}\]
+              <div class="zh f-zh">口诀：真\(\rightarrow\)磁「东减西加」，磁\(\rightarrow\)真「东加西减」；Var 东(\(+\))西(\(-\))，\(X\) 右(\(+\))左(\(-\))</div>
             </div>
             <div class="formula-pill">
-              <span class="f-label">Body Frame → Monde (NED)</span>
-              \[\text{Relèvement} = \text{Cap} + \text{Gisement} \pmod{360^\circ}\]
+              <span class="f-label">Body Frame → NED World</span>
+              \[\text{QDM (Bearing)} = \text{HDG} + \text{RB} \pmod{360^\circ}\]
               <div class="zh f-zh">方位 \(=\) 航向 \(+\) 相对方位（\(\ge 360^\circ\) 减 \(360^\circ\)；\(\lt 0^\circ\) 加 \(360^\circ\)）</div>
             </div>
             <div class="formula-pill">
-              <span class="f-label">VOR Radiale (TO / FROM)</span>
-              \[\text{Radiale (FROM)} = \text{Relèvement (TO)} \pm 180^\circ\]
+              <span class="f-label">VOR Radial (TO / FROM)</span>
+              \[\text{Radial (FROM)} = \text{QDM (TO)} \pm 180^\circ\]
               <div class="zh f-zh">一条线两个方向：TO 向台（QDM），FROM 背台（径向线 QDR，磁参考）</div>
             </div>
           </div>
           <div class="grid-3">
             <div class="mini-box">
-              <strong>Gisement (ADF)</strong><span class="zh zh-inline">相对方位</span>
-              <div style="font-size:0.88rem;margin-top:4px;">Mesure DIRECTE dans le repère avion (000° devant, 090° droite, 180° derrière, 270° gauche). \(\lt 180^\circ = \text{droite}\), \(\gt 180^\circ = \text{gauche}\).</div>
+              <strong>Relative Bearing (ADF)</strong> <span class="zh zh-inline">相对方位</span>
+              <div style="font-size:0.88rem;margin-top:4px;">Direct aircraft-frame reading (000° ahead, 090° right, 180° behind, 270° left). \(\lt 180^\circ = \text{Right}\), \(\gt 180^\circ = \text{Left}\).</div>
               <div class="zh zh-sub">ADF 仪表直接读数（不是算出来的），以机头为 \(0^\circ\)。</div>
             </div>
             <div class="mini-box">
-              <strong>Relèvement (QDM/QTE)</strong><span class="zh zh-inline">方位角</span>
-              <div style="font-size:0.88rem;margin-top:4px;">Direction <strong>Nord → station</strong> (TO). Existe en Vrai (carte) ou Magnétique (\(R_m = R_v - D_m\)).</div>
+              <strong>Bearing (QDM / QTE)</strong> <span class="zh zh-inline">方位角</span>
+              <div style="font-size:0.88rem;margin-top:4px;">Direction <strong>North → station</strong> (TO). Measured from True North (QTE) or Magnetic North (QDM).</div>
               <div class="zh zh-sub">以北方向起算顺时针量至导航台，同样分真/磁。</div>
             </div>
             <div class="mini-box">
-              <strong>Radiale VOR (QDR)</strong><span class="zh zh-inline">径向线</span>
-              <div style="font-size:0.88rem;margin-top:4px;">Direction magnétique <strong>depuis la station → avion</strong> (FROM). VHF \(108\text{–}117.95\,\text{MHz}\) ; ne donne pas la distance sans DME.</div>
+              <strong>VOR Radial (QDR)</strong> <span class="zh zh-inline">径向线</span>
+              <div style="font-size:0.88rem;margin-top:4px;">Magnetic direction <strong>FROM station → aircraft</strong>. VHF \(108\text{–}117.95\,\text{MHz}\); gives bearing only (no distance without DME).</div>
               <div class="zh zh-sub">自台站向外辐射的磁方位射线，须与方位差 \(180^\circ\)。</div>
             </div>
           </div>
@@ -523,42 +531,42 @@
           <div class="lab-header">
             <div class="lab-title-group">
               <span class="lab-badge">LAB 03</span>
-              <h4>Simulateur Trois Nords &amp; Chaîne Carte → Cockpit</h4>
+              <h4>Three Norths Simulator &amp; Chart → Cockpit Chain</h4>
             </div>
             <div class="preset-bar">
-              <button class="preset-btn" data-north-preset="120,15,20,10">Cours 2 p.27 (120°, 15°E)</button>
-              <button class="preset-btn" data-north-preset="200,-8,-5,2">Cours 3 p.26 (8°W, X −5°)</button>
-              <button class="preset-btn" data-north-preset="90,-5,-10,2">Cours 5 E22 (5°W, X −10°)</button>
-              <button class="preset-btn anim-toggle" data-anim-toggle="lab3" title="Pause / Lecture">⏸</button>
+              <button class="preset-btn" data-north-preset="120,15,20,10">Class 2 p.27 (120°, 15°E)</button>
+              <button class="preset-btn" data-north-preset="200,-8,-5,2">Class 3 p.26 (8°W, X −5°)</button>
+              <button class="preset-btn" data-north-preset="90,-5,-10,2">Class 5 E22 (5°W, X −10°)</button>
+              <button class="preset-btn anim-toggle" data-anim-toggle="lab3" title="Pause / Play">⏸</button>
             </div>
           </div>
           <div class="lab-body">
             <div class="lab-visual">
               <canvas id="canvas-norths" width="520" height="360" data-interactive="drag"></canvas>
-              <div class="canvas-hint">Glisser sur la rose des caps pour régler \(R_v\) · 拖动调整真航迹</div>
+              <div class="canvas-hint">Drag around the compass rose to adjust True Track \(TT\) · 拖动调整真航迹</div>
             </div>
             <div class="lab-controls">
               <div class="control-row">
-                <div class="control-label"><span>Route Vraie (\(R_v\) · 真航迹)</span><span class="control-val" id="n-rv-val">120°</span></div>
+                <div class="control-label"><span>True Track (\(TT\) · 真航迹)</span><span class="control-val" id="n-rv-val">120°</span></div>
                 <input type="range" id="n-rv" min="0" max="359" value="120" />
               </div>
               <div class="control-row">
-                <div class="control-label"><span>Déclinaison \(D_m\) (W \(-\) / E \(+\))</span><span class="control-val" id="n-dm-val">+15° E</span></div>
+                <div class="control-label"><span>Magnetic Variation \(Var\) (W \(-\) / E \(+\))</span><span class="control-val" id="n-dm-val">+15° E</span></div>
                 <input type="range" id="n-dm" min="-25" max="25" value="15" />
               </div>
               <div class="control-row">
-                <div class="control-label"><span>Dérive \(X\) (Gauche \(-\) / Droite \(+\))</span><span class="control-val" id="n-x-val">+20°</span></div>
+                <div class="control-label"><span>Drift \(X\) (Left \(-\) / Right \(+\))</span><span class="control-val" id="n-x-val">+20° (right)</span></div>
                 <input type="range" id="n-x" min="-25" max="25" value="20" />
               </div>
               <div class="control-row">
-                <div class="control-label"><span>Déviation compas \(d\) (W \(-\) / E \(+\))</span><span class="control-val" id="n-d-val">+10° E</span></div>
+                <div class="control-label"><span>Compass Deviation \(Dev\) (W \(-\) / E \(+\))</span><span class="control-val" id="n-d-val">+10° E</span></div>
                 <input type="range" id="n-d" min="-15" max="15" value="10" />
               </div>
               <div class="readout-grid">
-                <div class="readout-cell highlight"><span class="r-lbl">\(R_m = R_v - D_m\) (磁航迹)</span><span class="r-val" id="out-rm">105°</span></div>
-                <div class="readout-cell ok"><span class="r-lbl">\(C_m = R_m - X\) (磁航向)</span><span class="r-val" id="out-cm">085°</span></div>
-                <div class="readout-cell warn"><span class="r-lbl">\(C_c = C_m - d\) (罗盘航向)</span><span class="r-val" id="out-cc">075°</span></div>
-                <div class="readout-cell"><span class="r-lbl">\(C_v = R_v - X\) (校验真航向)</span><span class="r-val" id="out-cv">100°</span></div>
+                <div class="readout-cell highlight"><span class="r-lbl">\(MT = TT - Var\) (磁航迹)</span><span class="r-val" id="out-rm">105°</span></div>
+                <div class="readout-cell ok"><span class="r-lbl">\(MH = MT - X\) (磁航向)</span><span class="r-val" id="out-cm">085°</span></div>
+                <div class="readout-cell warn"><span class="r-lbl">\(CH = MH - Dev\) (罗盘航向)</span><span class="r-val" id="out-cc">075°</span></div>
+                <div class="readout-cell"><span class="r-lbl">\(TH = TT - X\) (真航向校验)</span><span class="r-val" id="out-cv">100°</span></div>
               </div>
               <div class="mini-box num-tabular" id="n-sign-alert" style="font-size:0.8rem;color:var(--accent-amber);"></div>
             </div>
@@ -570,38 +578,38 @@
           <div class="lab-header">
             <div class="lab-title-group">
               <span class="lab-badge">LAB 04</span>
-              <h4>Simulateur ADF / VOR (TO-FROM) &amp; \(\pmod{360^\circ}\)</h4>
+              <h4>ADF / VOR (TO-FROM &amp; CDI) &amp; \(\pmod{360^\circ}\) Simulator</h4>
             </div>
             <div class="preset-bar">
-              <button class="preset-btn" data-vor-preset="90,135,225">Cours 3 Ex. Principal (090° / 135°)</button>
-              <button class="preset-btn" data-vor-preset="270,200,110">Cours 3 Ex. Supp (270° / 200°)</button>
+              <button class="preset-btn" data-vor-preset="90,135,225">Class 3 Main Ex. (090° / 135°)</button>
+              <button class="preset-btn" data-vor-preset="270,200,110">Class 3 Supp Ex. (270° / 200°)</button>
               <button class="preset-btn" data-vor-preset="350,45,35">Mod 360° (350° + 45°)</button>
-              <button class="preset-btn anim-toggle" data-anim-toggle="lab4" title="Pause / Lecture">⏸</button>
+              <button class="preset-btn anim-toggle" data-anim-toggle="lab4" title="Pause / Play">⏸</button>
             </div>
           </div>
           <div class="lab-body">
             <div class="lab-visual">
               <canvas id="canvas-vor" width="520" height="340" data-interactive="drag"></canvas>
-              <div class="canvas-hint">Glisser l'avion autour du VOR sur la carte · 拖动飞机改变径向位置</div>
+              <div class="canvas-hint">Drag aircraft around the VOR station on map · 拖动飞机改变径向位置</div>
             </div>
             <div class="lab-controls">
               <div class="control-row">
-                <div class="control-label"><span>Cap magnétique avion (\(C_m\) · 航向)</span><span class="control-val" id="vor-cap-val">090°</span></div>
+                <div class="control-label"><span>Aircraft Magnetic Heading (\(MH\) · 磁航向)</span><span class="control-val" id="vor-cap-val">090°</span></div>
                 <input type="range" id="vor-cap" min="0" max="359" value="90" />
               </div>
               <div class="control-row">
-                <div class="control-label"><span>Gisement ADF (\(G_t\) · 相对方位)</span><span class="control-val" id="vor-gt-val">135°</span></div>
+                <div class="control-label"><span>ADF Relative Bearing (\(RB\) · 相对方位)</span><span class="control-val" id="vor-gt-val">135°</span></div>
                 <input type="range" id="vor-gt" min="0" max="359" value="135" />
               </div>
               <div class="control-row">
-                <div class="control-label"><span>Sélecteur OBS du VOR (选定径向)</span><span class="control-val" id="vor-obs-val">225°</span></div>
+                <div class="control-label"><span>VOR OBS Selector (选定径向)</span><span class="control-val" id="vor-obs-val">225°</span></div>
                 <input type="range" id="vor-obs" min="0" max="359" value="225" />
               </div>
               <div class="readout-grid">
-                <div class="readout-cell ok"><span class="r-lbl">Relèvement \(R = \text{Cap} + G_t\) (TO)</span><span class="r-val" id="vor-rel-out">225° (TO)</span></div>
-                <div class="readout-cell highlight"><span class="r-lbl">Radiale VOR \(= R \pm 180^\circ\) (FROM)</span><span class="r-val" id="vor-rad-out">R-045°</span></div>
-                <div class="readout-cell"><span class="r-lbl">Position station / nez avion</span><span class="r-val" id="vor-side-out">À DROITE</span></div>
-                <div class="readout-cell warn"><span class="r-lbl">Drapeau VOR (OBS sélectionné)</span><span class="r-val" id="vor-flag-out">▲ TO</span></div>
+                <div class="readout-cell ok"><span class="r-lbl">Bearing \(QDM = HDG + RB\) (TO)</span><span class="r-val" id="vor-rel-out">225° (TO)</span></div>
+                <div class="readout-cell highlight"><span class="r-lbl">VOR Radial \(= QDM \pm 180^\circ\) (FROM)</span><span class="r-val" id="vor-rad-out">R-045°</span></div>
+                <div class="readout-cell"><span class="r-lbl">Station vs. Nose Position</span><span class="r-val" id="vor-side-out">RIGHT (135°)</span></div>
+                <div class="readout-cell warn"><span class="r-lbl">VOR TO/FROM Flag (Selected OBS)</span><span class="r-val" id="vor-flag-out">▲ TO</span></div>
               </div>
             </div>
           </div>
@@ -609,16 +617,16 @@
 
         <!-- REAL COCKPIT ND FIGURE -->
         <div class="card">
-          <h3><span class="tag tag-emerald">INSTRUMENT RÉEL</span> Lecture du Navigation Display (ND · Cours 3 S15) <span class="zh zh-inline">真实驾驶舱 ND 显示器读图</span></h3>
+          <h3><span class="tag tag-emerald">REAL INSTRUMENT</span> Reading the Navigation Display (ND · Class 3 S15) <span class="zh zh-inline">真实驾驶舱 ND 显示器读图</span></h3>
           <div class="grid-2" style="align-items:center;">
-            <div class="chart-thumb" data-lightbox="assets/nd_cockpit.jpg" data-caption="Navigation Display (ND) — Waypoint 5120N, Relèvement vrai 089°T, Cap ≈ 060°, Distance 263 NM, GS 494 / TAS 471 kt, Vent 338°/85 kt">
+            <div class="chart-thumb" data-lightbox="assets/nd_cockpit.jpg" data-caption="Navigation Display (ND) — Waypoint 5120N, True Bearing 089°T, Heading ≈ 060°, Distance 263 NM, GS 494 / TAS 471 kt, Wind 338°/85 kt">
               <img src="assets/nd_cockpit.jpg" alt="Cockpit Navigation Display" style="height:210px;object-fit:contain;background:#fff;" />
-              <div class="chart-thumb-cap"><strong>Cliquer pour agrandir · 点击查看大图</strong><span>ND Airbus/Boeing annoté (Cours 3)</span></div>
+              <div class="chart-thumb-cap"><strong>Click to enlarge · 点击查看大图</strong><span>Annotated Airbus/Boeing ND (Class 3)</span></div>
             </div>
             <div>
-              <p style="margin-top:0;font-size:0.92rem;"><strong>Question du cours</strong> : Waypoint <code>5120N</code> au relèvement vrai 089°T, cap actuel \(\approx 060^\circ\). La station est-elle devant ou derrière ?</p>
+              <p style="margin-top:0;font-size:0.92rem;"><strong>Course Question</strong>: Waypoint <code>5120N</code> lies at True Bearing 089°T while current heading is \(\approx 060^\circ\). Is the waypoint ahead or behind?</p>
               <div class="axiom-box">
-                <div class="axiom-fr">\(\text{Gisement} = \text{Relèvement} - \text{Cap} = 089^\circ - 060^\circ \approx 029^\circ \longrightarrow \text{DEVANT (TO)},\ \approx 30^\circ\text{ à droite.}\)</div>
+                <div class="axiom-fr">\(\text{Relative Bearing} = \text{Bearing} - \text{Heading} = 089^\circ - 060^\circ \approx 029^\circ \longrightarrow \text{AHEAD},\ \approx 30^\circ\text{ to the RIGHT.}\)</div>
                 <div class="zh zh-pane">通过逆运算 相对方位 \(=\) 方位 \(-\) 航向 \(\approx 29^\circ\)（\(\lt 90^\circ\) 且 \(\lt 180^\circ\)），立刻判断出导航点位于机头正前方偏右约 \(30^\circ\)（距离 \(263\,\text{NM}\)，预计 07:13 UTC 过点）。</div>
               </div>
             </div>
@@ -627,29 +635,29 @@
       </section>
 
       <!-- ==================================================================
-           MODULE 4 · TRIANGLE DES VITESSES & NAVIGATION À L'ESTIME
+           MODULE 4 · TRIANGLE OF VELOCITIES & DEAD RECKONING
            ================================================================== -->
       <section class="module-section" id="mod-4">
         <div class="module-header">
           <div>
-            <div class="module-kicker">Module 04 · Classe 1 (Mod 4) &amp; Classe 4</div>
-            <h2>Triangle des Vitesses &amp; Navigation à l'Estime <span class="zh zh-inline">速度三角形、风偏修正与航位推算</span></h2>
+            <div class="module-kicker">Module 04 · Class 4 &amp; TD 3</div>
+            <h2>Triangle of Velocities &amp; Dead Reckoning <span class="zh zh-inline">速度三角形、风偏修正与航位推算</span></h2>
           </div>
-          <button class="master-toggle" data-master="mod-4">○ Marquer maîtrisé</button>
+          <button class="master-toggle" data-master="mod-4">○ Mark Mastered</button>
         </div>
 
         <div class="card">
-          <h3><span class="tag">S4</span> Équation Vectorielle, Méthode par Calcul &amp; Table \(t_c\) <span class="zh zh-inline">矢量方程、计算法双技术与修正表</span></h3>
+          <h3><span class="tag">S4</span> Vector Equation, Calculation Methods &amp; \(t_c\) Table <span class="zh zh-inline">矢量方程、计算法双技术与修正表</span></h3>
           <div class="formula-strip">
-            <div class="formula-pill"><span class="f-label">Vecteurs</span>\[\vec{V}_s = \vec{V}_p + \vec{V}_w\]<div class="zh f-zh">地速 \(=\) 真空速 \(+\) 风矢量</div></div>
-            <div class="formula-pill"><span class="f-label">Composantes</span>\[V_{\text{eff}} = V_w\cos\alpha \quad|\quad V_t = V_w\sin\alpha\]<div class="zh f-zh">有效风（沿航迹）与侧风（垂直航迹）</div></div>
-            <div class="formula-pill"><span class="f-label">Estime en vol</span>\[F_b = \frac{60}{V_p} \quad|\quad X_m = F_b V_w \quad|\quad X = X_m\sin\alpha\]<div class="zh f-zh">基础系数、最大偏流与偏流估算</div></div>
-            <div class="formula-pill"><span class="f-label">Incertitude DR</span>\[R_{\text{incertitude}} = \frac{V_p}{10} \cdot t_{\text{heures}}\]<div class="zh f-zh">航位推算不确定圈半径</div></div>
+            <div class="formula-pill"><span class="f-label">Vector Addition</span>\[\vec{V}_{\text{GS}} = \vec{V}_{\text{TAS}} + \vec{V}_{\text{wind}}\]<div class="zh f-zh">地速 \(=\) 真空速 \(+\) 风矢量</div></div>
+            <div class="formula-pill"><span class="f-label">Wind Components</span>\[V_{\text{eff}} = V_w\cos\alpha \quad|\quad V_t = V_w\sin\alpha\]<div class="zh f-zh">有效风（沿航迹）与侧风（垂直航迹）</div></div>
+            <div class="formula-pill"><span class="f-label">Mental Calculation</span>\[F_b = \frac{60}{\text{TAS}} \quad|\quad X_m = F_b V_w \quad|\quad X = X_m\sin\alpha\]<div class="zh f-zh">基础系数、最大偏流与偏流估算</div></div>
+            <div class="formula-pill"><span class="f-label">DR Uncertainty Circle</span>\[R_{\text{uncertainty}} = \frac{\text{TAS}}{10} \cdot t_{\text{hours}}\]<div class="zh f-zh">航位推算不确定圈半径</div></div>
           </div>
 
           <div class="grid-2">
             <div>
-              <strong style="font-size:0.88rem;">Valeurs Trigonométriques Arrondies en Vol (D11)</strong>
+              <strong style="font-size:0.88rem;">In-Flight Mental Trigonometry Values (D11)</strong>
               <div class="table-wrap">
                 <table>
                   <thead><tr><th>Angle \(a\)</th><th>0°</th><th>10°</th><th>20°</th><th>30°</th><th>45°</th><th>60°</th><th>70°</th><th>80°</th><th>90°</th></tr></thead>
@@ -661,19 +669,19 @@
               </div>
             </div>
             <div>
-              <strong style="font-size:0.88rem;">Technique n°2 : Tableau de Correction \(t_c\) (D17 · \(t = X_m \cos\alpha\))</strong>
+              <strong style="font-size:0.88rem;">Technique 2: Time Correction Table \(t_c\) (D17 · \(t = X_m \cos\alpha\))</strong>
               <div class="table-wrap">
                 <table>
                   <thead><tr><th>\(t\)</th><th>2–5</th><th>6–9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14–19</th><th>\(\ge 20\)</th></tr></thead>
                   <tbody class="num-tabular">
-                    <tr><td style="color:var(--accent-rose);"><strong>Face (\(+\))</strong></td><td>\(t\)</td><td>\(t+1\)</td><td>12</td><td>13</td><td>15</td><td>16</td><td>\(t+(t-10)\)</td><td>\(3(t-10)\)</td></tr>
-                    <tr><td style="color:var(--accent-emerald);"><strong>Arrière (\(-\))</strong></td><td>\(t\)</td><td>\(t-1\)</td><td>8</td><td>9</td><td>10</td><td>11</td><td>\(t-\tfrac{1}{2}u\)</td><td>\(t-\frac{t-10}{2}\)</td></tr>
+                    <tr><td style="color:var(--accent-rose);"><strong>Headwind (\(+\))</strong></td><td>\(t\)</td><td>\(t+1\)</td><td>12</td><td>13</td><td>15</td><td>16</td><td>\(t+(t-10)\)</td><td>\(3(t-10)\)</td></tr>
+                    <tr><td style="color:var(--accent-emerald);"><strong>Tailwind (\(-\))</strong></td><td>\(t\)</td><td>\(t-1\)</td><td>8</td><td>9</td><td>10</td><td>11</td><td>\(t-\tfrac{1}{2}u\)</td><td>\(t-\frac{t-10}{2}\)</td></tr>
                   </tbody>
                 </table>
               </div>
             </div>
           </div>
-          <div class="zh zh-pane"><strong>为什么顶风与顺风修正表不对称？</strong>课件 D16 原文提示：<em>« Le vent de face produit ses effets plus longtemps que le vent arrière. »</em>（顶风减速导致飞机在风中停留时间更长，因此时间损失大于同等顺风带来的时间节省！）</div>
+          <div class="zh zh-pane"><strong>为什么顶风与顺风修正表不对称？</strong>讲义 D16 原文提示：<em>« A headwind acts on the aircraft for a longer time than an equal tailwind. »</em>（顶风减速导致飞机在风中停留时间更长，因此时间损失大于同等顺风带来的时间节省！）</div>
         </div>
 
         <!-- INTERACTIVE LAB 5: WIND TRIANGLE -->
@@ -681,51 +689,51 @@
           <div class="lab-header">
             <div class="lab-title-group">
               <span class="lab-badge">LAB 05</span>
-              <h4>Simulateur Complet : Triangle des Vitesses, WCA, \(F_{bav}\) vs \(t_c\) &amp; Incertitude</h4>
+              <h4>Wind Triangle Simulator: WCA, \(F_{bw}\) vs \(t_c\) &amp; DR Uncertainty</h4>
             </div>
             <div class="preset-bar">
-              <button class="preset-btn" data-wind-preset="80,120,20,30,30">Cours 4 Complet (30 NM)</button>
-              <button class="preset-btn" data-wind-preset="95,120,180,20,48">Cours 5 E19 (48 NM)</button>
-              <button class="preset-btn" data-wind-preset="90,180,180,30,120">Cours 1 Ex.3 (120 NM)</button>
+              <button class="preset-btn" data-wind-preset="80,120,20,30,30">Class 4 Complete (30 NM)</button>
+              <button class="preset-btn" data-wind-preset="90,140,180,20,100">TD 3 Ex.3 (180°/20kt)</button>
+              <button class="preset-btn" data-wind-preset="120,150,330,20,100">TD 4 Ex.3 (330°/20kt)</button>
               <button class="preset-btn" data-wind-preset="52,140,165,25,81">Class 6 A→B (81 NM)</button>
-              <button class="preset-btn anim-toggle" data-anim-toggle="lab5" title="Pause / Lecture">⏸</button>
+              <button class="preset-btn anim-toggle" data-anim-toggle="lab5" title="Pause / Play">⏸</button>
             </div>
           </div>
           <div class="lab-body">
             <div class="lab-visual">
               <canvas id="canvas-wind" width="520" height="350" data-interactive="drag"></canvas>
-              <div class="canvas-hint">Glisser sur le diagramme pour orienter le vent · 拖动改变风向</div>
+              <div class="canvas-hint">Drag anywhere on diagram to rotate wind direction · 拖动改变来风向</div>
             </div>
             <div class="lab-controls">
               <div class="control-row">
-                <div class="control-label"><span>Route désirée (\(R_m\) · 预定航迹)</span><span class="control-val" id="w-rm-val">080°</span></div>
+                <div class="control-label"><span>Desired Track (\(MT\) · 预定航迹)</span><span class="control-val" id="w-rm-val">080°</span></div>
                 <input type="range" id="w-rm" min="0" max="359" value="80" />
               </div>
               <div class="control-row">
-                <div class="control-label"><span>Vitesse propre \(V_p / \text{TAS}\) (真空速)</span><span class="control-val" id="w-vp-val">120 kt</span></div>
+                <div class="control-label"><span>True Airspeed (\(TAS\) · 真空速)</span><span class="control-val" id="w-vp-val">120 kt</span></div>
                 <input type="range" id="w-vp" min="70" max="300" value="120" step="5" />
               </div>
               <div class="control-row">
-                <div class="control-label"><span>Direction du vent (d'où il vient · 来风向)</span><span class="control-val" id="w-dir-val">020°</span></div>
+                <div class="control-label"><span>Wind Direction (FROM · 来风向)</span><span class="control-val" id="w-dir-val">020°</span></div>
                 <input type="range" id="w-dir" min="0" max="359" value="20" />
               </div>
               <div class="control-row">
-                <div class="control-label"><span>Force du vent \(V_w\) (风速)</span><span class="control-val" id="w-spd-val">30 kt</span></div>
+                <div class="control-label"><span>Wind Speed (\(V_w\) · 风速)</span><span class="control-val" id="w-spd-val">30 kt</span></div>
                 <input type="range" id="w-spd" min="0" max="60" value="30" />
               </div>
               <div class="control-row">
-                <div class="control-label"><span>Distance \(D\) (航段距离)</span><span class="control-val" id="w-dist-val">30 NM</span></div>
+                <div class="control-label"><span>Leg Distance (\(D\) · 航段距离)</span><span class="control-val" id="w-dist-val">30 NM</span></div>
                 <input type="range" id="w-dist" min="10" max="200" value="30" step="1" />
               </div>
               <div class="readout-grid">
-                <div class="readout-cell"><span class="r-lbl">Angle au vent \(\alpha\)</span><span class="r-val" id="w-alpha">60°</span></div>
-                <div class="readout-cell"><span class="r-lbl">Composantes \(V_e / V_t\)</span><span class="r-val" id="w-comp" style="font-size:0.86rem;">—</span></div>
-                <div class="readout-cell warn"><span class="r-lbl">Dérive \(X \approx F_b V_w \sin\alpha\)</span><span class="r-val" id="w-x-out" style="font-size:0.86rem;">—</span></div>
-                <div class="readout-cell highlight"><span class="r-lbl">Cap à tenir \(C_m = R_m - X\)</span><span class="r-val" id="w-cm-out" style="font-size:0.86rem;">—</span></div>
-                <div class="readout-cell ok"><span class="r-lbl">Vitesse sol \(V_s / GS\)</span><span class="r-val" id="w-gs-out" style="font-size:0.86rem;">—</span></div>
-                <div class="readout-cell ok"><span class="r-lbl">Temps — Tech. 1 (\(F_{bav} = 60/V_s\))</span><span class="r-val" id="w-t1-out" style="font-size:0.86rem;">—</span></div>
-                <div class="readout-cell"><span class="r-lbl">Temps — Tech. 2 (Table \(t_c\))</span><span class="r-val" id="w-t2-out" style="font-size:0.84rem;">—</span></div>
-                <div class="readout-cell"><span class="r-lbl">Cercle d'incertitude DR</span><span class="r-val" id="w-unc-out" style="font-size:0.84rem;">—</span></div>
+                <div class="readout-cell"><span class="r-lbl">Wind Angle \(\alpha\)</span><span class="r-val" id="w-alpha">60°</span></div>
+                <div class="readout-cell"><span class="r-lbl">Components \(V_e / V_t\)</span><span class="r-val" id="w-comp" style="font-size:0.86rem;">—</span></div>
+                <div class="readout-cell warn"><span class="r-lbl">Drift \(X \approx F_b V_w \sin\alpha\)</span><span class="r-val" id="w-x-out" style="font-size:0.86rem;">—</span></div>
+                <div class="readout-cell highlight"><span class="r-lbl">Heading \(MH = MT - X\)</span><span class="r-val" id="w-cm-out" style="font-size:0.86rem;">—</span></div>
+                <div class="readout-cell ok"><span class="r-lbl">Ground Speed (\(GS\))</span><span class="r-val" id="w-gs-out" style="font-size:0.86rem;">—</span></div>
+                <div class="readout-cell ok"><span class="r-lbl">Time — Tech. 1 (\(F_{bw} = 60/GS\))</span><span class="r-val" id="w-t1-out" style="font-size:0.86rem;">—</span></div>
+                <div class="readout-cell"><span class="r-lbl">Time — Tech. 2 (Table \(t_c\))</span><span class="r-val" id="w-t2-out" style="font-size:0.84rem;">—</span></div>
+                <div class="readout-cell"><span class="r-lbl">DR Uncertainty Radius</span><span class="r-val" id="w-unc-out" style="font-size:0.84rem;">—</span></div>
               </div>
             </div>
           </div>
@@ -733,46 +741,46 @@
       </section>
 
       <!-- ==================================================================
-           MODULE 5 · CARTOGRAPHIE, PROJECTIONS & PROCÉDURES IFR
+           MODULE 5 · CARTOGRAPHY, PROJECTIONS, DME & IFR PROCEDURES
            ================================================================== -->
       <section class="module-section" id="mod-5">
         <div class="module-header">
           <div>
-            <div class="module-kicker">Module 05 · Classe 5</div>
-            <h2>Cartographie, Projections &amp; Procédures IFR <span class="zh zh-inline">地图投影、真实航图识读与仪表程序</span></h2>
+            <div class="module-kicker">Module 05 · Class 5 &amp; TD 3</div>
+            <h2>Cartography, Projections &amp; IFR Procedures <span class="zh zh-inline">地图投影、真实航图识读与仪表程序</span></h2>
           </div>
-          <button class="master-toggle" data-master="mod-5">○ Marquer maîtrisé</button>
+          <button class="master-toggle" data-master="mod-5">○ Mark Mastered</button>
         </div>
 
         <div class="card">
-          <h3><span class="tag">S5</span> Projections Conformes &amp; Structure d'un Vol IFR <span class="zh zh-inline">三大等角投影、IFR 六阶段与多源融合</span></h3>
+          <h3><span class="tag">S5</span> Conformal Projections &amp; Structure of an IFR Flight <span class="zh zh-inline">三大等角投影、IFR 六阶段与多源融合</span></h3>
           <div class="axiom-box">
-            <div class="axiom-fr">« Il n'existe pas de projection parfaite — on choisit selon la tâche et la région. Une projection conforme conserve les angles, jamais les distances : la graduation des méridiens EST l'échelle des distances. »</div>
-            <div class="zh zh-pane">球面压成平面（橘子皮实验）无法同时保角、保面积、保距。航空选用<strong>等角投影</strong>（角度可信，可直接从当地经线用量角器量真航迹 \(R_v\)），但量距永远必须回到经线纬度分度尺（\(1' = 1\,\text{NM}\)）。</div>
+            <div class="axiom-fr">"No perfect chart projection exists — choose according to task and region. A conformal chart preserves local angles, never distances: the meridian graduation IS the distance scale."</div>
+            <div class="zh zh-pane">球面压成平面（橘子皮实验）无法同时保角、保面积、保距。航空选用<strong>等角投影</strong>（角度可信，可直接从当地经线用量角器量真航迹 \(TT\)），但量距永远必须回到经线纬度分度尺（\(1' = 1\,\text{NM}\)）。</div>
           </div>
 
           <div class="formula-strip">
             <div class="formula-pill">
-              <span class="f-label">Les 6 Phases d'un Vol IFR</span>
-              \[\text{Aéroport} \longrightarrow \text{SID} \longrightarrow \text{En-route (Airways/WPT)} \longrightarrow \text{STAR} \longrightarrow \text{Approche (2D/3D)} \longrightarrow \text{Piste}\]
+              <span class="f-label">6 Chronological Phases of an IFR Flight</span>
+              \[\text{Airport} \longrightarrow \text{SID} \longrightarrow \text{En-route (Airways/WPT)} \longrightarrow \text{STAR} \longrightarrow \text{Approach (2D/3D)} \longrightarrow \text{Runway}\]
               <div class="zh f-zh">机场 \(\rightarrow\) 标准离场 SID \(\rightarrow\) 航路巡航（径向线+DME弧或GNSS定位）\(\rightarrow\) 标准进场 STAR \(\rightarrow\) 2D/3D 进近 \(\rightarrow\) 跑道</div>
             </div>
           </div>
 
           <div class="grid-3">
             <div class="mini-box">
-              <strong>SOL (地基设施)</strong>
-              <div style="font-size:0.88rem;margin-top:4px;">VOR (relèvement), DME (distance oblique), NDB (pointage). Fix classique : <strong>Radial VOR + Arc DME</strong>.</div>
+              <strong>GROUND (Radio Navaids)</strong> <span class="zh zh-inline">地基设施</span>
+              <div style="font-size:0.88rem;margin-top:4px;">VOR (bearing), DME (slant distance), NDB (homing). Classic fix: <strong>VOR Radial + DME Arc</strong>.</div>
               <div class="zh zh-sub">地基无线电台；一条 VOR 径向线与一条 DME 弧的交点即可精确定位。</div>
             </div>
             <div class="mini-box">
-              <strong>SATELLITE (卫星 GNSS)</strong>
-              <div style="font-size:0.88rem;margin-top:4px;">GPS, Galileo, BeiDou, GLONASS (\(\ge 4\) sat). Position directe 3D, précision métrique à centimétrique.</div>
+              <strong>SATELLITE (GNSS)</strong> <span class="zh zh-inline">卫星导航</span>
+              <div style="font-size:0.88rem;margin-top:4px;">GPS, Galileo, BeiDou, GLONASS (\(\ge 4\) sat). Direct 3D position, meter-level accuracy.</div>
               <div class="zh zh-sub">多星座卫星系统直接输出三维位置与精确时间，现代主用定位手段。</div>
             </div>
             <div class="mini-box">
-              <strong>INERTIE (惯导 INS / IRS)</strong>
-              <div style="font-size:0.88rem;margin-top:4px;">Gyroscopes + accéléromètres : <strong>100 % autonome</strong>, mais dérive dans le temps (à recaler).</div>
+              <strong>INERTIAL (INS / IRS)</strong> <span class="zh zh-inline">惯性导航</span>
+              <div style="font-size:0.88rem;margin-top:4px;">Gyros + accelerometers: <strong>100% autonomous</strong>, but drifts over time (requires updating).</div>
               <div class="zh zh-sub">完全自主不依赖外部信号，但误差随时间累积漂移；GNSS 失效时与地基设施互为备份。</div>
             </div>
           </div>
@@ -783,10 +791,10 @@
           <div class="lab-header">
             <div class="lab-title-group">
               <span class="lab-badge">LAB 06</span>
-              <h4>Comparateur de Projections : Mercator / Lambert / Stéréographique</h4>
+              <h4>Map Projection Comparator: Mercator / Lambert / Polar Stereographic</h4>
             </div>
             <div class="preset-bar">
-              <button class="preset-btn anim-toggle" data-anim-toggle="lab6" title="Pause / Lecture">⏸ Animation</button>
+              <button class="preset-btn anim-toggle" data-anim-toggle="lab6" title="Pause / Play">⏸ Animation</button>
             </div>
           </div>
           <div class="lab-body">
@@ -795,15 +803,15 @@
             </div>
             <div class="lab-controls">
               <div class="seg-group">
-                <button class="seg-btn active" data-proj="mercator">Mercator (Basses lat.)</button>
-                <button class="seg-btn" data-proj="lambert">Lambert (Moyennes lat.)</button>
-                <button class="seg-btn" data-proj="stereo">Stéréographique (Pôles)</button>
+                <button class="seg-btn active" data-proj="mercator">Mercator (Low Lat.)</button>
+                <button class="seg-btn" data-proj="lambert">Lambert (Mid Lat.)</button>
+                <button class="seg-btn" data-proj="stereo">Polar Stereo (Poles)</button>
               </div>
               <div class="mini-box" id="proj-desc-fr" style="font-size:0.89rem;"></div>
               <div class="zh zh-pane" id="proj-desc-zh"></div>
               <div class="trap-box" style="margin:4px 0 0;">
-                <div class="trap-label">Phrase Clé · E6</div>
-                <div>« La rectitude d'une route dépend de la projection ; le compte de miles, lui, ne change pas. »</div>
+                <div class="trap-label">Key Principle · E6</div>
+                <div>"Whether a route looks straight depends on the chart projection; the actual mile count never changes."</div>
                 <div class="zh zh-sub">航线在图上“看起来直不直”取决于投影方式，但真实距离账永远不变。</div>
               </div>
             </div>
@@ -815,29 +823,29 @@
           <div class="lab-header">
             <div class="lab-title-group">
               <span class="lab-badge">LAB 07</span>
-              <h4>Erreur de Distance Oblique DME (\(D_{\text{oblique}} = \sqrt{D_{\text{sol}}^2 + h^2}\))</h4>
+              <h4>DME Slant Range Error (\(D_{\text{slant}} = \sqrt{D_{\text{gnd}}^2 + h^2}\))</h4>
             </div>
             <div class="preset-bar">
-              <button class="preset-btn anim-toggle" data-anim-toggle="lab7" title="Pause / Lecture">⏸ Animation</button>
+              <button class="preset-btn anim-toggle" data-anim-toggle="lab7" title="Pause / Play">⏸ Animation</button>
             </div>
           </div>
           <div class="lab-body">
             <div class="lab-visual">
               <canvas id="canvas-dme" width="500" height="250" data-interactive="drag"></canvas>
-              <div class="canvas-hint">Glisser l'avion pour modifier distance et altitude · 拖动飞机改变斜距</div>
+              <div class="canvas-hint">Drag aircraft in vertical plane to test slant range · 拖动飞机改变斜距</div>
             </div>
             <div class="lab-controls">
               <div class="control-row">
-                <div class="control-label"><span>Altitude avion (FL)</span><span class="control-val" id="dme-alt-val">FL 300</span></div>
+                <div class="control-label"><span>Aircraft Altitude (FL)</span><span class="control-val" id="dme-alt-val">FL 300</span></div>
                 <input type="range" id="dme-alt" min="1000" max="40000" value="30000" step="1000" />
               </div>
               <div class="control-row">
-                <div class="control-label"><span>Distance horizontale au sol</span><span class="control-val" id="dme-dist-val">8.0 NM</span></div>
+                <div class="control-label"><span>Horizontal Ground Distance</span><span class="control-val" id="dme-dist-val">8.0 NM</span></div>
                 <input type="range" id="dme-dist" min="0" max="40" value="8" step="0.5" />
               </div>
               <div class="readout-grid">
-                <div class="readout-cell warn"><span class="r-lbl">Distance affichée DME (斜距)</span><span class="r-val" id="dme-slant-out">9.40 NM</span></div>
-                <div class="readout-cell danger"><span class="r-lbl">Erreur oblique vs sol</span><span class="r-val" id="dme-err-out">+1.40 NM</span></div>
+                <div class="readout-cell warn"><span class="r-lbl">DME Displayed Slant Range (斜距)</span><span class="r-val" id="dme-slant-out">9.40 NM</span></div>
+                <div class="readout-cell danger"><span class="r-lbl">Slant vs. Ground Error</span><span class="r-val" id="dme-err-out">+1.40 NM</span></div>
               </div>
               <div class="zh zh-pane">把水平距离拖到 \(0\,\text{NM}\)（正过台顶）试试：在 FL 300（约 \(4.94\,\text{NM}\) 高空）正上方过台时，DME 仍显示 \(4.94\,\text{NM}\) 而不是 \(0\)！</div>
             </div>
@@ -846,77 +854,77 @@
 
         <!-- REAL COURSE CHARTS GALLERY -->
         <div class="card">
-          <h3><span class="tag tag-emerald">VRAIES CARTES SIA</span> Galerie Cartes Officielles Toulouse-Blagnac (LFBO · Cours 5) <span class="zh zh-inline">官方真实航图高清图库（点击缩放）</span></h3>
+          <h3><span class="tag tag-emerald">OFFICIAL SIA CHARTS</span> Toulouse-Blagnac (LFBO · Class 5) Reference Gallery <span class="zh zh-inline">官方真实航图高清图库（点击缩放）</span></h3>
           <div class="chart-gallery">
-            <div class="chart-thumb" data-lightbox="assets/lfbo_vac.jpg" data-caption="AD 2 LFBO APP 01 — Approche à vue Toulouse-Blagnac (ALT AD 499 ft, VAR 2°E 2025, VOR TOU 117.7, CTR/TMA)">
+            <div class="chart-thumb" data-lightbox="assets/lfbo_vac.jpg" data-caption="AD 2 LFBO APP 01 — Toulouse-Blagnac Visual Approach Chart (ALT AD 499 ft, VAR 2°E 2025, VOR TOU 117.7, CTR/TMA)">
               <img src="assets/lfbo_vac.jpg" alt="LFBO Visual Approach Chart" />
-              <div class="chart-thumb-cap"><strong>LFBO · Approche à Vue</strong><span>ALT 499 ft · VAR 2°E · TOU 117.7</span></div>
+              <div class="chart-thumb-cap"><strong>LFBO · Visual Approach</strong><span>ALT 499 ft · VAR 2°E · TOU 117.7</span></div>
             </div>
-            <div class="chart-thumb" data-lightbox="assets/lfbo_sid.jpg" data-caption="AD 2 LFBO SID RNAV RWY 14L/14R — Standard Instrument Departure (TA 5000, waypoints FINOT, AMOLO, RIBOU, LMB)">
+            <div class="chart-thumb" data-lightbox="assets/lfbo_sid.jpg" data-caption="AD 2 LFBO SID RNAV RWY 14L/14R — Standard Instrument Departure (TA 5,000 ft, waypoints FINOT, AMOLO, RIBOU, LMB)">
               <img src="assets/lfbo_sid.jpg" alt="LFBO SID Chart" />
-              <div class="chart-thumb-cap"><strong>LFBO · SID RNAV 14L/14R</strong><span>Départ standard · TA 5 000 ft</span></div>
+              <div class="chart-thumb-cap"><strong>LFBO · SID RNAV 14L/14R</strong><span>Std Departure · TA 5,000 ft</span></div>
             </div>
-            <div class="chart-thumb" data-lightbox="assets/lfbo_star.jpg" data-caption="AD 2 LFBO STAR RNAV RWY 14 — Standard Arrival Route (IAF FUZAP, SURAS, ADIMO, TA 5000)">
+            <div class="chart-thumb" data-lightbox="assets/lfbo_star.jpg" data-caption="AD 2 LFBO STAR RNAV RWY 14 — Standard Arrival Route (IAF FUZAP, SURAS, ADIMO, TA 5,000 ft)">
               <img src="assets/lfbo_star.jpg" alt="LFBO STAR Chart" />
-              <div class="chart-thumb-cap"><strong>LFBO · STAR RNAV 14</strong><span>Arrivée standard · IAF / Holdings</span></div>
+              <div class="chart-thumb-cap"><strong>LFBO · STAR RNAV 14</strong><span>Std Arrival · IAF / Holdings</span></div>
             </div>
-            <div class="chart-thumb" data-lightbox="assets/lfbo_vor_2d.jpg" data-caption="AD 2 LFBO IAC RWY 14R FNA VOR — Approche Classique 2D (Guidage latéral seul, MDA 970 ft / 480 ft HGT)">
+            <div class="chart-thumb" data-lightbox="assets/lfbo_vor_2d.jpg" data-caption="AD 2 LFBO IAC RWY 14R FNA VOR — 2D Conventional Approach (Lateral guidance only, MDA 970 ft / 480 ft HGT)">
               <img src="assets/lfbo_vor_2d.jpg" alt="LFBO 2D VOR Approach" />
-              <div class="chart-thumb-cap"><strong>LFBO · Approche 2D (VOR)</strong><span>Latéral seul · MDA(H) 970 (480)</span></div>
+              <div class="chart-thumb-cap"><strong>LFBO · 2D Approach (VOR)</strong><span>Lateral only · MDA(H) 970 (480)</span></div>
             </div>
-            <div class="chart-thumb" data-lightbox="assets/lfbo_ils_3d.jpg" data-caption="AD 2 LFBO IAC RWY 14L FNA ILS Y — Approche de Précision 3D (Localizer + Glide 3.0°/5.2%, DA 690 ft / 200 ft HGT)">
+            <div class="chart-thumb" data-lightbox="assets/lfbo_ils_3d.jpg" data-caption="AD 2 LFBO IAC RWY 14L FNA ILS Y — 3D Precision Approach (Localizer + Glide 3.0°/5.2%, DA 690 ft / 200 ft HGT)">
               <img src="assets/lfbo_ils_3d.jpg" alt="LFBO 3D ILS Approach" />
-              <div class="chart-thumb-cap"><strong>LFBO · Approche 3D (ILS)</strong><span>Latéral + Vertical 3.0° · DA 690 (200)</span></div>
+              <div class="chart-thumb-cap"><strong>LFBO · 3D Approach (ILS)</strong><span>Lat + Vert 3.0° · DA 690 (200)</span></div>
             </div>
           </div>
         </div>
       </section>
 
       <!-- ==================================================================
-           MODULE 6 · NAVIGATION VERTICALE (VNAV) & INTÉGRATION A→B
+           MODULE 6 · VERTICAL NAVIGATION (VNAV) & POINT A→B INTEGRATION
            ================================================================== -->
       <section class="module-section" id="mod-6">
         <div class="module-header">
           <div>
-            <div class="module-kicker">Module 06 · Classe 6</div>
-            <h2>Navigation Verticale (VNAV) &amp; Intégration A→B <span class="zh zh-inline">垂直导航、气压高度与 A→B 综合</span></h2>
+            <div class="module-kicker">Module 06 · Class 6 &amp; TD 4</div>
+            <h2>Vertical Navigation (VNAV) &amp; Point A→B Integration <span class="zh zh-inline">垂直导航、气压高度与 A→B 综合</span></h2>
           </div>
-          <button class="master-toggle" data-master="mod-6">○ Marquer maîtrisé</button>
+          <button class="master-toggle" data-master="mod-6">○ Mark Mastered</button>
         </div>
 
         <div class="card">
-          <h3><span class="tag">S6</span> Trois « Hauteurs », Deux Instruments &amp; ISA <span class="zh zh-inline">三种垂直读数、两种仪表与标准大气</span></h3>
+          <h3><span class="tag">S6</span> Three Vertical References, Two Instruments &amp; ISA <span class="zh zh-inline">三种垂直读数、两种仪表与标准大气</span></h3>
           <div class="grid-3">
             <div class="mini-box" style="border-top:3px solid var(--accent-emerald);">
-              <strong>Hauteur (AGL)</strong><span class="zh zh-inline">离地真高</span>
-              <div style="font-size:0.88rem;margin-top:4px;">Réf : <strong>Sol</strong> · Instrument : <strong>Radio-altimètre</strong> (géométrique). Approche &amp; tour de piste.</div>
+              <strong>Height (AGL)</strong> <span class="zh zh-inline">离地真高</span>
+              <div style="font-size:0.88rem;margin-top:4px;">Ref: <strong>Ground</strong> · Instrument: <strong>Radio Altimeter</strong> (geometric). Approach &amp; traffic pattern.</div>
               <div class="zh zh-sub">相对下方地面的真实几何距离，由无线电高度表直接测得。</div>
             </div>
             <div class="mini-box" style="border-top:3px solid var(--accent-amber);">
-              <strong>Altitude (AMSL)</strong><span class="zh zh-inline">海拔高度</span>
-              <div style="font-size:0.88rem;margin-top:4px;">Réf : <strong>Mer</strong> · Instrument : <strong>Altimètre calé au QNH</strong>. Au sol = élévation publiée (ex. LFBO 499 ft).</div>
+              <strong>Altitude (AMSL)</strong> <span class="zh zh-inline">海拔高度</span>
+              <div style="font-size:0.88rem;margin-top:4px;">Ref: <strong>Sea Level (QNH)</strong> · Instrument: <strong>Baro Altimeter</strong>. On ground = published elevation (e.g. LFMT 17 ft).</div>
               <div class="zh zh-sub">气压高度表调至 QNH，停机坪读数等于航图标高；用于低空避障与进近。</div>
             </div>
             <div class="mini-box" style="border-top:3px solid var(--accent-primary);">
-              <strong>Niveau de vol (FL)</strong><span class="zh zh-inline">飞行高度层</span>
-              <div style="font-size:0.88rem;margin-top:4px;">Réf : <strong>STD \(1013.25\,\text{hPa}\)</strong> · Même <strong>altimètre barométrique</strong> ! Condition de la séparation verticale.</div>
+              <strong>Flight Level (FL)</strong> <span class="zh zh-inline">飞行高度层</span>
+              <div style="font-size:0.88rem;margin-top:4px;">Ref: <strong>STD \(1013.25\,\text{hPa}\)</strong> · Same <strong>barometric altimeter</strong>! Enables safe vertical separation.</div>
               <div class="zh zh-sub">同一块气压高度表切 STD，保证所有巡航飞机不受当地气压变化影响而保持垂直间隔。</div>
             </div>
           </div>
 
           <div class="grid-2" style="margin-top:14px;align-items:center;">
-            <div class="chart-thumb" data-lightbox="assets/altimeter_cutaway.jpg" data-caption="Coupe interne d'un altimètre barométrique (Class 6 E6) : Capsules anéroïdes, Prise statique, 3 aiguilles, Fenêtre de calage, Bouton de réglage">
+            <div class="chart-thumb" data-lightbox="assets/altimeter_cutaway.jpg" data-caption="Barometric Altimeter Cutaway (Class 6 E6): Aneroid capsules, Static port, 3 needles, Kollsman pressure window, Baro knob">
               <img src="assets/altimeter_cutaway.jpg" alt="Barometric Altimeter Cutaway" style="height:175px;object-fit:contain;background:#040C1A;" />
-              <div class="chart-thumb-cap"><strong>Altimètre = Baromètre (Class 6 E6)</strong><span>Capsules anéroïdes + Prise statique · 点击放大</span></div>
+              <div class="chart-thumb-cap"><strong>Altimeter = Barometer (Class 6 E6)</strong><span>Aneroid capsules + Static port · 点击放大</span></div>
             </div>
             <div>
               <div class="axiom-box" style="margin-top:0;">
-                <div class="axiom-fr">\(\text{ISA} : 15^\circ\text{C} \cdot 1013.25\,\text{hPa} \cdot -2^\circ\text{C}/1\,000\,\text{ft} \cdot \text{Tropopause } 36\,089\,\text{ft}\ (-56.5^\circ\text{C}) \cdot 1\,\text{hPa} \approx 28\,\text{ft}\text{ (près du sol)}\).</div>
+                <div class="axiom-fr">\(\text{ISA}: 15^\circ\text{C} \cdot 1013.25\,\text{hPa} \cdot -2^\circ\text{C}/1\,000\,\text{ft} \cdot \text{Tropopause } 36\,089\,\text{ft}\ (-56.5^\circ\text{C}) \cdot 1\,\text{hPa} \approx 28\,\text{ft}\text{ (near surface)}\).</div>
                 <div class="zh zh-pane">高度表本质是气压表：真空膜盒感受静压按 ISA 换算成英尺显示。<strong>爬升过 TA（法国常 \(5\,000\,\text{ft}\)）切 STD，下降过 TL 切回 QNH</strong>，中间过渡层 \(\ge 1\,000\,\text{ft}\)。</div>
               </div>
               <div class="trap-box danger" style="margin-bottom:0;">
-                <div class="trap-label">Erreur de Température · 低温撞地陷阱</div>
-                <div>« From hot to cold, look out below » — Par temps froid, l'altimètre <strong>surestime</strong> : \(\text{Erreur} \approx 4\,\text{ft}/^\circ\text{C}/1\,000\,\text{ft}\).</div>
+                <div class="trap-label">Cold Temperature Error · 低温撞地陷阱</div>
+                <div>"From hot to cold, look out below" — In cold air, the altimeter <strong>overreads</strong>: \(\text{Error} \approx 4\,\text{ft}/^\circ\text{C}/1\,000\,\text{ft}\).</div>
                 <div class="zh zh-sub">天冷空气密 → 表读偏高 → 飞机实际更低！（例：显示 \(5\,000\,\text{ft}\)，\(\text{ISA}-20^\circ\text{C}\) → 偏低 \(400\,\text{ft}\)，真实仅 \(4\,600\,\text{ft}\)）</div>
               </div>
             </div>
@@ -928,13 +936,13 @@
           <div class="lab-header">
             <div class="lab-title-group">
               <span class="lab-badge">LAB 08</span>
-              <h4>Simulateur Altimétrie : QNH / QFE / STD, Erreur de Température &amp; TA/TL</h4>
+              <h4>Altimetry Simulator: QNH / QFE / STD, Cold Error &amp; TA/TL</h4>
             </div>
             <div class="preset-bar">
-              <button class="preset-btn" data-alt-preset="5000,1013,0,QNH">ISA Standard (5 000 ft)</button>
-              <button class="preset-btn" data-alt-preset="5000,1013,-20,QNH">Class 6 E12 (Froid ISA −20°C)</button>
+              <button class="preset-btn" data-alt-preset="5000,1013,0,QNH">ISA Standard (5,000 ft)</button>
+              <button class="preset-btn" data-alt-preset="5000,1013,-20,QNH">Class 6 E12 (Cold ISA −20°C)</button>
               <button class="preset-btn" data-alt-preset="5000,1008,0,STD">Class 6 E13 (QNH 1008 vs STD)</button>
-              <button class="preset-btn anim-toggle" data-anim-toggle="lab8" title="Pause / Lecture">⏸</button>
+              <button class="preset-btn anim-toggle" data-anim-toggle="lab8" title="Pause / Play">⏸</button>
             </div>
           </div>
           <div class="lab-body">
@@ -945,25 +953,25 @@
               <div class="seg-group">
                 <button class="seg-btn active" data-calage="QNH">QNH (Altitude)</button>
                 <button class="seg-btn" data-calage="STD">STD 1013.25 (FL)</button>
-                <button class="seg-btn" data-calage="QFE">QFE (Terrain 0)</button>
+                <button class="seg-btn" data-calage="QFE">QFE (Field 0)</button>
               </div>
               <div class="control-row">
-                <div class="control-label"><span>Altitude affichée à l'altimètre</span><span class="control-val" id="alt-ind-val">5 000 ft</span></div>
+                <div class="control-label"><span>Indicated Altitude</span><span class="control-val" id="alt-ind-val">5,000 ft</span></div>
                 <input type="range" id="alt-ind" min="1000" max="11000" value="5000" step="500" />
               </div>
               <div class="control-row">
-                <div class="control-label"><span>QNH local réel</span><span class="control-val" id="alt-qnh-val">1013 hPa</span></div>
+                <div class="control-label"><span>Local Actual QNH</span><span class="control-val" id="alt-qnh-val">1013 hPa</span></div>
                 <input type="range" id="alt-qnh" min="985" max="1035" value="1013" />
               </div>
               <div class="control-row">
-                <div class="control-label"><span>Écart température à l'ISA (\(\Delta T\))</span><span class="control-val" id="alt-isa-val">ISA −20 °C</span></div>
+                <div class="control-label"><span>ISA Temperature Deviation (\(\Delta T\))</span><span class="control-val" id="alt-isa-val">ISA −20 °C</span></div>
                 <input type="range" id="alt-isa" min="-30" max="20" value="-20" />
               </div>
               <div class="readout-grid">
-                <div class="readout-cell highlight"><span class="r-lbl">Altitude VRAIE (真实海拔)</span><span class="r-val" id="alt-true-out">4 600 ft</span></div>
-                <div class="readout-cell"><span class="r-lbl">Hauteur AGL (sol 500 ft)</span><span class="r-val" id="alt-agl-out">4 100 ft</span></div>
-                <div class="readout-cell warn"><span class="r-lbl">Erreur temp. (\(4\,\text{ft}/^\circ\text{C}/1000\,\text{ft}\))</span><span class="r-val" id="alt-err-out">−400 ft</span></div>
-                <div class="readout-cell"><span class="r-lbl">Couche de transition</span><span class="r-val" id="alt-tl-out" style="font-size:0.84rem;">TA 5000 · TL 065</span></div>
+                <div class="readout-cell highlight"><span class="r-lbl">TRUE Altitude (真实海拔)</span><span class="r-val" id="alt-true-out">4,600 ft</span></div>
+                <div class="readout-cell"><span class="r-lbl">Height AGL (field 500 ft)</span><span class="r-val" id="alt-agl-out">4,100 ft</span></div>
+                <div class="readout-cell warn"><span class="r-lbl">Temp Error (\(4\,\text{ft}/^\circ\text{C}/1000\,\text{ft}\))</span><span class="r-val" id="alt-err-out">−400 ft</span></div>
+                <div class="readout-cell"><span class="r-lbl">Transition Layer</span><span class="r-val" id="alt-tl-out" style="font-size:0.84rem;">TA 5,000 · TL 065</span></div>
               </div>
               <div id="alt-cfit-warn" class="trap-box danger" style="display:none;margin:4px 0 0;font-size:0.84rem;font-weight:600;"></div>
             </div>
@@ -975,13 +983,13 @@
           <div class="lab-header">
             <div class="lab-title-group">
               <span class="lab-badge">LAB 09</span>
-              <h4>Profil Vertical &amp; Règle des \(3^\circ\) (\(\text{TOD} = \Delta h / 300 \cdot V_z \approx 5 \times GS\))</h4>
+              <h4>Vertical Profile &amp; 3° Rule (\(\text{TOD} = \Delta h / 300 \cdot V_z \approx 5 \times GS\))</h4>
             </div>
             <div class="preset-bar">
-              <button class="preset-btn" data-vnav-preset="100,1000,148,81">Class 6 A→B (FL100 → 1000 ft)</button>
+              <button class="preset-btn" data-vnav-preset="100,1000,148,81">Class 6 A→B (FL100 → 1,000 ft)</button>
               <button class="preset-btn" data-vnav-preset="180,600,140,120">Class 6 E18 (FL180 → 600 ft)</button>
-              <button class="preset-btn" data-vnav-preset="100,2000,148,81">Question Guide 6 (B = 2000 ft)</button>
-              <button class="preset-btn anim-toggle" data-anim-toggle="lab9" title="Pause / Lecture">⏸</button>
+              <button class="preset-btn" data-vnav-preset="100,2000,148,81">Guide 6 Question (B = 2,000 ft)</button>
+              <button class="preset-btn anim-toggle" data-anim-toggle="lab9" title="Pause / Play">⏸</button>
             </div>
           </div>
           <div class="lab-body">
@@ -990,26 +998,26 @@
             </div>
             <div class="lab-controls">
               <div class="control-row">
-                <div class="control-label"><span>Niveau de croisière (FL)</span><span class="control-val" id="v-fl-val">FL 100</span></div>
+                <div class="control-label"><span>Cruise Level (FL)</span><span class="control-val" id="v-fl-val">FL 100</span></div>
                 <input type="range" id="v-fl" min="50" max="350" value="100" step="10" />
               </div>
               <div class="control-row">
-                <div class="control-label"><span>Élévation terrain B (ft)</span><span class="control-val" id="v-elev-val">1 000 ft</span></div>
+                <div class="control-label"><span>Destination B Elevation (ft)</span><span class="control-val" id="v-elev-val">1,000 ft</span></div>
                 <input type="range" id="v-elev" min="0" max="4000" value="1000" step="100" />
               </div>
               <div class="control-row">
-                <div class="control-label"><span>Vitesse sol \(GS\) (kt)</span><span class="control-val" id="v-gs-val">148 kt</span></div>
+                <div class="control-label"><span>Ground Speed \(GS\) (kt)</span><span class="control-val" id="v-gs-val">148 kt</span></div>
                 <input type="range" id="v-gs" min="90" max="450" value="148" step="2" />
               </div>
               <div class="control-row">
-                <div class="control-label"><span>Distance totale A→B (NM)</span><span class="control-val" id="v-dist-val">81 NM</span></div>
+                <div class="control-label"><span>Total Leg A→B (NM)</span><span class="control-val" id="v-dist-val">81 NM</span></div>
                 <input type="range" id="v-dist" min="40" max="300" value="81" step="1" />
               </div>
               <div class="readout-grid">
-                <div class="readout-cell"><span class="r-lbl">\(\Delta h\) à perdre</span><span class="r-val" id="v-dh-out">9 000 ft</span></div>
+                <div class="readout-cell"><span class="r-lbl">Altitude to Lose \(\Delta h\)</span><span class="r-val" id="v-dh-out">9,000 ft</span></div>
                 <div class="readout-cell highlight"><span class="r-lbl">\(\text{TOD} = \Delta h \div 300\)</span><span class="r-val" id="v-tod-out">30.0 NM</span></div>
-                <div class="readout-cell ok"><span class="r-lbl">Taux descente \(V_z \approx 5 \times GS\)</span><span class="r-val" id="v-vz-out">740 ft/min</span></div>
-                <div class="readout-cell"><span class="r-lbl">Double contrôle (\(t = \Delta h / V_z\) vs \(\text{TOD}/GS\))</span><span class="r-val" id="v-check-out" style="font-size:0.8rem;">—</span></div>
+                <div class="readout-cell ok"><span class="r-lbl">Descent Rate \(V_z \approx 5 \times GS\)</span><span class="r-val" id="v-vz-out">740 ft/min</span></div>
+                <div class="readout-cell"><span class="r-lbl">Cross-Check (\(t = \Delta h / V_z\) vs \(\text{TOD}/GS\))</span><span class="r-val" id="v-check-out" style="font-size:0.8rem;">—</span></div>
               </div>
             </div>
           </div>
@@ -1017,55 +1025,212 @@
 
         <!-- 7-QUESTION INTEGRATED BRIEF TABLE (E26) -->
         <div class="card">
-          <h3><span class="tag tag-emerald">SYNTHÈSE A→B</span> Le Brief Complet en 7 Questions (Class 6 E20–E26) <span class="zh zh-inline">七问完整航程简令标杆算例</span></h3>
+          <h3><span class="tag tag-emerald">A→B SYNTHESIS</span> Complete 7-Question Flight Brief (Class 6 E20–E26) <span class="zh zh-inline">七问完整航程简令标杆算例</span></h3>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>#</th><th>Question</th><th>Calcul &amp; Contrôle</th><th>Réponse</th></tr></thead>
+              <thead><tr><th>#</th><th>Question</th><th>Calculation &amp; Cross-Check</th><th>Answer</th></tr></thead>
               <tbody>
-                <tr><td><strong>1</strong></td><td><strong>WHERE</strong> <span class="zh zh-inline">位置</span></td><td>Latitude d'abord, longitude ensuite, hémisphères N &amp; E</td><td class="num-tabular">A 43°12′N 001°30′E → B 44°00′N 003°00′E</td></tr>
-                <tr><td><strong>2</strong></td><td><strong>WHICH DIRECTION</strong> <span class="zh zh-inline">方向</span></td><td>\(R_v = \arctan(65/48) \approx 054^\circ \cdot R_m = 054^\circ - 2^\circ = 052^\circ \cdot \alpha = 67^\circ,\ X = -9^\circ \Rightarrow C_m = 052^\circ - (-9^\circ)\)</td><td class="num-tabular"><strong>Rv 054° · Rm 052° · Cm 061°</strong></td></tr>
-                <tr><td><strong>3</strong></td><td><strong>HOW FAR</strong> <span class="zh zh-inline">距离</span></td><td>\(\Delta\text{lat} = 48' = 48\,\text{NM}\) ; \(\Delta\text{lon} = 90'\cos 43.6^\circ \approx 65\,\text{NM}\) ; \(D = \sqrt{48^2 + 65^2}\)</td><td class="num-tabular"><strong>81 NM</strong></td></tr>
-                <tr><td><strong>4</strong></td><td><strong>HOW FAST</strong> <span class="zh zh-inline">速度</span></td><td>\(V_e = +10\,\text{kt}\) (arrière) · \(V_s = 140\cos 9^\circ + 10 \approx 148\,\text{kt}\)</td><td class="num-tabular"><strong>TAS 140 kt · GS 148 kt</strong></td></tr>
-                <tr><td><strong>5</strong></td><td><strong>HOW LONG</strong> <span class="zh zh-inline">时间</span></td><td>\(t = 81 \div 148 \times 60 \approx 33\,\text{min}\) · Départ 09:00 UTC (hiver UTC+1)</td><td class="num-tabular"><strong>33 min · ETA 09:33 UTC (10:33 loc.)</strong></td></tr>
-                <tr><td><strong>6</strong></td><td><strong>HOW HIGH</strong> <span class="zh zh-inline">高度</span></td><td>Décollage QNH 1015 → passage TA (5 000 ft) STD → croisière FL 100 → TL (FL 070) QNH</td><td class="num-tabular"><strong>FL 100 · QNH 1015 → STD à TA</strong></td></tr>
-                <tr><td><strong>7</strong></td><td><strong>HOW TO FOLLOW</strong> <span class="zh zh-inline">轨迹保持</span></td><td>LNAV (route 052° / cap 061°) + VNAV (\(\Delta h = 9\,000\,\text{ft}\), \(\text{TOD} = 30\,\text{NM}\), \(V_z = 740\,\text{ft/min}\), \(12\,\text{min}\))</td><td class="num-tabular"><strong>LNAV + VNAV · TOD 30 NM · 740 ft/min</strong></td></tr>
+                <tr><td><strong>1</strong></td><td><strong>WHERE</strong> <span class="zh zh-inline">位置</span></td><td>Latitude first, Longitude second, N/E hemispheres</td><td class="num-tabular">A 43°12′N 001°30′E → B 44°00′N 003°00′E</td></tr>
+                <tr><td><strong>2</strong></td><td><strong>WHICH DIRECTION</strong> <span class="zh zh-inline">方向</span></td><td>\(\text{TT} = \arctan(65/48) \approx 054^\circ \cdot \text{MT} = 054^\circ - 2^\circ = 052^\circ \cdot \alpha = 67^\circ,\ X = -9^\circ \Rightarrow \text{MH} = 052^\circ - (-9^\circ)\)</td><td class="num-tabular"><strong>TT 054° · MT 052° · MH 061°</strong></td></tr>
+                <tr><td><strong>3</strong></td><td><strong>HOW FAR</strong> <span class="zh zh-inline">距离</span></td><td>\(\Delta\text{lat} = 48' = 48\,\text{NM}\); \(\Delta\text{lon} = 90'\cos 43.6^\circ \approx 65\,\text{NM}\); \(D = \sqrt{48^2 + 65^2}\)</td><td class="num-tabular"><strong>81 NM</strong></td></tr>
+                <tr><td><strong>4</strong></td><td><strong>HOW FAST</strong> <span class="zh zh-inline">速度</span></td><td>\(V_e = +10\,\text{kt}\) (tailwind) · \(\text{GS} = 140\cos 9^\circ + 10 \approx 148\,\text{kt}\)</td><td class="num-tabular"><strong>TAS 140 kt · GS 148 kt</strong></td></tr>
+                <tr><td><strong>5</strong></td><td><strong>HOW LONG</strong> <span class="zh zh-inline">时间</span></td><td>\(t = 81 \div 148 \times 60 \approx 33\,\text{min}\) · Dep 09:00 UTC (winter UTC+1)</td><td class="num-tabular"><strong>33 min · ETA 09:33 UTC (10:33 loc.)</strong></td></tr>
+                <tr><td><strong>6</strong></td><td><strong>HOW HIGH</strong> <span class="zh zh-inline">高度</span></td><td>Takeoff QNH 1015 → pass TA (5,000 ft) STD → cruise FL 100 → TL (FL 070) QNH</td><td class="num-tabular"><strong>FL 100 · QNH 1015 → STD at TA</strong></td></tr>
+                <tr><td><strong>7</strong></td><td><strong>HOW TO FOLLOW</strong> <span class="zh zh-inline">轨迹保持</span></td><td>LNAV (MT 052° / MH 061°) + VNAV (\(\Delta h = 9\,000\,\text{ft}\), \(\text{TOD} = 30\,\text{NM}\), \(V_z = 740\,\text{ft/min}\), \(12\,\text{min}\))</td><td class="num-tabular"><strong>LNAV + VNAV · TOD 30 NM · 740 ft/min</strong></td></tr>
               </tbody>
             </table>
           </div>
-          <div class="zh zh-pane">« Si vous savez remplir cette page, vous savez préparer un vol. » —— 七个答案之间可交叉验算：\(33\,\text{min} \times 148\,\text{kt} \div 60 \approx 81\,\text{NM}\)，\(740\,\text{ft/min} \times 12\,\text{min} \approx 8\,900\,\text{ft} \approx \Delta h\)。</div>
+          <div class="zh zh-pane">« If you can fill out this page, you know how to prepare a flight. » —— 七个答案之间可交叉验算：\(33\,\text{min} \times 148\,\text{kt} \div 60 \approx 81\,\text{NM}\)，\(740\,\text{ft/min} \times 12\,\text{min} \approx 8\,900\,\text{ft} \approx \Delta h\)。</div>
         </div>
       </section>
 
       <!-- ==================================================================
-           MODULE 7 · RÉVISION ACTIVE : PIÈGES, LEXIQUE TRILINGUE & QUIZ
+           MODULE 7 · EXAM BLUEPRINT, PRIORITY MATRIX & TD 1–4 WORKED SOLUTIONS
+           ================================================================== -->
+      <section class="module-section" id="mod-exam-td">
+        <div class="module-header">
+          <div>
+            <div class="module-kicker">Module 07 · Exam Intelligence &amp; TD 1–4</div>
+            <h2>Exam Priorities &amp; TD 1–4 Problem Patterns <span class="zh zh-inline">期末英文考题分析、复习重点分级与 TD 四份真题精讲</span></h2>
+          </div>
+          <button class="master-toggle" data-master="mod-exam-td">○ Mark Mastered</button>
+        </div>
+
+        <div class="card">
+          <h3><span class="tag tag-rose">INSTRUCTOR BRIEFING</span> Exam Structure &amp; Targeted Priority Tiers <span class="zh zh-inline">主讲教师透露的试卷结构与考前抢分重点</span></h3>
+          <div class="axiom-box">
+            <div class="axiom-fr"><strong>Confirmed Format (in English):</strong> <strong>Part 1 (Minority):</strong> MCQ / QCM covering the entire syllabus (Cockpit-style multiple-choice). <strong>Part 2 (Majority):</strong> One long, coherent <strong>Point A → Point B Integrated Navigation Problem</strong> — like the TD exercises scaled up into a continuous realistic operational flight!</div>
+            <div class="zh zh-pane">
+              <strong>划重点提示：</strong>老师明确要求 TD 作答须写出「<strong>公式 + 单位 + 假设条件 + 中间步骤</strong>」，禁止只写最终数字！大题母版即 <strong>TD 4 Exercise 3</strong> 的完整扩展版（从航图坐标、单位换算、风三角形、UTC 时间一路串联到 FL/QNH 高度与 3° 下降顶点）。
+            </div>
+          </div>
+
+          <div class="priority-grid">
+            <div class="priority-card tier-1">
+              <span class="tag tag-rose">TIER 1 · MUST MASTER (Part 2 Core)</span>
+              <h4 style="margin:6px 0 4px;font-size:0.95rem;">Full A→B Calculation Chain</h4>
+              <ul style="margin:0;padding-left:18px;font-size:0.86rem;">
+                <li>D°M′ ↔ decimal; \(\Delta\lambda \times 60 \times \cos\varphi\)</li>
+                <li>\(\text{MT} = \text{TT} - \text{Var}\), \(\text{MH} = \text{MT} - X\) (West/Left = \(-(-)\))</li>
+                <li>Wind triangle: \(\alpha\), head/tail, \(\text{WCA}\), \(\text{GS}\), ETE, ETA (cross-midnight UTC)</li>
+                <li>\(\text{TOD} = \Delta h / 300\), \(V_z \approx 5 \times \text{GS}\), time cross-check</li>
+              </ul>
+              <div class="zh zh-sub" style="margin-top:6px;">绝对必考大题链，每一步都要写清公式、单位与中间过程。</div>
+            </div>
+            <div class="priority-card tier-2">
+              <span class="tag tag-amber">TIER 2 · HIGH YIELD (Chart &amp; Radio)</span>
+              <h4 style="margin:6px 0 4px;font-size:0.95rem;">Approach Plate &amp; ADF/VOR Logic</h4>
+              <ul style="margin:0;padding-left:18px;font-size:0.86rem;">
+                <li>\(\text{QDM} = \text{HDG} + \text{RB} \pmod{360^\circ}\); \(\text{Radial} = \text{QDM} \pm 180^\circ\)</li>
+                <li>Approach chart reading (LFMT 11-1): frequencies, <code>0.3 NM</code> FG/FJR DME offset, <code>Rwy 6'</code> height datum</li>
+                <li>\(3.00^\circ\) glidepath ROD table, Missed Apch, DA(H) vs MDA(H)</li>
+                <li>DME slant range (\(\sqrt{D_{\text{gnd}}^2 + h^2}\))</li>
+              </ul>
+              <div class="zh zh-sub" style="margin-top:6px;">极可能在大题中嵌入进近图读图提问，或出多道 QCM 计算。</div>
+            </div>
+            <div class="priority-card tier-3">
+              <span class="tag">TIER 3 · QCM &amp; ASSUMPTIONS (Part 1)</span>
+              <h4 style="margin:6px 0 4px;font-size:0.95rem;">Concepts, Safeguards &amp; Traps</h4>
+              <ul style="margin:0;padding-left:18px;font-size:0.86rem;">
+                <li><code>AVIATE → NAVIGATE → COMMUNICATE</code></li>
+                <li>Sphere vs Geoid vs Ellipsoid vs WGS-84</li>
+                <li>Mercator vs Lambert vs Polar Stereo (rhumb vs GC)</li>
+                <li><code>QNH / STD / QFE</code>, <code>TA / TL</code>, Cold Temp Overread</li>
+                <li>State ≥3 missing assumptions in Part 2 (winds, climb/descent fuel, Var, SID/STAR)</li>
+              </ul>
+              <div class="zh zh-sub" style="margin-top:6px;">Part 1 选择题高发区，也是 Part 2 最后一问「列出假设条件」标准得分点。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3><span class="tag tag-emerald">TD 1–4 WORKED SOLUTIONS</span> Interactive Tutorial Problem Bank <span class="zh zh-inline">四份 TD 练习重点与完整分步解答</span></h3>
+          <div class="td-tabs">
+            <button class="seg-btn" data-td-tab="td1">TD 1 · Units, Priority &amp; UTC</button>
+            <button class="seg-btn" data-td-tab="td2">TD 2 · Coords, RB &amp; Norths</button>
+            <button class="seg-btn" data-td-tab="td3">TD 3 · Wind Triangle &amp; IFR</button>
+            <button class="seg-btn active" data-td-tab="td4">TD 4 · Complete A→B Exam Model</button>
+          </div>
+          <div id="td-guide-body"></div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           MODULE 8 · SPECIAL TOPIC: LFMT/MPL 11-1 APPROACH PLATE FULL DECODING
+           ================================================================== -->
+      <section class="module-section" id="mod-lfmt">
+        <div class="module-header">
+          <div>
+            <div class="module-kicker">Module 08 · Instrument Approach Chart Special Topic</div>
+            <h2>Full Decoding: LFMT/MPL 11-1 (ILS Z or LOC Z Rwy 30R) <span class="zh zh-inline">蒙彼利埃机场仪表进近图去笔记复原版逐区精解</span></h2>
+          </div>
+          <button class="master-toggle" data-master="mod-lfmt">○ Mark Mastered</button>
+        </div>
+
+        <div class="card">
+          <h3><span class="tag tag-emerald">RESTORED CLEAN CHART · INTERACTIVE DECODER</span> Jeppesen 11-1 Montpellier/Méditerranée, France</h3>
+          <div class="lfmt-zone-bar">
+            <button class="seg-btn active" data-lfmt-zone="all">Overview · 全图</button>
+            <button class="seg-btn" data-lfmt-zone="header">① Header &amp; Comms</button>
+            <button class="seg-btn" data-lfmt-zone="briefing">② Briefing &amp; Missed Apch</button>
+            <button class="seg-btn" data-lfmt-zone="msa">③ MSA (FJR VOR)</button>
+            <button class="seg-btn" data-lfmt-zone="plan">④ Plan View &amp; ESPIG</button>
+            <button class="seg-btn" data-lfmt-zone="profile">⑤ Profile &amp; ROD Table</button>
+            <button class="seg-btn" data-lfmt-zone="minimums">⑥ Minimums (DA / MDA)</button>
+          </div>
+
+          <div class="lfmt-viewer-grid">
+            <div>
+              <div class="lfmt-plate-wrap" data-lightbox="assets/lfmt_ils_30r_clean.png" data-caption="Jeppesen 11-1 LFMT/MPL — Montpellier/Méditerranée ILS Z or LOC Z Rwy 30R (Restored Clean Plate)">
+                <img src="assets/lfmt_ils_30r_clean.png" alt="Restored Clean LFMT 11-1 ILS Z or LOC Z Rwy 30R Approach Plate" />
+                <div class="lfmt-overlay-box is-overview" id="lfmt-highlight-box"></div>
+              </div>
+              <div style="text-align:center;font-size:0.78rem;color:var(--text-muted);margin-top:6px;">Click chart image to zoom full-screen · 点击干净复原航图全屏高清放大（已去除全部手写红笔痕迹）</div>
+            </div>
+
+            <div>
+              <div id="lfmt-zone-detail" class="card" style="margin:0;border-left:4px solid var(--accent-primary);"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3><span class="tag tag-amber">EXAM QUESTION DRILL</span> 7 Classic Chart Questions on LFMT 11-1 <span class="zh zh-inline">针对这张图考试最可能出的 7 类问题与验算</span></h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Question Topic</th><th>Exact Value on Chart</th><th>How to Read &amp; Verify (English Exam Answer)</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Height Datum Check</strong><div class="zh zh-sub">高（H）计算基准核对</div></td>
+                  <td><code>Apt Elev 17'</code> · <code>Rwy 6'</code> · FAF <code>2000'(1994')</code></td>
+                  <td>\(\text{DA} - \text{DH} = 206' - 200' = 6'\); FAF \(2000' - 1994' = 6'\). All heights above touchdown are referenced to <strong>Rwy 30R Thresh Elev 6'</strong> (NOT Apt Elev 17').<div class="zh zh-sub">主标高减括号内高恒等于 <code>6'</code>，证明进近图高程严格按跑道入口 6 ft 起算。</div></td>
+                </tr>
+                <tr>
+                  <td><strong>2. Dual-DME 0.3 NM Offset</strong><div class="zh zh-sub">FG 与 FJR 双 DME 偏置</div></td>
+                  <td>MAP <code>D1.0 FG / D1.3 FJR</code> · FAF <code>D6.2 FG / D6.5 FJR</code></td>
+                  <td><strong>FJR DME always reads +0.3 NM greater than FG ILS DME</strong> (e.g., <code>4.0 FG = 4.3 FJR</code>; <code>ESPIG 6.7 FG = 7.0 FJR</code>). Crucial when flying LOC without FG DME.<div class="zh zh-sub">所有点上 FJR 距离固定比 FG 大 0.3 NM；无 FG DME 时必须改用 FJR 对照表。</div></td>
+                </tr>
+                <tr>
+                  <td><strong>3. 3.00° Profile Geometry</strong><div class="zh zh-sub">3.00° 下滑道坡度验算</div></td>
+                  <td><code>GS 3.00°</code> · <code>TCH 50'</code> · <code>D6.2 FG = 2000'</code></td>
+                  <td>\(3.00^\circ \Rightarrow 6076 \times \tan 3^\circ = 318.4\,\text{ft/NM}\). At \(D6.2\): \(6.2 \times 318.4 + 50 + 6 \approx 2030'\). Check altitudes match <code>GS 1300'</code> at D4.0 and <code>GS 610'</code> at D1.8.<div class="zh zh-sub">精确坡度 \(318.4\,\text{ft/NM}\)；在 D4.0、D1.8 核对下拉高度确认未捕获假下滑道。</div></td>
+                </tr>
+                <tr>
+                  <td><strong>4. Ground Speed → ROD</strong><div class="zh zh-sub">地速与下降率转换表</div></td>
+                  <td><code>70→372</code> · <code>100→531</code> · <code>120→637</code> · <code>140→743</code> · <code>160→849</code></td>
+                  <td>Exact chart table uses \(V_z = \text{GS} \times 5.308\,\text{ft/min}\) for \(3.00^\circ\) (slightly steeper than Class 6 mental shortcut \(5 \times \text{GS} = 700\) at 140 kt).<div class="zh zh-sub">140 kt 查表得 <code>743 ft/min</code>；比课上 5×GS 略高因 3° 精确斜率为 5.31 倍。</div></td>
+                </tr>
+                <tr>
+                  <td><strong>5. ILS vs LOC (GS Out)</strong><div class="zh zh-sub">精密 3D 与非精密 2D 区别</div></td>
+                  <td>ILS <code>DA(H) 206'</code> · LOC <code>CDFA MDA(H) 330'(324')</code></td>
+                  <td>ILS is <strong>3D Precision</strong> (uses DA + RVR 750m full ALS). LOC (GS out) is <strong>2D Non-Precision</strong>: descend via FJR/FG DME table, respect <code>580'</code> stepdown, do not dip below MDA, turn no earlier than MAP <code>D1.0 FG</code>.<div class="zh zh-sub">ILS 为 3D 用决断高 DA；LOC 无下滑道为 2D 用最低下降高 MDA 且不可提前转复飞。</div></td>
+                </tr>
+                <tr>
+                  <td><strong>6. Missed Approach Track</strong><div class="zh zh-sub">复飞程序路径与限速</div></td>
+                  <td><code>310' → RIGHT 3000' → R-329 → D6.0 FJR → VOR → ESPIG 3000'</code></td>
+                  <td>Right turn avoids terrain/urban areas SW; intercept <code>R-329</code> outbound to <code>D6.0 FJR</code>, turn RIGHT (<code>MAX 185 KT</code>) to FJR VOR then join <code>ESPIG</code> hold at <code>3000'</code> (climb to <code>1400'</code> prior to accelerating).<div class="zh zh-sub">直爬 310' 右转切 R-329 至 D6.0 FJR，限速 185 kt 右转回台再进 ESPIG 3000' 等待。</div></td>
+                </tr>
+                <tr>
+                  <td><strong>7. MSA &amp; Circling Prohibition</strong><div class="zh zh-sub">最低扇区高度与盘旋禁区</div></td>
+                  <td>Sector 1 (N): <code>5000'</code> · Sector 2 (S): <code>2800'</code> · <code>No SW Circling</code></td>
+                  <td>North sector higher due to Cévennes terrain (<code>4800'/1900'</code> inside 9 NM w/ DME); Circle-to-Land <strong>Prohibited Southwest of RWY</strong>; Cat B <code>630'(624') V1600m</code>.<div class="zh zh-sub">北侧山区 MSA 5000'、南侧海面 2800'；跑道西南禁止目视盘旋。</div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           MODULE 9 · ACTIVE REVISION: 12 TRAPS, TRILINGUAL GLOSSARY & 24 QCM
            ================================================================== -->
       <section class="module-section" id="mod-revision">
         <div class="module-header">
           <div>
-            <div class="module-kicker">Module 07 · Révision Active &amp; Auto-Évaluation</div>
-            <h2>Pièges d'Examen, Lexique Trilingue &amp; Quiz <span class="zh zh-inline">12 大易错陷阱、三语术语库与 18 题考前自测</span></h2>
+            <div class="module-kicker">Module 09 · Active Exam Simulation &amp; Vocabulary</div>
+            <h2>24-Question English QCM, 12 Exam Traps &amp; Glossary <span class="zh zh-inline">24题全英文仿真自测、12大易错点与英中词表</span></h2>
           </div>
-          <button class="master-toggle" data-master="mod-revision">○ Marquer maîtrisé</button>
+          <button class="master-toggle" data-master="mod-revision">○ Mark Mastered</button>
         </div>
 
-        <!-- 18-QUESTION INTERACTIVE QUIZ -->
+        <!-- 24-QUESTION INTERACTIVE QUIZ -->
         <div class="card">
-          <h3><span class="tag tag-emerald">AUTO-TEST · 18 QUESTIONS</span> Quiz de Révision (Issu des Cours 1–6 &amp; Guides) <span class="zh zh-inline">全课程互动自测题（含中法详析）</span></h3>
+          <h3><span class="tag tag-emerald">PART 1 QCM DRILL · 24 QUESTIONS</span> Full-Syllabus English Exam Quiz (Lectures 1–6 + TD 1–4 + LFMT 11-1) <span class="zh zh-inline">全英文选择题强化自测（含双语解析）</span></h3>
           <div class="quiz-card" id="quiz-container"></div>
         </div>
 
         <!-- 12 CLASSIC EXAM TRAPS -->
         <div class="card">
-          <h3><span class="tag tag-rose">PIÈGES CLASSIQUES · 12 易错清单</span> Les 12 Erreurs Fatales à Éviter à l'Examen</h3>
+          <h3><span class="tag tag-rose">CRITICAL SAFEGUARDS · 12 EXAM TRAPS</span> The 12 Fatal Sign &amp; Concept Errors to Avoid</h3>
           <div class="trap-grid" id="trap-cards-grid"></div>
         </div>
 
-        <!-- TRILINGUAL GLOSSARY -->
+        <!-- EN / CN / ABBR GLOSSARY -->
         <div class="card">
-          <h3><span class="tag">LEXIQUE FR / EN / ZH</span> Glossaire Technique Trilingue <span class="zh zh-inline">法-英-中核心专业术语对照表</span></h3>
+          <h3><span class="tag">EXAM GLOSSARY · EN / ABBR / ZH</span> Complete Technical Terminology Reference <span class="zh zh-inline">全课+进近图英中专业术语速查表</span></h3>
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-bottom:12px;">
             <div class="filter-pills" style="margin:0;">
-              <button class="preset-btn active" data-gl-filter="ALL">Tous</button>
+              <button class="preset-btn active" data-gl-filter="ALL">All</button>
               <button class="preset-btn" data-gl-filter="S1">S1</button>
               <button class="preset-btn" data-gl-filter="S2">S2</button>
               <button class="preset-btn" data-gl-filter="S3">S3</button>
@@ -1073,11 +1238,11 @@
               <button class="preset-btn" data-gl-filter="S5">S5</button>
               <button class="preset-btn" data-gl-filter="S6">S6</button>
             </div>
-            <input type="text" id="glossary-search" class="num-input" style="max-width:260px;" placeholder="Filtrer un terme... / 筛选术语" />
+            <input type="text" id="glossary-search" class="num-input" style="max-width:260px;" placeholder="Filter term... / 筛选术语" />
           </div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Cours</th><th>Français</th><th>English</th><th>中文</th><th>Définition</th></tr></thead>
+              <thead><tr><th>Class</th><th>English Exam Term</th><th>Symbol / Abbr</th><th>中文</th><th>Definition &amp; Notes</th></tr></thead>
               <tbody id="glossary-body"></tbody>
             </table>
           </div>
@@ -1088,25 +1253,27 @@
 
     <!-- RIGHT STICKY UTILITY RAIL -->
     <aside class="right-rail">
-      <div class="rail-title">Sur cette page · 本页导航</div>
+      <div class="rail-title">On This Page · 本页导航</div>
       <ul class="toc-list">
-        <li><a href="#mod-1" class="active">01 · Fondamentaux &amp; Airspace</a></li>
-        <li><a href="#mod-2">02 · Terre, WGS-84 &amp; UTC</a></li>
-        <li><a href="#mod-3">03 · 3 Nords, ADF &amp; VOR</a></li>
-        <li><a href="#mod-4">04 · Triangle des Vitesses</a></li>
-        <li><a href="#mod-5">05 · Projections &amp; Vol IFR</a></li>
+        <li><a href="#mod-1" class="active">01 · Fundamentals &amp; Airspace</a></li>
+        <li><a href="#mod-2">02 · Earth, WGS-84 &amp; UTC</a></li>
+        <li><a href="#mod-3">03 · 3 Norths, ADF &amp; VOR</a></li>
+        <li><a href="#mod-4">04 · Wind Triangle &amp; DR</a></li>
+        <li><a href="#mod-5">05 · Projections &amp; IFR Ops</a></li>
         <li><a href="#mod-6">06 · VNAV &amp; Brief A→B</a></li>
-        <li><a href="#mod-revision">★ Quiz, Pièges &amp; Lexique</a></li>
+        <li><a href="#mod-exam-td">TD · Exam Priorities &amp; TD 1–4</a></li>
+        <li><a href="#mod-lfmt">11-1 · LFMT Chart Deep Dive</a></li>
+        <li><a href="#mod-revision">★ 24 QCM, Traps &amp; Glossary</a></li>
       </ul>
 
       <div class="rail-box">
-        <h4>Raccourcis Clavier · 快捷键</h4>
-        <p><span class="kbd-hint">B</span> Basculer 中法双语对照<br/><span class="kbd-hint">F</span> Ouvrir les 10 Formules<br/><span class="kbd-hint">Esc</span> Fermer fenêtre / carte</p>
+        <h4>Shortcuts · 快捷键</h4>
+        <p><span class="kbd-hint">B</span> Toggle EN/CN Bilingual<br/><span class="kbd-hint">F</span> Open 10 Formulas<br/><span class="kbd-hint">Esc</span> Close modal / chart</p>
       </div>
 
       <div class="rail-box" style="border-left:3px solid var(--accent-gold);">
-        <h4>Règle d'Or · 必背口诀</h4>
-        <p>\(\text{Mag} \rightarrow \text{Vrai}\) : Est (\(+\)), Ouest (\(-\))<br/>\(\text{Vrai} \rightarrow \text{Mag}\) : Est (\(-\)), Ouest (\(+\))<br/><strong>Froid</strong> : <em>Look out below!</em></p>
+        <h4>Memory Hooks · 必背口诀</h4>
+        <p>\(\text{Mag} \rightarrow \text{True}\): East (\(+\)), West (\(-\))<br/>\(\text{True} \rightarrow \text{Mag}\): East (\(-\)), West (\(+\))<br/><strong>Cold Air</strong>: <em>Look out below!</em></p>
       </div>
     </aside>
 
@@ -1117,7 +1284,7 @@
     <div class="drawer-panel">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
         <div>
-          <strong style="font-size:1.1rem;">Les 10 Formules du Cours</strong>
+          <strong style="font-size:1.1rem;">The 10 Master Course Formulas</strong>
           <div class="zh zh-sub">全课核心十大公式速查表 (Class 6 E28)</div>
         </div>
         <button class="pill-btn" id="btn-close-drawer">✕</button>
@@ -1128,7 +1295,7 @@
 
   <!-- REAL CHART ZOOM LIGHTBOX -->
   <div class="lightbox" id="lightbox">
-    <button class="lightbox-close" id="lightbox-close" aria-label="Fermer">✕</button>
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close">✕</button>
     <img id="lightbox-img" src="" alt="Aeronautical Chart" />
     <div class="lightbox-bar">
       <span id="lightbox-cap"></span>

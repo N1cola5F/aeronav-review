@@ -1402,6 +1402,94 @@ input[type="range"] {
 }
 
 /* ==========================================================================
+   Exam Priority Guide, TD Tabs & LFMT 11-1 Interactive Plate Decoder
+   ========================================================================== */
+.priority-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.priority-card {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+}
+
+.priority-card.tier-1 {
+  border-left: 4px solid var(--accent-rose);
+}
+
+.priority-card.tier-2 {
+  border-left: 4px solid var(--accent-amber);
+}
+
+.priority-card.tier-3 {
+  border-left: 4px solid var(--accent-primary);
+}
+
+.td-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.lfmt-viewer-grid {
+  display: grid;
+  grid-template-columns: minmax(290px, 0.98fr) minmax(0, 1.08fr);
+  gap: 18px;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .lfmt-viewer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lfmt-plate-wrap {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  cursor: zoom-in;
+  box-shadow: var(--shadow-sm);
+}
+
+.lfmt-plate-wrap img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lfmt-overlay-box {
+  position: absolute;
+  border: 2.5px solid #2563EB;
+  background: rgba(37, 99, 235, 0.14);
+  border-radius: 5px;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.65), 0 0 18px rgba(37, 99, 235, 0.45);
+  pointer-events: none;
+  transition: top 0.25s ease, left 0.25s ease, width 0.25s ease, height 0.25s ease, opacity 0.25s ease;
+}
+
+.lfmt-overlay-box.is-overview {
+  border-style: dashed;
+  background: rgba(37, 99, 235, 0.04);
+  box-shadow: none;
+}
+
+.lfmt-zone-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+/* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
 @media (max-width: 1279px) {

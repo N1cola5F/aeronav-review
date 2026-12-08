@@ -398,10 +398,10 @@
     const toggleBtn = document.querySelector(`[data-anim-toggle="${key}"]`);
     function syncBtn() {
       if (!toggleBtn) return;
-      const isCompact = !toggleBtn.textContent.includes('Animation') && !toggleBtn.textContent.includes('Lecture');
+      const isCompact = !toggleBtn.textContent.includes('Animation') && !toggleBtn.textContent.includes('Play');
       toggleBtn.classList.toggle('paused', entry.paused);
       toggleBtn.textContent = entry.paused
-        ? (isCompact ? '▶' : '▶ Lecture')
+        ? (isCompact ? '▶' : '▶ Play')
         : (isCompact ? '⏸' : '⏸ Animation');
     }
     if (toggleBtn) {
@@ -720,24 +720,24 @@
 
       // North Pole label placed cleanly above the polar axis tip
       if (poleN.z >= -0.2) {
-        drawTextClamped(ctx, 'PN (90°N)', poleN.x, poleN.y - 20, w, h, '#E2B857', 11, true, 'center');
+        drawTextClamped(ctx, 'NP (90°N)', poleN.x, poleN.y - 20, w, h, '#E2B857', 11, true, 'center');
       }
 
       // Top readable badges
-      drawBadge(ctx, `Orthodromie : ${Math.round(ortho)} NM`, 12, 20, {
+      drawBadge(ctx, `Great Circle (GC) : ${Math.round(ortho)} NM`, 12, 20, {
         w, h, align: 'left', color: '#34D399', border: 'rgba(52, 211, 153, 0.5)', fontSize: 11.5
       });
-      drawBadge(ctx, `Loxodromie (${phi.toFixed(0)}°N) : ${Math.round(loxo)} NM`, 12, 46, {
+      drawBadge(ctx, `Rhumb Line (${phi.toFixed(0)}°N) : ${Math.round(loxo)} NM`, 12, 46, {
         w, h, align: 'left', color: '#FBBF24', border: 'rgba(245, 158, 11, 0.5)', fontSize: 11.5
       });
 
       if (fOrtho >= 0.99 && gain > 2) {
-        drawBadge(ctx, `✓ Arrivée (−${Math.round(gain)} NM)`, w - 12, 20, {
+        drawBadge(ctx, `✓ GC Arrived (−${Math.round(gain)} NM)`, w - 12, 20, {
           w, h, align: 'right', color: '#34D399', border: 'rgba(52, 211, 153, 0.65)', fontSize: 11
         });
       }
 
-      drawTextClamped(ctx, `WGS-84 : a = 6 378 137 m · f = 1/298,257 · 1 NM = 1′ méridien`, 12, h - 10, w, h, '#94A3B8', 11, false, 'left');
+      drawTextClamped(ctx, `WGS-84 : a = 6 378 137 m · f = 1/298.257 · 1 NM = 1′ meridian`, 12, h - 10, w, h, '#94A3B8', 11, false, 'left');
     }
 
     let earthLastPt = null;
@@ -791,7 +791,7 @@
         while (t >= 1440) { t -= 1440; day++; }
         const hh = String(Math.floor(t / 60)).padStart(2, '0');
         const mm = String(t % 60).padStart(2, '0');
-        const dayStr = day === 0 ? '' : (day > 0 ? ` (J+${day})` : ` (J${day})`);
+        const dayStr = day === 0 ? '' : (day > 0 ? ` (Day+${day})` : ` (Day${day})`);
         return { text: `${hh}:${mm}${dayStr}`, day, hhmm: `${hh}:${mm}` };
       }
 
@@ -846,10 +846,10 @@
       ctx.beginPath(); ctx.moveTo(xArr, axisY + 5); ctx.lineTo(xArr, yArrBadge - 8); ctx.stroke();
       ctx.fillStyle = '#FBBF24'; ctx.beginPath(); ctx.arc(xDep, axisY, 5, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#34D399'; ctx.beginPath(); ctx.arc(xArr, axisY, 5, 0, Math.PI * 2); ctx.fill();
-      drawBadge(ctx, `Départ UTC${st.z1 >= 0 ? '+' : ''}${st.z1} (${st.z1 * 15}°)`, xDep, yDepBadge, {
+      drawBadge(ctx, `Dep UTC${st.z1 >= 0 ? '+' : ''}${st.z1} (${st.z1 * 15}°)`, xDep, yDepBadge, {
         w, h, color: '#FDE68A', border: 'rgba(251, 191, 36, 0.5)', fontSize: 10.5, padX: 6, padY: 2
       });
-      drawBadge(ctx, `Arrivée UTC${st.z2 >= 0 ? '+' : ''}${st.z2} (${st.z2 * 15}°)`, xArr, yArrBadge, {
+      drawBadge(ctx, `Arr UTC${st.z2 >= 0 ? '+' : ''}${st.z2} (${st.z2 * 15}°)`, xArr, yArrBadge, {
         w, h, color: '#6EE7B7', border: 'rgba(52, 211, 153, 0.5)', fontSize: 10.5, padX: 6, padY: 2
       });
 
@@ -876,7 +876,7 @@
       ctx.beginPath(); ctx.moveTo(trackStart, pipeY); ctx.lineTo(acX, pipeY); ctx.stroke();
       drawAircraft(ctx, acX, pipeY, 90, 0.70, '#38BDF8');
 
-      drawBadge(ctx, `Départ Loc ${st.depLoc.hhmm}`, b1X, pipeY, { w, h, color: '#FDE68A', border: 'rgba(251,191,36,0.55)', fontSize: 11.5 });
+      drawBadge(ctx, `Dep Loc ${st.depLoc.hhmm}`, b1X, pipeY, { w, h, color: '#FDE68A', border: 'rgba(251,191,36,0.55)', fontSize: 11.5 });
       drawBadge(ctx, txtB2, b2X, pipeY, { w, h, color: '#93C5FD', border: 'rgba(56,189,248,0.55)', fontSize: 11.5 });
       drawBadge(ctx, `+${st.eh}h${String(st.em).padStart(2, '0')} EET`, (b2X + b3X) / 2, pipeY - 24, { w, h, color: '#E2E8F0', border: 'rgba(148,163,184,0.35)', fontSize: 10.5 });
       drawBadge(ctx, txtB3, b3X, pipeY, { w, h, color: '#60A5FA', border: 'rgba(96,165,250,0.6)', fontSize: 11.5 });
@@ -922,7 +922,7 @@
 
       document.getElementById('n-rv-val').textContent = fmtAngle(rv);
       document.getElementById('n-dm-val').textContent = dm === 0 ? '0°' : (dm > 0 ? `+${dm}° E` : `${dm}° W`);
-      document.getElementById('n-x-val').textContent = x === 0 ? '0°' : (x > 0 ? `+${x}° (droite)` : `${x}° (gauche)`);
+      document.getElementById('n-x-val').textContent = x === 0 ? '0°' : (x > 0 ? `+${x}° (right)` : `${x}° (left)`);
       document.getElementById('n-d-val').textContent = d === 0 ? '0°' : (d > 0 ? `+${d}° E` : `${d}° W`);
 
       document.getElementById('out-rm').textContent = fmtAngle(rm);
@@ -933,23 +933,23 @@
       const alertEl = document.getElementById('n-sign-alert');
       const stepOp = v => v === 0 ? '± 0°' : (v > 0 ? `− ${v}°` : `+ ${Math.abs(v)}°`);
       const notes = [];
-      if (dm < 0) notes.push(`Dm Ouest (${dm}°) → Rm = ${rv}° − (${dm}°) = ${Math.round(rm)}° (« moins par moins fait plus ! »)`);
-      if (x < 0) notes.push(`Dérive gauche (${x}°) → Cm = ${Math.round(rm)}° − (${x}°) = ${Math.round(cm)}°`);
-      if (!notes.length) notes.push(`Chaîne directe : ${rv}° ${stepOp(dm)} = ${Math.round(rm)}° ${stepOp(x)} = ${Math.round(cm)}° ${stepOp(d)} = ${Math.round(cc)}°`);
+      if (dm < 0) notes.push(`West Var (${dm}°) → MT = ${rv}° − (${dm}°) = ${Math.round(rm)}° ('minus a negative = plus!')`);
+      if (x < 0) notes.push(`Left Drift (${x}°) → MH = ${Math.round(rm)}° − (${x}°) = ${Math.round(cm)}°`);
+      if (!notes.length) notes.push(`Direct chain: ${rv}° ${stepOp(dm)} = ${Math.round(rm)}° ${stepOp(x)} = ${Math.round(cm)}° ${stepOp(d)} = ${Math.round(cc)}°`);
       alertEl.textContent = notes.join('  |  ');
 
       const { ctx, w, h } = setupCanvas(canvas, 520, 360);
       drawGridBg(ctx, w, h, 28);
       const placer = createLabelPlacer(w, h);
 
-      // Top Pipeline Bar (clear signed operations without confusing "−(−x)"!)
-      placer.badge(ctx, `Rv ${fmtAngle(rv)}  ${stepOp(dm)} ⇒ Rm ${fmtAngle(rm)}  ${stepOp(x)} ⇒ Cm ${fmtAngle(cm)}  ${stepOp(d)} ⇒ Cc ${fmtAngle(cc)}`, w / 2, 18, {
+      // Top Pipeline Bar (clear signed operations)
+      placer.badge(ctx, `TT ${fmtAngle(rv)}  ${stepOp(dm)} ⇒ MT ${fmtAngle(rm)}  ${stepOp(x)} ⇒ MH ${fmtAngle(cm)}  ${stepOp(d)} ⇒ CH ${fmtAngle(cc)}`, w / 2, 18, {
         color: '#FDE68A', border: 'rgba(226, 184, 87, 0.45)', fontSize: 11, bold: true
       });
 
       const cx = 260, cy = 198, R = 96;
       placer.reserve(cx - 22, cy - 22, 44, 44);
-      const legBox = placer.text(ctx, '━ Nv (Vrai)   ━ Nm (Mag)   ┄ Nc (Compas)   ━▶▶ Route   ┄▶ Cap (Nez)', w / 2, h - 8, '#94A3B8', 10.5, false, 'center');
+      const legBox = placer.text(ctx, '━ TN (True)   ━ MN (Mag)   ┄ CN (Comp)   ━▶▶ Track   ┄▶ Hdg (Nose)', w / 2, h - 8, '#94A3B8', 10.5, false, 'center');
       placer.reserve(legBox.x, legBox.y - 4, legBox.w, legBox.h + 6);
 
       // Compass rose ticks & degree numbers
@@ -978,43 +978,43 @@
       const nmAngle = dm;
       const ncAngle = dm + d;
 
-      // Shaded Dm arc (Nv 0 -> Nm)
+      // Shaded Dm arc (TN 0 -> MN)
       if (Math.abs(dm) > 0.5) {
         drawAngleArc(ctx, cx, cy, 48, 0, nmAngle, '#F59E0B', dm < 0, 0.16);
       }
-      // Shaded d arc (Nm -> Nc)
+      // Shaded d arc (MN -> CN)
       if (Math.abs(d) > 0.5) {
         drawAngleArc(ctx, cx, cy, 34, nmAngle, ncAngle, '#A78BFA', d < 0, 0.18);
       }
 
-      // Nv (True North)
+      // TN (True North)
       drawVector(ctx, cx, cy, cx, cy - R - 10, '#38BDF8', 2.4, 1);
-      placer.badge(ctx, 'Nv 000°', cx, cy - R - 26, { color: '#38BDF8', border: 'rgba(56,189,248,0.5)', fontSize: 10.5 });
+      placer.badge(ctx, 'TN 000°', cx, cy - R - 26, { color: '#38BDF8', border: 'rgba(56,189,248,0.5)', fontSize: 10.5 });
 
-      // Nm (Magnetic North)
+      // MN (Magnetic North)
       const nmRad = (nmAngle - 90) * DEG;
       const nmTipX = cx + R * Math.cos(nmRad), nmTipY = cy + R * Math.sin(nmRad);
       drawVector(ctx, cx, cy, nmTipX, nmTipY, '#F59E0B', 2.2, 1);
       const nmPushX = dm >= 0 ? Math.max(24, 52 - Math.abs(dm)) : -Math.max(24, 52 - Math.abs(dm));
-      placer.badge(ctx, `Nm (Dm ${dm >= 0 ? '+' : ''}${dm}°)`, cx + (R + 24) * Math.cos(nmRad) + nmPushX, cy + (R + 24) * Math.sin(nmRad), {
+      placer.badge(ctx, `MN (Var ${dm >= 0 ? '+' : ''}${dm}°)`, cx + (R + 24) * Math.cos(nmRad) + nmPushX, cy + (R + 24) * Math.sin(nmRad), {
         color: '#FBBF24', border: 'rgba(245,158,11,0.5)', fontSize: 10.5, padX: 5, padY: 3, leader: true
       });
 
-      // Nc (Compass North)
+      // CN (Compass North)
       const ncRad = (ncAngle - 90) * DEG;
       const ncTipX = cx + (R - 14) * Math.cos(ncRad), ncTipY = cy + (R - 14) * Math.sin(ncRad);
       drawVector(ctx, cx, cy, ncTipX, ncTipY, '#A78BFA', 1.8, 1, true);
       if (Math.abs(d) >= 1) {
         const ncLblRad = ncRad + (d >= 0 ? 0.14 : -0.14);
-        placer.text(ctx, 'Nc', cx + (R - 8) * Math.cos(ncLblRad), cy + (R - 8) * Math.sin(ncLblRad), '#C4B5FD', 10.5, true, 'center');
+        placer.text(ctx, 'CN', cx + (R - 8) * Math.cos(ncLblRad), cy + (R - 8) * Math.sin(ncLblRad), '#C4B5FD', 10.5, true, 'center');
       }
 
-      // Shaded Drift X sector (Cap Cv -> Route Rv)
+      // Shaded Drift X sector (TH -> TT)
       if (Math.abs(x) > 0.5) {
         drawAngleArc(ctx, cx, cy, 62, cv, rv, '#FB7185', x < 0, 0.18);
       }
 
-      // Route Vraie (Track, emerald 2 chevrons) + animated ground track dots
+      // True Track (emerald 2 chevrons) + animated ground track dots
       const rvRad = (rv - 90) * DEG;
       const rTipX = cx + R * Math.cos(rvRad), rTipY = cy + R * Math.sin(rvRad);
       drawVector(ctx, cx, cy, rTipX, rTipY, '#34D399', 2.8, 2);
@@ -1029,12 +1029,12 @@
       }
       ctx.globalAlpha = 1;
 
-      // Cap Vrai (Heading, rose/gold 1 chevron)
+      // True Heading (rose/gold 1 chevron)
       const cvRad = (cv - 90) * DEG;
       const cTipX = cx + (R - 14) * Math.cos(cvRad), cTipY = cy + (R - 14) * Math.sin(cvRad);
       drawVector(ctx, cx, cy, cTipX, cTipY, '#FB7185', 2.2, 1, true);
 
-      // Animated crosswind cue cleanly outside the Cv/Rv sector
+      // Animated crosswind cue cleanly outside the TH/TT sector
       if (Math.abs(x) >= 1) {
         const perpRad = rvRad + (x > 0 ? -Math.PI / 2 : Math.PI / 2);
         const wOff = ((animTime * 24) % 20);
@@ -1047,17 +1047,17 @@
 
       drawAircraft(ctx, cx, cy, cv, 0.96, '#FBBF24');
 
-      // Labels for Route & Cap placed cleanly OUTSIDE compass ring with angular separation
+      // Labels for Track & Heading placed cleanly OUTSIDE compass ring with angular separation
       const rLblX = cx + (R + 28) * Math.cos(rvRad);
       const rLblY = cy + (R + 28) * Math.sin(rvRad);
-      placer.badge(ctx, `Route Rv ${fmtAngle(rv)}`, rLblX, rLblY, {
+      placer.badge(ctx, `Track TT ${fmtAngle(rv)}`, rLblX, rLblY, {
         color: '#34D399', border: 'rgba(52,211,153,0.55)', fontSize: 10.5, leader: true
       });
       if (Math.abs(x) >= 2) {
         const sepDir = x > 0 ? -1 : 1;
         const cLblAngle = (Math.abs(x) < 28 ? rv + sepDir * 28 : cv) - 90;
         const cLblRad = cLblAngle * DEG;
-        placer.badge(ctx, `Cap Cv ${fmtAngle(cv)} (X ${x > 0 ? '+' : ''}${x}°)`, cx + (R + 30) * Math.cos(cLblRad), cy + (R + 30) * Math.sin(cLblRad), {
+        placer.badge(ctx, `Hdg TH ${fmtAngle(cv)} (X ${x > 0 ? '+' : ''}${x}°)`, cx + (R + 30) * Math.cos(cLblRad), cy + (R + 30) * Math.sin(cLblRad), {
           color: '#FDA4AF', border: 'rgba(251,113,133,0.55)', fontSize: 10.5, leader: true
         });
       }
@@ -1103,8 +1103,8 @@
       const rel = mod360(cap + gt); // QDM (bearing TO station)
       const radiale = mod360(rel + 180); // QDR (radial FROM station)
       const side = (gt === 0 || gt === 180)
-        ? (gt === 0 ? 'Devant (000°)' : 'Derrière (180°)')
-        : (gt < 180 ? `À DROITE (${Math.round(gt)}°)` : `À GAUCHE (${Math.round(360 - gt)}°)`);
+        ? (gt === 0 ? 'Ahead (000°)' : 'Behind (180°)')
+        : (gt < 180 ? `RIGHT (${Math.round(gt)}°)` : `LEFT (${Math.round(360 - gt)}°)`);
 
       // Exact VOR TO/FROM & CDI Deflection (+ = needle right, - = needle left)
       const diffTo = wrap180(rel - obs);
@@ -1119,14 +1119,14 @@
       document.getElementById('vor-rel-out').textContent = `${fmtAngle(rel)} (TO)`;
       document.getElementById('vor-rad-out').textContent = `R-${fmtAngle(radiale)} (FROM)`;
       document.getElementById('vor-side-out').textContent = side;
-      document.getElementById('vor-flag-out').textContent = isOff ? 'OFF / ABEAM' : (isTo ? '▲ TO (Vers station)' : '▼ FROM (S\'éloigne)');
+      document.getElementById('vor-flag-out').textContent = isOff ? 'OFF / ABEAM' : (isTo ? '▲ TO (Toward stn)' : '▼ FROM (Away)');
 
       const { ctx, w, h } = setupCanvas(canvas, 520, 340);
       drawGridBg(ctx, w, h, 26);
 
       // Left Map Pane (0 .. 310)
       const mx = 152, my = 164, dist = 72;
-      drawTextClamped(ctx, 'VUE CARTE (NED)', 12, 20, w, h, '#94A3B8', 11.5, true, 'left');
+      drawTextClamped(ctx, 'MAP VIEW (NED)', 12, 20, w, h, '#94A3B8', 11.5, true, 'left');
 
       // Selected OBS course line through VOR station
       const obsRad = (obs - 90) * DEG;
@@ -1182,7 +1182,7 @@
       ctx.arc(ax + (mx - ax) * pf, ay + (my - ay) * pf, 3.2, 0, Math.PI * 2);
       ctx.fill();
 
-      // At aircraft: North ray, Cap vector, Relèvement & Gisement arcs
+      // At aircraft: North ray, Heading vector, Bearing & Relative Bearing arcs
       drawVector(ctx, ax, ay, ax, ay - 38, 'rgba(248, 250, 252, 0.55)', 1.4, 1, true);
       const capR = (cap - 90) * DEG;
       drawVector(ctx, ax, ay, ax + 42 * Math.cos(capR), ay + 42 * Math.sin(capR), '#FBBF24', 2.2, 1);
@@ -1195,16 +1195,16 @@
       drawAircraft(ctx, ax, ay, cap, 0.92, '#FBBF24');
 
       // Map bottom badges
-      drawBadge(ctx, `Radiale ${fmtAngle(radiale)} (FROM)`, 78, h - 18, { w, h, color: '#38BDF8', border: 'rgba(56,189,248,0.5)', fontSize: 10.5 });
-      drawBadge(ctx, `Relevé ${fmtAngle(rel)} (TO)`, 224, h - 18, { w, h, color: '#34D399', border: 'rgba(52,211,153,0.5)', fontSize: 10.5 });
+      drawBadge(ctx, `Radial ${fmtAngle(radiale)} (FROM)`, 78, h - 18, { w, h, color: '#38BDF8', border: 'rgba(56,189,248,0.5)', fontSize: 10.5 });
+      drawBadge(ctx, `Bearing ${fmtAngle(rel)} (TO)`, 224, h - 18, { w, h, color: '#34D399', border: 'rgba(52,211,153,0.5)', fontSize: 10.5 });
 
       // Divider
       ctx.strokeStyle = '#1E3A5F'; ctx.lineWidth = 1.2;
       ctx.beginPath(); ctx.moveTo(312, 10); ctx.lineTo(312, h - 10); ctx.stroke();
 
-      // Right Top: ADF Dial (Fixed Card: 0 = Nez)
+      // Right Top: ADF Dial (Fixed Card: 0 = Nose)
       const adfX = 416, adfY = 92, adfR = 60;
-      drawTextClamped(ctx, `ADF · Gt ${fmtAngle(gt)}`, 416, 19, w, h, '#FDE68A', 11, true, 'center');
+      drawTextClamped(ctx, `ADF · RB ${fmtAngle(gt)}`, 416, 19, w, h, '#FDE68A', 11, true, 'center');
       ctx.fillStyle = '#040C1A';
       ctx.beginPath(); ctx.arc(adfX, adfY, adfR, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = '#475569'; ctx.lineWidth = 2; ctx.stroke();
@@ -1402,15 +1402,15 @@
       const tav2 = isCalm ? tsv : (isHead ? tsv + (tsv * tc) / 60 : tsv - (tsv * tc) / 60);
       const uncR = (vp / 10) * (tav1 / 60);
 
-      document.getElementById('w-alpha').textContent = isCalm ? '0° (Sans vent)' : `${Math.round(alpha)}° (${isHead ? 'Face / 顶风' : 'Arrière / 顺风'})`;
+      document.getElementById('w-alpha').textContent = isCalm ? '0° (No wind)' : `${Math.round(alpha)}° (${isHead ? 'Headwind / 顶风' : 'Tailwind / 顺风'})`;
       document.getElementById('w-comp').textContent = `Ve ${veffSigned >= 0 ? '+' : ''}${veffSigned.toFixed(1)} kt · Vt ${vtMag.toFixed(1)} kt`;
       document.getElementById('w-x-out').textContent = isCalm || Math.abs(xMental) < 0.05
-        ? '0° (sans dérive)'
-        : `X ${xMental >= 0 ? '+' : ''}${xMental.toFixed(1)}° (${xMental >= 0 ? 'droite' : 'gauche'})`;
+        ? '0° (no drift)'
+        : `X ${xMental >= 0 ? '+' : ''}${xMental.toFixed(1)}° (${xMental >= 0 ? 'right' : 'left'})`;
       document.getElementById('w-cm-out').textContent = `${fmtAngle(cmExact)} (WCA ${wcaSigned >= 0 ? '+' : ''}${wcaSigned.toFixed(1)}°)`;
-      document.getElementById('w-gs-out').textContent = `${Math.round(gsExact)} kt (Mental : ${Math.round(vsMental)} kt)`;
-      document.getElementById('w-t1-out').textContent = `${tav1.toFixed(1)} min (Fbav ${fbav.toFixed(2)})`;
-      document.getElementById('w-t2-out').textContent = `${tav2.toFixed(1)} min (Tsv ${tsv.toFixed(1)} · tc ${tc.toFixed(1)})`;
+      document.getElementById('w-gs-out').textContent = `${Math.round(gsExact)} kt (Mental: ${Math.round(vsMental)} kt)`;
+      document.getElementById('w-t1-out').textContent = `${tav1.toFixed(1)} min (Fbw ${fbav.toFixed(2)})`;
+      document.getElementById('w-t2-out').textContent = `${tav2.toFixed(1)} min (Tnw ${tsv.toFixed(1)} · tc ${tc.toFixed(1)})`;
       document.getElementById('w-unc-out').textContent = `R = ${uncR.toFixed(1)} NM (${(vp / 10).toFixed(0)} NM/h)`;
 
       const { ctx, w, h } = setupCanvas(canvas, 520, 350);
@@ -1515,15 +1515,15 @@
       const placer = createLabelPlacer(w, h);
       placer.reserve(acX - 18, acY - 18, 36, 36);
       placer.reserve(w - 38, 4, 30, 48); // North arrow
-      placer.badge(ctx, `Vs = Vp + Vw  |  Fb = ${fb.toFixed(2)}  |  Xm = ${xm.toFixed(1)}°`, 12, 19, {
+      placer.badge(ctx, `GS = TAS + Wind | Fb = ${fb.toFixed(2)} | Xm = ${xm.toFixed(1)}°`, 12, 19, {
         align: 'left', color: '#E2E8F0', border: 'rgba(148,163,184,0.35)', fontSize: 11
       });
       drawVector(ctx, w - 26, 48, w - 26, 18, '#94A3B8', 1.6, 1);
       drawTextClamped(ctx, 'N', w - 26, 14, w, h, '#94A3B8', 10.5, true, 'center');
-      placer.badge(ctx, `Incertitude R = ${uncR.toFixed(1)} NM`, w - 12, h - 18, {
+      placer.badge(ctx, `Uncertainty R = ${uncR.toFixed(1)} NM`, w - 12, h - 18, {
         align: 'right', color: '#C4B5FD', border: 'rgba(167,139,250,0.45)', fontSize: 10.5
       });
-      placer.text(ctx, '━▶ Vp (Cap)   ━▶▶ Vs (Route)   ━▶▶▶ Vw (Vent)', 12, h - 12, '#94A3B8', 10.5, false, 'left');
+      placer.text(ctx, '━▶ TAS (Hdg)   ━▶▶ GS (Track)   ━▶▶▶ Wind', 12, h - 12, '#94A3B8', 10.5, false, 'left');
 
       const triCx = ox + (vxVp + vxVs) / 3;
       const triCy = oy + (vyVp + vyVs) / 3;
@@ -1538,15 +1538,15 @@
       };
       const vpPos = outwardPos(ox, oy, tipVpX, tipVpY, 0.44, 24);
       const vsPos = outwardPos(ox, oy, tipVsX, tipVsY, 0.50, 24);
-      placer.badge(ctx, `Vp ${vp} kt (Cap ${fmtAngle(cmExact)})`, vpPos.x, vpPos.y, {
+      placer.badge(ctx, `TAS ${vp} kt (HDG ${fmtAngle(cmExact)})`, vpPos.x, vpPos.y, {
         color: '#38BDF8', border: 'rgba(56,189,248,0.5)', fontSize: 10.5, leader: true
       });
-      placer.badge(ctx, `Vs ${Math.round(gsExact)} kt (Route ${fmtAngle(rm)})`, vsPos.x, vsPos.y, {
+      placer.badge(ctx, `GS ${Math.round(gsExact)} kt (TRK ${fmtAngle(rm)})`, vsPos.x, vsPos.y, {
         color: '#34D399', border: 'rgba(52,211,153,0.5)', fontSize: 10.5, leader: true
       });
       if (ws > 0) {
         const vwPos = outwardPos(tipVpX, tipVpY, tipVsX, tipVsY, 0.52, 26);
-        placer.badge(ctx, `Vw ${ws} kt`, vwPos.x, vwPos.y, {
+        placer.badge(ctx, `Wind ${ws} kt`, vwPos.x, vwPos.y, {
           color: '#FBBF24', border: 'rgba(245,158,11,0.55)', fontSize: 10.5, leader: true
         });
       }
@@ -1584,15 +1584,15 @@
 
     const infoMap = {
       mercator: {
-        fr: 'Mercator (Cylindrique conforme) : Loxodromie = droite ; Orthodromie = courbe vers le pôle ; fortes déformations aux hautes latitudes (cercles de Tissot ∝ sec φ).',
+        en: 'Mercator (Conformal Cylindrical): Rhumb Line = straight; Great Circle = curves poleward; severe high-latitude scale distortion (Tissot circles ∝ sec φ).',
         zh: '墨卡托（等角圆柱）：等角航线为直线，大圆航线弯向极地（30°N 跨 120° 经度顶点达 49.1°N）；高纬度比例尺与圆半径按 sec φ 严重放大。'
       },
       lambert: {
-        fr: 'Lambert Conique Conforme : Standard des cartes aéronautiques aux latitudes moyennes (France/IFR). Méridiens convergents ; Orthodromie ≈ droite ; mesurer Rv depuis le méridien local !',
+        en: 'Lambert Conformal Conic: Standard aeronautical chart at mid-latitudes (Europe/IFR). Meridians converge; Great Circle ≈ straight; always measure TT at local meridian!',
         zh: '兰伯特等角圆锥：中纬度航空图主力（法国/欧洲 IFR 标准）。经线向极地收敛；大圆近似直线，等角线向赤道弯曲；量角必须以当地倾斜经线为准。'
       },
       stereo: {
-        fr: 'Stéréographique Polaire : Conforme pour les hautes latitudes / régions polaires. Méridiens rayonnent du pôle ; Orthodromie ≈ droite près du pôle.',
+        en: 'Polar Stereographic: Conformal chart for high latitudes & polar routes. Meridians radiate from pole; Great Circle ≈ straight near pole.',
         zh: '极射赤面投影：极区与高纬度专用等角投影。经线从极点呈放射状展开，纬线为同心圆，极地大圆航线近似直线。'
       }
     };
@@ -1611,8 +1611,8 @@
       const prog = (animTime * 0.25) % 1;
       let orthoPts = [], loxoPts = [];
       const placer = createLabelPlacer(w, h);
-      placer.badge(ctx, '━ Orthodromie (Plus court)', 115, h - 16, { color: '#34D399', border: 'rgba(52,211,153,0.45)', fontSize: 10.5 });
-      placer.badge(ctx, '━ Loxodromie (Cap constant)', w - 120, h - 16, { color: '#FBBF24', border: 'rgba(245,158,11,0.45)', fontSize: 10.5 });
+      placer.badge(ctx, '━ Great Circle (Shortest)', 115, h - 16, { color: '#34D399', border: 'rgba(52,211,153,0.45)', fontSize: 10.5 });
+      placer.badge(ctx, '━ Rhumb Line (Const. Hdg)', w - 120, h - 16, { color: '#FBBF24', border: 'rgba(245,158,11,0.45)', fontSize: 10.5 });
 
       if (mode === 'mercator') {
         const yMap = lat => {
@@ -1621,7 +1621,7 @@
         };
         const xMap = lon => 88 + ((lon + 60) / 120) * (w - 118);
 
-        placer.badge(ctx, 'Mercator : Loxodromie droite · Orthodromie courbe (sommet 49.1°N)', w / 2, 18, {
+        placer.badge(ctx, 'Mercator: Straight Rhumb Line · Curved Great Circle (Apex 49.1°N)', w / 2, 18, {
           color: '#E2E8F0', border: 'rgba(56,189,248,0.45)', fontSize: 11
         });
 
@@ -1661,7 +1661,7 @@
           orthoPts.push({ x: xMap(lo), y: yMap(greatCircleLat(30, lo, 60)) });
         }
       } else if (mode === 'lambert') {
-        placer.badge(ctx, 'Lambert Conique : Orthodromie ≈ droite · Mesurer Rv sur méridien local', w / 2, 18, {
+        placer.badge(ctx, 'Lambert Conic: Great Circle ≈ Straight · Measure TT on Local Meridian', w / 2, 18, {
           color: '#E2E8F0', border: 'rgba(56,189,248,0.45)', fontSize: 11
         });
 
@@ -1704,12 +1704,12 @@
         // Show local tilted meridian measurement at A
         const pA = loxoPts[0], pANorth = projL(50, -60);
         drawVector(ctx, pA.x, pA.y, pANorth.x, pANorth.y, '#38BDF8', 1.8, 1);
-        placer.badge(ctx, 'Nv local (méridien)', pANorth.x + 28, pANorth.y - 12, {
+        placer.badge(ctx, 'Local TN (meridian)', pANorth.x + 28, pANorth.y - 12, {
           color: '#38BDF8', border: 'rgba(56,189,248,0.45)', fontSize: 10, padX: 5, padY: 2, leader: true
         });
       } else {
         // Polar Stereographic (oriented with lon=0 down so A->B arches around North Pole cleanly)
-        placer.badge(ctx, 'Stéréographique Polaire : Routes polaires (65°N, Δλ 120°)', w / 2, 18, {
+        placer.badge(ctx, 'Polar Stereographic: Polar Routes (65°N, Δλ 120°)', w / 2, 18, {
           color: '#E2E8F0', border: 'rgba(56,189,248,0.45)', fontSize: 11
         });
 
@@ -1732,7 +1732,7 @@
           ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(pOut.x, pOut.y); ctx.stroke();
         }
         ctx.fillStyle = '#38BDF8'; ctx.beginPath(); ctx.arc(cx, cy, 4, 0, Math.PI * 2); ctx.fill();
-        placer.badge(ctx, 'Pôle N', cx - 28, cy + 4, { color: '#38BDF8', border: 'rgba(56,189,248,0.45)', fontSize: 10, padX: 5, padY: 2 });
+        placer.badge(ctx, 'North Pole', cx - 32, cy + 4, { color: '#38BDF8', border: 'rgba(56,189,248,0.45)', fontSize: 10, padX: 5, padY: 2 });
 
         for (let i = 0; i <= 48; i++) {
           const lo = -60 + (120 * i) / 48;
@@ -1773,7 +1773,7 @@
         placer.badge(ctx, lbl, p.x + dx, p.y + 14, { fontSize: 10.5, padX: 5, padY: 2 });
       });
 
-      document.getElementById('proj-desc-fr').textContent = infoMap[mode].fr;
+      document.getElementById('proj-desc-fr').textContent = infoMap[mode].en;
       document.getElementById('proj-desc-zh').textContent = infoMap[mode].zh;
     }
 
@@ -1809,7 +1809,7 @@
       document.getElementById('dme-dist-val').textContent = `${dHoriz.toFixed(1)} NM`;
       document.getElementById('dme-slant-out').textContent = `${dSlant.toFixed(2)} NM`;
       document.getElementById('dme-err-out').textContent = dHoriz === 0
-        ? `+${diffNM.toFixed(2)} NM (Verticale station !)`
+        ? `+${diffNM.toFixed(2)} NM (Overhead station!)`
         : `+${diffNM.toFixed(2)} NM (+${errPct.toFixed(1)}%)`;
 
       const { ctx, w, h } = setupCanvas(canvas, 500, 250);
@@ -1875,14 +1875,14 @@
 
       // Collision-free badges
       if (dHoriz < 2) {
-        placer.badge(ctx, `Verticale : Sol 0 NM · DME = ${dSlant.toFixed(2)} NM`, w / 2 + 40, 24, {
+        placer.badge(ctx, `Overhead: Ground 0 NM · DME = ${dSlant.toFixed(2)} NM`, w / 2 + 40, 24, {
           color: '#FDE68A', border: 'rgba(245,158,11,0.65)', fontSize: 11.5
         });
       } else {
-        placer.badge(ctx, `DME oblique = ${dSlant.toFixed(2)} NM`, (sx + ax) / 2 - 10, (stTopY + ay) / 2 - 20, {
+        placer.badge(ctx, `Slant DME = ${dSlant.toFixed(2)} NM`, (sx + ax) / 2 - 10, (stTopY + ay) / 2 - 20, {
           color: '#FBBF24', border: 'rgba(245,158,11,0.55)', fontSize: 11, leader: true
         });
-        placer.badge(ctx, `Distance sol = ${dHoriz.toFixed(1)} NM`, (sx + ax) / 2, groundY + 18, {
+        placer.badge(ctx, `Ground Dist = ${dHoriz.toFixed(1)} NM`, (sx + ax) / 2, groundY + 18, {
           color: '#34D399', border: 'rgba(52,211,153,0.55)', fontSize: 11
         });
       }
@@ -1946,7 +1946,7 @@
       const warnBox = document.getElementById('alt-cfit-warn');
       if (trueAltFt < mountainPeak) {
         warnBox.style.display = 'block';
-        warnBox.textContent = `⚠ ALERTE RELIEF : L'altimètre affiche ${indFt} ft mais l'avion est à ${Math.round(trueAltFt)} ft réels (< crête ${mountainPeak} ft) ! « From hot to cold, look out below »`;
+        warnBox.textContent = `⚠ TERRAIN ALERT: Altimeter reads ${indFt.toLocaleString()} ft, but true altitude is ${Math.round(trueAltFt).toLocaleString()} ft (< ridge ${mountainPeak.toLocaleString()} ft)! "From hot to cold, look out below"`;
       } else {
         warnBox.style.display = 'none';
       }
@@ -1956,7 +1956,7 @@
 
       // Left Pane (0..176): 3-Needle Barometric Altimeter Dial
       const dialX = 88, dialY = 148, dialR = 68;
-      drawTextClamped(ctx, 'ALTIMÈTRE (BARO)', dialX, 22, w, h, '#94A3B8', 11, true, 'center');
+      drawTextClamped(ctx, 'ALTIMETER (BARO)', dialX, 22, w, h, '#94A3B8', 11, true, 'center');
 
       ctx.fillStyle = '#040C1A';
       ctx.beginPath(); ctx.arc(dialX, dialY, dialR, 0, Math.PI * 2); ctx.fill();
@@ -2014,9 +2014,9 @@
       ctx.beginPath(); ctx.moveTo(dialX, dialY); ctx.lineTo(dialX + 50 * Math.cos(a100), dialY + 50 * Math.sin(a100)); ctx.stroke();
       ctx.fillStyle = '#E2E8F0'; ctx.beginPath(); ctx.arc(dialX, dialY, 4.5, 0, Math.PI * 2); ctx.fill();
 
-      drawBadge(ctx, `Calage : ${calage}${calage === 'STD' ? ' 1013.25' : ''}`, dialX, 240, { w, h, color: '#38BDF8', border: 'rgba(56,189,248,0.5)', fontSize: 10.5 });
-      drawBadge(ctx, 'AMSL / FL : 1 seul baro', dialX, 272, { w, h, color: '#CBD5E1', fontSize: 10 });
-      drawBadge(ctx, 'AGL : Radio-altimètre', dialX, 300, { w, h, color: '#34D399', border: 'rgba(52,211,153,0.45)', fontSize: 10 });
+      drawBadge(ctx, `Setting: ${calage}${calage === 'STD' ? ' 1013.25' : ''}`, dialX, 240, { w, h, color: '#38BDF8', border: 'rgba(56,189,248,0.5)', fontSize: 10.5 });
+      drawBadge(ctx, 'AMSL / FL: 1 baro alt.', dialX, 272, { w, h, color: '#CBD5E1', fontSize: 10 });
+      drawBadge(ctx, 'AGL: Radio altimeter', dialX, 300, { w, h, color: '#34D399', border: 'rgba(52,211,153,0.45)', fontSize: 10 });
 
       // Divider
       ctx.strokeStyle = '#1E3A5F'; ctx.lineWidth = 1.2;
@@ -2049,8 +2049,8 @@
       ctx.beginPath(); ctx.moveTo(rx0, yTA); ctx.lineTo(rx1, yTA); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(rx0, yTL); ctx.lineTo(rx1, yTL); ctx.stroke();
       ctx.setLineDash([]);
-      placer.text(ctx, `TL FL 0${tlFl} (Descente: STD→QNH)`, rx0 + 6, yTL - 6, '#FBBF24', 10, true, 'left');
-      placer.text(ctx, `TA 5 000 ft (Montée: QNH→STD)`, rx0 + 6, Math.round((yTA + yTL) / 2 + 4), '#FBBF24', 10, true, 'left');
+      placer.text(ctx, `TL FL 0${tlFl} (Desc: STD→QNH)`, rx0 + 6, yTL - 6, '#FBBF24', 10, true, 'left');
+      placer.text(ctx, `TA 5,000 ft (Climb: QNH→STD)`, rx0 + 6, Math.round((yTA + yTL) / 2 + 4), '#FBBF24', 10, true, 'left');
 
       // Terrain + Exact Raised-Cosine Mountain (summit strictly hits yOf(4700))
       const mStart = rx0 + 115, mEnd = rx1 - 8;
@@ -2071,12 +2071,12 @@
       ctx.closePath();
       ctx.fill();
       ctx.strokeStyle = '#64748B'; ctx.lineWidth = 1.5; ctx.stroke();
-      placer.text(ctx, `Crête ${mountainPeak} ft`, peakX, yOf(2100), '#CBD5E1', 10, true, 'center');
+      placer.text(ctx, `Ridge ${mountainPeak} ft`, peakX, yOf(2100), '#CBD5E1', 10, true, 'center');
 
       // Three Zero Reference Planes
       ctx.strokeStyle = '#38BDF8'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(rx0, baseBot); ctx.lineTo(rx1, baseBot); ctx.stroke();
-      placer.text(ctx, 'Mer = 0 (QNH) · Terrain 500 (QFE) · 1013.25 (STD)', (rx0 + rx1) / 2, h - 12, '#38BDF8', 10, false, 'center');
+      placer.text(ctx, 'Sea = 0 (QNH) · Field 500 (QFE) · 1013.25 (STD)', (rx0 + rx1) / 2, h - 12, '#38BDF8', 10, false, 'center');
 
       // Indicated vs True Altitude
       const yInd = yOf(indFt);
@@ -2100,11 +2100,11 @@
 
       const luY = yInd < yTrue ? yInd - 14 : (yInd - yTrue < 24 ? yInd + 14 : yInd - 14);
       const reelY = yTrue >= yInd ? Math.max(yTrue + 14, luY + 24) : Math.min(yTrue - 14, luY - 24);
-      placer.badge(ctx, `Lu : ${indFt} ft`, rx1 - 6, luY, {
+      placer.badge(ctx, `Ind: ${indFt} ft`, rx1 - 6, luY, {
         align: 'right', color: '#E2E8F0', fontSize: 10.5,
         offsets: [[0, 0], [0, -18], [0, 18], [-70, 0], [0, -34], [0, 34]]
       });
-      placer.badge(ctx, `Réel : ${Math.round(trueAltFt)} ft`, rx1 - 6, reelY, {
+      placer.badge(ctx, `True: ${Math.round(trueAltFt)} ft`, rx1 - 6, reelY, {
         align: 'right', color: acColor, border: isDanger ? 'rgba(251,113,133,0.7)' : 'rgba(52,211,153,0.6)', fontSize: 11,
         offsets: [[0, 0], [0, 18], [0, -18], [-88, 0], [0, 34], [0, -34]]
       });
@@ -2161,7 +2161,7 @@
       document.getElementById('v-dist-val').textContent = `${totalD} NM`;
 
       document.getElementById('v-dh-out').textContent = `${dh.toLocaleString()} ft`;
-      document.getElementById('v-tod-out').textContent = `${tod.toFixed(1)} NM avant B`;
+      document.getElementById('v-tod-out').textContent = `${tod.toFixed(1)} NM before B`;
       document.getElementById('v-vz-out').textContent = `${Math.round(vz)} ft/min`;
       document.getElementById('v-check-out').textContent = `${tDesc.toFixed(1)} min ≈ ${tCheck.toFixed(1)} min ✓ (Total ${Math.round(tTotal)} min)`;
 
@@ -2229,7 +2229,7 @@
           { nm: xPeak, ft: ftPeak },
           { nm: totalD, ft: elevB }
         ];
-        placer.badge(ctx, `⚠ Distance ${totalD} NM insuffisante pour FL ${fl}`, w - 12, 18, {
+        placer.badge(ctx, `⚠ Leg ${totalD} NM too short for FL ${fl}`, w - 12, 18, {
           align: 'right', color: '#FDE68A', border: 'rgba(245,158,11,0.75)', fontSize: 10.5
         });
       }
@@ -2240,46 +2240,46 @@
       waypoints.forEach((p, i) => i === 0 ? ctx.moveTo(xOf(p.nm), yOf(p.ft)) : ctx.lineTo(xOf(p.nm), yOf(p.ft)));
       ctx.stroke();
 
-      // Animated 4-Phase Aircraft with fixed top-left FMA status pill (never collides with profile text)
+      // Animated 4-Phase Aircraft with fixed top-left FMA status pill
       const prog = (animTime * 0.18) % 1;
       const curNm = prog * totalD;
-      let curFt = elevA, curSlope = 0, phaseTxt = 'Décollage · QNH';
+      let curFt = elevA, curSlope = 0, phaseTxt = 'Takeoff · QNH';
 
       if (!unreachable) {
         if (curNm <= climbDist) {
           curFt = elevA + (climbDist > 0 ? (curNm / climbDist) * (cruiseFt - elevA) : 0);
           curSlope = -12;
-          phaseTxt = Math.abs(curFt - 5000) < 700 ? '⚡ TA → Passage STD' : (curFt < 5000 ? 'Montée · QNH' : 'Montée · STD');
+          phaseTxt = Math.abs(curFt - 5000) < 700 ? '⚡ TA → Set STD' : (curFt < 5000 ? 'Climb · QNH' : 'Climb · STD');
         } else if (curNm <= todNm) {
           curFt = cruiseFt;
           curSlope = 0;
-          phaseTxt = (todNm - curNm) < 4 ? '⚡ TOD · Début 3°' : `Croisière FL ${fl} (STD)`;
+          phaseTxt = (todNm - curNm) < 4 ? '⚡ TOD · Start 3°' : `Cruise FL ${fl} (STD)`;
         } else {
           curFt = cruiseFt - (tod > 0 ? ((curNm - todNm) / tod) * (cruiseFt - elevB) : 0);
           curSlope = 12;
-          phaseTxt = Math.abs(curFt - 7000) < 700 ? '⚡ TL → Passage QNH' : (curFt > 7000 ? 'Descente 3° · STD' : 'Descente 3° · QNH');
+          phaseTxt = Math.abs(curFt - 7000) < 700 ? '⚡ TL → Set QNH' : (curFt > 7000 ? 'Descent 3° · STD' : 'Descent 3° · QNH');
         }
       } else {
         const pk = waypoints[1];
         if (curNm <= pk.nm) {
           curFt = elevA + (pk.nm > 0 ? (curNm / pk.nm) * (pk.ft - elevA) : 0);
           curSlope = -12;
-          phaseTxt = curFt < 5000 ? 'Montée · QNH' : 'Montée · STD';
+          phaseTxt = curFt < 5000 ? 'Climb · QNH' : 'Climb · STD';
         } else {
           curFt = pk.ft - (totalD > pk.nm ? ((curNm - pk.nm) / (totalD - pk.nm)) * (pk.ft - elevB) : 0);
           curSlope = 12;
-          phaseTxt = curFt > 7000 ? 'Descente · STD' : 'Descente · QNH';
+          phaseTxt = curFt > 7000 ? 'Descent · STD' : 'Descent · QNH';
         }
       }
 
-      placer.badge(ctx, `FMA : ${phaseTxt}`, padL + 4, 18, {
+      placer.badge(ctx, `FMA: ${phaseTxt}`, padL + 4, 18, {
         align: 'left', color: '#FDE68A', border: 'rgba(251,191,36,0.55)', fontSize: 10.5
       });
 
       if (!unreachable) {
         ctx.fillStyle = '#38BDF8';
         ctx.beginPath(); ctx.arc(xOf(todNm), yOf(cruiseFt), 5.5, 0, Math.PI * 2); ctx.fill();
-        placer.badge(ctx, `TOD (${tod.toFixed(1)} NM avant B)`, xOf(todNm), yOf(cruiseFt) - 18, {
+        placer.badge(ctx, `TOD (${tod.toFixed(1)} NM before B)`, xOf(todNm), yOf(cruiseFt) - 18, {
           color: '#38BDF8', border: 'rgba(56,189,248,0.55)', fontSize: 10.5, leader: true
         });
         placer.badge(ctx, `3° · 300 ft/NM · Vz ${Math.round(vz)} ft/min`, (xOf(todNm) + xOf(totalD)) / 2 + 12, yOf((cruiseFt + elevB) / 2), {
@@ -2322,21 +2322,21 @@
       const q = (glSearch ? glSearch.value : '').trim().toLowerCase();
       const rows = window.AERONAV_DATA.glossary.filter(item => {
         const matchLec = glLec === 'ALL' || item.lec === glLec;
-        const hay = `${item.fr} ${item.en} ${item.zh} ${item.defFr} ${item.defZh}`.toLowerCase();
+        const hay = `${item.en} ${item.abbr || ''} ${item.zh} ${item.defEn} ${item.defZh}`.toLowerCase();
         return matchLec && (!q || hay.includes(q));
       });
       glBody.innerHTML = rows.map(r => `
         <tr>
           <td><span class="tag">${r.lec}</span></td>
-          <td><strong>${r.fr}</strong></td>
-          <td style="font-size:0.88rem;">${r.en}</td>
+          <td><strong>${r.en}</strong></td>
+          <td style="font-size:0.86rem;font-family:monospace;">${r.abbr || ''}</td>
           <td><strong>${r.zh}</strong></td>
           <td>
-            <div>${r.defFr}</div>
+            <div>${r.defEn}</div>
             <div class="zh zh-sub">${r.defZh}</div>
           </td>
         </tr>
-      `).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--text-muted);">Aucun terme trouvé / 未找到匹配术语</td></tr>';
+      `).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--text-muted);">No matching terms found / 未找到匹配术语</td></tr>';
       renderMath(glBody);
     }
     glFilterBtns.forEach(b => b.addEventListener('click', () => {
@@ -2352,7 +2352,7 @@
       trapGrid.innerHTML = window.AERONAV_DATA.examTraps.map(t => `
         <div class="trap-flip">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-            <strong style="font-size:0.95rem;">${t.titleFr}</strong>
+            <strong style="font-size:0.95rem;">${t.titleEn}</strong>
             <span class="tag tag-amber">${t.lec}</span>
           </div>
           <div class="zh zh-sub" style="margin-bottom:6px;font-weight:600;">${t.titleZh}</div>
@@ -2373,7 +2373,7 @@
             <span class="mono" style="font-size:0.74rem;color:var(--text-muted);">#${f.id}/10</span>
           </div>
           <div class="drawer-math" style="color:var(--accent-primary);margin:4px 0 6px;">\\[${f.expr}\\]</div>
-          <div style="font-size:0.88rem;color:var(--text-secondary);">${f.fr}</div>
+          <div style="font-size:0.88rem;color:var(--text-secondary);">${f.en}</div>
           <div class="zh zh-sub">${f.zh}</div>
         </div>
       `).join('');
@@ -2398,9 +2398,9 @@
             <span class="tag">${q.lec}</span>
             <span class="mono" style="font-size:0.82rem;color:var(--text-muted);margin-left:8px;">Question ${qIdx + 1} / ${qs.length}</span>
           </div>
-          <div class="mono" style="font-size:0.84rem;font-weight:700;color:var(--accent-emerald);">Score : ${score} / ${answered.size}</div>
+          <div class="mono" style="font-size:0.84rem;font-weight:700;color:var(--accent-emerald);">Score: ${score} / ${answered.size}</div>
         </div>
-        <div style="font-weight:600;font-size:0.98rem;margin-bottom:6px;">${q.qFr}</div>
+        <div style="font-weight:600;font-size:0.98rem;margin-bottom:6px;">${q.qEn}</div>
         <div class="zh zh-pane" style="margin-bottom:12px;">${q.qZh}</div>
         <div id="quiz-opts">
           ${q.opts.map((o, i) => {
@@ -2414,14 +2414,14 @@
         </div>
         ${isAnswered ? `
           <div class="axiom-box" style="margin-top:12px;">
-            <div class="axiom-fr">${chosen === q.ans ? '✓ Exact ! ' : '✗ À revoir — '}${q.expFr}</div>
+            <div class="axiom-fr">${chosen === q.ans ? '✓ Correct! ' : '✗ Review: '}${q.expEn}</div>
             <div class="zh zh-pane">${q.expZh}</div>
           </div>
         ` : ''}
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:8px;">
-          <button class="pill-btn" id="q-prev" ${qIdx === 0 ? 'disabled style="opacity:0.45"' : ''}>← Précédent</button>
-          <button class="pill-btn" id="q-reset">↺ Recommencer</button>
-          <button class="pill-btn bilingual-active" id="q-next">${qIdx < qs.length - 1 ? 'Suivant →' : 'Voir bilan'}</button>
+          <button class="pill-btn" id="q-prev" ${qIdx === 0 ? 'disabled style="opacity:0.45"' : ''}>← Previous</button>
+          <button class="pill-btn" id="q-reset">↺ Reset</button>
+          <button class="pill-btn bilingual-active" id="q-next">${qIdx < qs.length - 1 ? 'Next →' : 'View Summary'}</button>
         </div>
       `;
 
@@ -2440,11 +2440,67 @@
       if (prevBtn) prevBtn.addEventListener('click', () => { if (qIdx > 0) { qIdx--; renderQuiz(); } });
       if (nextBtn) nextBtn.addEventListener('click', () => {
         if (qIdx < qs.length - 1) { qIdx++; renderQuiz(); }
-        else alert(`Bilan Quiz : ${score} / ${qs.length} bonnes réponses (${Math.round(score / qs.length * 100)}%) !`);
+        else alert(`Quiz Summary: ${score} / ${qs.length} correct (${Math.round(score / qs.length * 100)}%)!`);
       });
       if (resetBtn) resetBtn.addEventListener('click', () => { qIdx = 0; score = 0; answered.clear(); renderQuiz(); });
     }
     renderQuiz();
+  }
+
+  /* ========================================================================
+     TD 1–4 Interactive Solution Tabs & LFMT 11-1 Approach Plate Decoder
+     ======================================================================== */
+  function initTdTabs() {
+    const body = document.getElementById('td-guide-body');
+    const btns = document.querySelectorAll('[data-td-tab]');
+    if (!body || !window.AERONAV_DATA.tdGuide) return;
+    function showTd(key) {
+      const item = window.AERONAV_DATA.tdGuide[key];
+      if (!item) return;
+      btns.forEach(b => b.classList.toggle('active', b.dataset.tdTab === key));
+      body.innerHTML = `
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <span class="tag tag-emerald">${item.badge}</span>
+          <strong>${item.title}</strong>
+        </div>
+        <div class="zh zh-sub" style="margin-bottom:10px;">${item.titleZh}</div>
+        ${item.html}
+      `;
+      renderMath(body);
+    }
+    btns.forEach(b => b.addEventListener('click', () => showTd(b.dataset.tdTab)));
+    showTd('td4');
+  }
+
+  function initLfmtChartViewer() {
+    const detail = document.getElementById('lfmt-zone-detail');
+    const boxEl = document.getElementById('lfmt-highlight-box');
+    const btns = document.querySelectorAll('[data-lfmt-zone]');
+    if (!detail || !window.AERONAV_DATA.lfmtZones) return;
+    function selectZone(key) {
+      const z = window.AERONAV_DATA.lfmtZones[key];
+      if (!z) return;
+      btns.forEach(b => b.classList.toggle('active', b.dataset.lfmtZone === key));
+      if (boxEl && z.box) {
+        boxEl.style.top = `${z.box.top}%`;
+        boxEl.style.left = `${z.box.left}%`;
+        boxEl.style.width = `${z.box.width}%`;
+        boxEl.style.height = `${z.box.height}%`;
+        boxEl.classList.toggle('is-overview', key === 'all');
+      }
+      detail.innerHTML = `
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+          <span class="tag">${z.badge}</span>
+          <strong style="font-size:0.96rem;">${z.title}</strong>
+        </div>
+        <div class="zh zh-sub" style="margin-bottom:8px;font-weight:600;">${z.titleZh}</div>
+        <div style="font-size:0.89rem;">${z.bodyEn}</div>
+        <div class="zh zh-pane" style="margin-top:8px;">${z.bodyZh}</div>
+      `;
+      renderMath(detail);
+    }
+    btns.forEach(b => b.addEventListener('click', () => selectZone(b.dataset.lfmtZone)));
+    selectZone('all');
   }
 
   /* ========================================================================
@@ -2459,8 +2515,8 @@
       if (biBtn) {
         biBtn.classList.toggle('bilingual-active', showZh);
         biBtn.innerHTML = showZh
-          ? `🇫🇷+🇨🇳 中法对照：开 <span class="kbd-hint">B</span>`
-          : `🇫🇷 仅法语原文 <span class="kbd-hint">B</span>`;
+          ? `🇬🇧+🇨🇳 EN/CN Bilingual: ON <span class="kbd-hint">B</span>`
+          : `🇬🇧 English Only <span class="kbd-hint">B</span>`;
       }
       localStorage.setItem('aeronav_zh', showZh ? '1' : '0');
     }
@@ -2517,7 +2573,7 @@
         const id = btn.dataset.master;
         const ok = mastered.has(id);
         btn.classList.toggle('done', ok);
-        btn.innerHTML = ok ? '✓ Maîtrisé · 已掌握' : '○ Marquer maîtrisé';
+        btn.innerHTML = ok ? '✓ Mastered · 已掌握' : '○ Mark Mastered';
         const nav = document.querySelector(`.nav-link[href="#${id}"]`);
         if (nav) nav.classList.toggle('mastered', ok);
       });
@@ -2550,15 +2606,17 @@
     const searchDrop = document.getElementById('search-dropdown');
     if (searchInput && searchDrop) {
       const index = [
-        ...window.AERONAV_DATA.glossary.map(g => ({ title: `${g.fr} · ${g.zh}`, sub: `${g.lec} — ${g.defFr}`, href: '#mod-revision' })),
+        ...window.AERONAV_DATA.glossary.map(g => ({ title: `${g.en} · ${g.zh}`, sub: `${g.lec} — ${g.defEn}`, href: '#mod-revision' })),
         ...window.AERONAV_DATA.tenFormulas.map(f => ({ title: `\\(${f.expr}\\)`, sub: `${f.lec} — ${f.zh}`, raw: f.expr, href: '#mod-revision' })),
-        { title: 'Lab 1 · Airspace Classes A–G & Units (ft/NM/kt)', sub: 'Module 1 — Cours 1', href: '#mod-1' },
-        { title: 'Lab 2 · Orthodromie vs Loxodromie & UTC 3-Step', sub: 'Module 2 — Cours 2 & 4', href: '#mod-2' },
-        { title: 'Lab 3 · Trois Nords (Nv/Nm/Nc) & Chaîne Carte → Cockpit', sub: 'Module 3 — Cours 2 & 3', href: '#mod-3' },
-        { title: 'Lab 4 · ADF / VOR Radial (TO/FROM) & Cockpit ND', sub: 'Module 3 — Cours 3', href: '#mod-3' },
-        { title: 'Lab 5 · Triangle des Vitesses, WCA, Fbav vs tc & Incertitude', sub: 'Module 4 — Cours 4', href: '#mod-4' },
-        { title: 'Lab 6 & 7 · Mercator / Lambert / DME Slant Range & Cartes LFBO', sub: 'Module 5 — Cours 5', href: '#mod-5' },
-        { title: 'Lab 8 & 9 · Altimétrie ISA / Erreur Froid / TA-TL / Règle des 3° & A→B', sub: 'Module 6 — Class 6', href: '#mod-6' }
+        { title: 'Lab 1 · Airspace Classes A–G & Units (ft/NM/kt)', sub: 'Module 01 — Class 1', href: '#mod-1' },
+        { title: 'Lab 2 · Great Circle vs Rhumb Line & UTC 3-Step', sub: 'Module 02 — Class 2 & 4', href: '#mod-2' },
+        { title: 'Lab 3 · Three Norths (TN/MN/CN) & Chart → Cockpit Chain', sub: 'Module 03 — Class 2 & 3', href: '#mod-3' },
+        { title: 'Lab 4 · ADF / VOR Radial (TO/FROM) & Cockpit ND', sub: 'Module 03 — Class 3', href: '#mod-3' },
+        { title: 'Lab 5 · Wind Triangle, WCA, Fbw vs tc & Uncertainty', sub: 'Module 04 — Class 4', href: '#mod-4' },
+        { title: 'Lab 6 & 7 · Mercator / Lambert / DME Slant Range & Charts', sub: 'Module 05 — Class 5', href: '#mod-5' },
+        { title: 'Lab 8 & 9 · Altimetry ISA / Cold Error / TA-TL & 3° Rule', sub: 'Module 06 — Class 6', href: '#mod-6' },
+        { title: 'Module 07 · Exam Blueprint & TD 1–4 Priority Guide', sub: 'Exam Part 1 QCM + Part 2 A→B Problem', href: '#mod-exam-td' },
+        { title: 'Module 08 · LFMT/MPL 11-1 ILS Z / LOC Z Rwy 30R Plate Decoder', sub: 'Full 6-Zone Approach Chart Deep Dive', href: '#mod-lfmt' }
       ];
       searchInput.addEventListener('input', () => {
         const q = searchInput.value.trim().toLowerCase();
@@ -2566,7 +2624,7 @@
         const hits = index.filter(it => (it.title + ' ' + (it.raw || '') + ' ' + it.sub).toLowerCase().includes(q)).slice(0, 8);
         searchDrop.innerHTML = hits.length
           ? hits.map(h => `<a class="search-item" href="${h.href}"><div class="search-item-title">${h.title}</div><div class="search-item-sub">${h.sub}</div></a>`).join('')
-          : '<div class="search-item"><div class="search-item-sub">Aucun résultat / 无匹配结果</div></div>';
+          : '<div class="search-item"><div class="search-item-sub">No matching results / 无匹配结果</div></div>';
         searchDrop.classList.add('open');
         renderMath(searchDrop);
       });
@@ -2601,6 +2659,8 @@
     initLab7();
     initLab8();
     initLab9();
+    initTdTabs();
+    initLfmtChartViewer();
     initRevisionTools();
     renderMath(document.body);
   });
