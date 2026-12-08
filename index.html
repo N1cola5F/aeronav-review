@@ -212,9 +212,6 @@
               <span class="lab-badge">LAB 01</span>
               <h4>Aeronautical Units (ft / NM / kt) &amp; ICAO Airspace Classes A–G</h4>
             </div>
-            <div class="preset-bar">
-              <button class="preset-btn anim-toggle" data-anim-toggle="lab1" title="Pause / Play animation">⏸ Animation</button>
-            </div>
           </div>
           <div class="lab-body">
             <div class="lab-visual" style="padding:18px;align-items:stretch;justify-content:flex-start;">
@@ -237,35 +234,35 @@
 
                 <!-- Class A: FL 180 and above -->
                 <rect class="airspace-pill" data-airspace="A" x="76" y="12" width="412" height="36" rx="4" fill="#C81E4B" fill-opacity="0.32" stroke="#FB7185" stroke-width="1.5"/>
-                <text x="282" y="23" text-anchor="middle" fill="#FDA4AF" font-family="'Times New Roman', serif" font-size="11" font-weight="bold">CLASS A · FL 180 and above (IFR only)</text>
+                <text x="282" y="34" text-anchor="middle" fill="#FDA4AF" font-family="'Times New Roman', serif" font-size="11" font-weight="bold">CLASS A · FL 180 and above (IFR only)</text>
 
-                <!-- Class E: Controlled airspace around B/C/D -->
-                <path class="airspace-pill" data-airspace="E" d="M 76,54 L 488,54 L 488,104 L 414,104 L 414,162 L 488,162 L 488,190 L 348,190 L 348,160 L 296,160 L 296,190 L 268,190 L 268,128 L 194,128 L 194,190 L 160,190 L 160,80 L 90,80 L 90,190 L 76,190 Z" fill="#1F5FA8" fill-opacity="0.18" stroke="#60A5FA" stroke-dasharray="5,4" stroke-width="1.3"/>
-                <text x="282" y="67" text-anchor="middle" fill="#93C5FD" font-family="'Times New Roman', serif" font-size="11" font-weight="bold">CLASS E · Controlled airspace (IFR clearance · up to FL 180)</text>
+                <!-- Class E: Controlled airspace tightly hugging B, C, D, F with zero overlap -->
+                <path class="airspace-pill" data-airspace="E" d="M 76,54 L 488,54 L 488,104 L 414,104 L 414,162 L 488,162 L 488,190 L 348,190 L 348,160 L 296,160 L 296,190 L 252,190 L 252,164 L 270,164 L 270,128 L 196,128 L 196,164 L 214,164 L 214,190 L 148,190 L 148,158 L 162,158 L 162,118 L 178,118 L 178,82 L 86,82 L 86,118 L 102,118 L 102,158 L 116,158 L 116,190 L 76,190 Z" fill="#1F5FA8" fill-opacity="0.18" stroke="#60A5FA" stroke-dasharray="5,4" stroke-width="1.3"/>
+                <text x="282" y="71" text-anchor="middle" fill="#93C5FD" font-family="'Times New Roman', serif" font-size="11" font-weight="bold">CLASS E · Controlled airspace (IFR clearance · up to FL 180)</text>
 
                 <!-- Class B -->
                 <polygon class="airspace-pill" data-airspace="B" points="86,82 178,82 178,118 162,118 162,158 148,158 148,232 116,232 116,158 102,158 102,118 86,118" fill="#1F5FA8" fill-opacity="0.52" stroke="#60A5FA" stroke-width="1.7"/>
-                <text x="132" y="96" text-anchor="middle" fill="#E0F2FE" font-family="'Times New Roman', serif" font-size="11" font-weight="bold">CL. B</text>
-                <text x="132" y="110" text-anchor="middle" fill="#BAE6FD" font-family="'Times New Roman', serif" font-size="9">SFC→10k</text>
+                <text x="132" y="99" text-anchor="middle" fill="#E0F2FE" font-family="'Times New Roman', serif" font-size="11" font-weight="bold">CL. B</text>
+                <text x="132" y="112" text-anchor="middle" fill="#BAE6FD" font-family="'Times New Roman', serif" font-size="9">SFC→10k</text>
 
                 <!-- Class C -->
                 <polygon class="airspace-pill" data-airspace="C" points="196,128 270,128 270,164 252,164 252,232 214,232 214,164 196,164" fill="#6D4AFF" fill-opacity="0.46" stroke="#C4B5FD" stroke-width="1.7"/>
-                <text x="233" y="142" text-anchor="middle" fill="#EDE9FE" font-family="'Times New Roman', serif" font-size="11" font-weight="bold">CL. C</text>
-                <text x="233" y="156" text-anchor="middle" fill="#DDD6FE" font-family="'Times New Roman', serif" font-size="9">SFC→4k</text>
+                <text x="233" y="144" text-anchor="middle" fill="#EDE9FE" font-family="'Times New Roman', serif" font-size="11" font-weight="bold">CL. C</text>
+                <text x="233" y="158" text-anchor="middle" fill="#DDD6FE" font-family="'Times New Roman', serif" font-size="9">SFC→4k</text>
 
                 <!-- Class D -->
                 <rect class="airspace-pill" data-airspace="D" x="296" y="160" width="52" height="72" rx="3" fill="#0F766E" fill-opacity="0.52" stroke="#5EEAD4" stroke-width="1.7"/>
-                <text x="322" y="176" text-anchor="middle" fill="#CCFBF1" font-family="'Times New Roman', serif" font-size="11" font-weight="bold">CL. D</text>
-                <text x="322" y="190" text-anchor="middle" fill="#99F6E4" font-family="'Times New Roman', serif" font-size="9">2,500</text>
+                <text x="322" y="191" text-anchor="middle" fill="#CCFBF1" font-family="'Times New Roman', serif" font-size="11" font-weight="bold">CL. D</text>
+                <text x="322" y="205" text-anchor="middle" fill="#99F6E4" font-family="'Times New Roman', serif" font-size="9">2,500</text>
 
                 <!-- Class F -->
                 <rect class="airspace-pill" data-airspace="F" x="414" y="104" width="74" height="58" rx="5" fill="#B8892B" fill-opacity="0.40" stroke="#FBBF24" stroke-width="1.6"/>
-                <text x="451" y="119" text-anchor="middle" fill="#FEF3C7" font-family="'Times New Roman', serif" font-size="11" font-weight="bold">CL. F</text>
-                <text x="451" y="133" text-anchor="middle" fill="#FDE68A" font-family="'Times New Roman', serif" font-size="9">Advisory</text>
+                <text x="451" y="129" text-anchor="middle" fill="#FEF3C7" font-family="'Times New Roman', serif" font-size="11" font-weight="bold">CL. F</text>
+                <text x="451" y="143" text-anchor="middle" fill="#FDE68A" font-family="'Times New Roman', serif" font-size="9">Advisory</text>
 
                 <!-- Class G -->
                 <path class="airspace-pill" data-airspace="G" d="M 76,190 L 116,190 L 116,232 L 76,232 Z M 148,190 L 214,190 L 214,232 L 148,232 Z M 252,190 L 296,190 L 296,232 L 252,232 Z M 348,190 L 488,190 L 488,232 L 348,232 Z" fill="#1B7A5A" fill-opacity="0.34" stroke="#34D399" stroke-width="1.2"/>
-                <text x="418" y="205" text-anchor="middle" fill="#A7F3D0" font-family="'Times New Roman', serif" font-size="10.5" font-weight="bold">CL. G (Uncontrolled)</text>
+                <text x="418" y="215" text-anchor="middle" fill="#A7F3D0" font-family="'Times New Roman', serif" font-size="10.5" font-weight="bold">CL. G (Uncontrolled)</text>
 
                 <!-- Ground & Airport Runway Markers -->
                 <rect x="76" y="232" width="412" height="20" fill="#1E293B"/>
@@ -273,12 +270,6 @@
                 <rect x="223" y="230" width="20" height="4" fill="#E2E8F0"/>
                 <rect x="312" y="230" width="20" height="4" fill="#E2E8F0"/>
                 <text x="282" y="246" text-anchor="middle" fill="#94A3B8" font-family="'Times New Roman', serif" font-size="10">SURFACE / GND · Click any zone (A–G)</text>
-
-                <!-- Animated aircraft marker -->
-                <g id="airspace-ac-marker" transform="translate(282, 40)">
-                  <circle r="6.5" fill="#FBBF24" fill-opacity="0.22" stroke="#FBBF24" stroke-width="1.2"/>
-                  <polygon points="6,0 -3.6,-3.2 -1.8,0 -3.6,3.2" fill="#FBBF24"/>
-                </g>
               </svg>
               <div class="seg-group" style="margin-top:10px;">
                 <button class="seg-btn active" data-airspace="A">A</button>

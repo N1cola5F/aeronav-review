@@ -483,24 +483,12 @@
     [nmIn, ktIn, ftIn].forEach(el => el && el.addEventListener('input', updateUnits));
     updateUnits();
 
-    const zoneCenters = {
-      A: { x: 282, y: 40, amp: 130 },
-      B: { x: 132, y: 138, amp: 12 },
-      C: { x: 233, y: 192, amp: 10 },
-      D: { x: 322, y: 213, amp: 11 },
-      E: { x: 305, y: 86, amp: 68 },
-      F: { x: 451, y: 149, amp: 16 },
-      G: { x: 418, y: 221, amp: 42 }
-    };
-    let activeCls = 'A';
     const btns = document.querySelectorAll('.seg-btn[data-airspace]');
     const svgZones = document.querySelectorAll('#svg-airspace .airspace-pill[data-airspace]');
-    const acMarker = document.getElementById('airspace-ac-marker');
 
     function selectAirspace(cls) {
       const info = window.AERONAV_DATA.airspaceClasses[cls];
       if (!info) return;
-      activeCls = cls;
       btns.forEach(b => b.classList.toggle('active', b.dataset.airspace === cls));
       svgZones.forEach(z => z.classList.toggle('active-zone', z.dataset.airspace === cls));
       const box = document.getElementById('airspace-detail');
@@ -515,25 +503,12 @@
         <div class="zh zh-pane">${info.rulesZh}</div>
       `;
       renderMath(box);
-      if (acMarker && zoneCenters[cls]) {
-        const c = zoneCenters[cls];
-        acMarker.setAttribute('transform', `translate(${c.x}, ${c.y})`);
-      }
     }
 
     document.querySelectorAll('[data-airspace]').forEach(el => {
       el.addEventListener('click', () => selectAirspace(el.dataset.airspace));
     });
     selectAirspace('A');
-
-    const svgEl = document.getElementById('svg-airspace');
-    registerLabAnimation('lab1', svgEl, t => {
-      if (!acMarker) return;
-      const c = zoneCenters[activeCls] || zoneCenters.A;
-      const dx = Math.sin(t * 1.4) * c.amp;
-      const flip = Math.cos(t * 1.4) < 0 ? ' scale(-1, 1)' : '';
-      acMarker.setAttribute('transform', `translate(${(c.x + dx).toFixed(1)}, ${c.y})${flip}`);
-    });
   }
 
   /* ========================================================================
