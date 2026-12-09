@@ -522,6 +522,11 @@
 
     let yawDeg = 0;
     let tiltDeg = 22;
+    let unfoldVal = 0;       // 0 = 3D Globe, 1 = 2D Mercator Projection
+    let targetUnfold = 0;
+    let lastUnfoldAnimT = null;
+    const unfoldBtn = document.getElementById('earth-unfold-btn');
+    const earthHint = document.getElementById('earth-hint');
 
     function project3D(latD, lonD, yawD, tiltD, cx, cy, R) {
       const la = latD * DEG;
@@ -535,16 +540,32 @@
       return { x: cx + x3 * R, y: cy - yr * R, z: zr };
     }
 
-    function drawSphereCurve(ctx, points, color, width, dashedBack = true) {
+    const MERC_MAX_LAT = 78;
+    const MERC_MAX_Y = Math.log(Math.tan(Math.PI / 4 + (MERC_MAX_LAT * DEG) / 2));
+
+    function projectMercator2D(latD, lonD, mapX, mapY, mapW, mapH) {
+      const clampedLat = clamp(latD, -MERC_MAX_LAT, MERC_MAX_LAT);
+      const mercY = Math.log(Math.tan(Math.PI / 4 + (clampedLat * DEG) / 2));
+      const x = mapX + ((clamp(lonD, -180, 180) + 180) / 360) * mapW;
+      const y = mapY + mapH / 2 - (mercY / MERC_MAX_Y) * (mapH / 2);
+      return { x, y, z: 1 };
+    }
+
+    function easeInOutCubic(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function drawSphereCurve(ctx, points, color, width, dashedBack = true, flatAlpha = 0) {
       if (points.length < 2) return;
       for (let i = 1; i < points.length; i++) {
         const p0 = points[i - 1], p1 = points[i];
-        const front = p0.z >= 0 && p1.z >= 0;
+        if (Math.abs(p1.x - p0.x) > 220) continue;
+        const front = flatAlpha > 0.65 || (p0.z >= 0 && p1.z >= 0);
         if (!front && !dashedBack) continue;
         ctx.save();
         ctx.strokeStyle = color;
         ctx.lineWidth = front ? width : Math.max(1, width * 0.5);
-        ctx.globalAlpha = front ? 1 : 0.16;
+        ctx.globalAlpha = front ? 1 : (0.16 + 0.84 * flatAlpha);
         if (!front) ctx.setLineDash([3, 3]);
         ctx.beginPath();
         ctx.moveTo(p0.x, p0.y);
@@ -555,6 +576,19 @@
     }
 
     function renderEarth(animTime = 0) {
+      // Advance smooth 3D <-> 2D Mercator unfold morph
+      if (lastUnfoldAnimT === null) lastUnfoldAnimT = animTime;
+      const dt = Math.max(0, Math.min(0.1, animTime - lastUnfoldAnimT));
+      lastUnfoldAnimT = animTime;
+      if (Math.abs(unfoldVal - targetUnfold) > 0.001) {
+        const step = dt > 0 ? dt / 0.62 : 0.08;
+        if (unfoldVal < targetUnfold) unfoldVal = Math.min(targetUnfold, unfoldVal + step);
+        else unfoldVal = Math.max(targetUnfold, unfoldVal - step);
+      } else {
+        unfoldVal = targetUnfold;
+      }
+      const u = easeInOutCubic(unfoldVal);
+
       const phi = parseFloat(latEl.value);
       const dlon = parseFloat(dlonEl.value);
       document.getElementById('earth-lat-val').textContent = `${phi % 1 === 0 ? phi : phi.toFixed(1)}° N`;
@@ -576,68 +610,121 @@
       drawGridBg(ctx, w, h, 28);
 
       const cx = w / 2, cy = h / 2 + 12, R = 122;
+      const mapX = 50, mapY = 66, mapW = 450, mapH = 232;
+      const yawEff = yawDeg * (1 - u);
+      const tiltEff = tiltDeg * (1 - u);
 
-      // Polar rotation axis behind sphere
-      const poleN = project3D(90, 0, yawDeg, tiltDeg, cx, cy, R);
-      const poleS = project3D(-90, 0, yawDeg, tiltDeg, cx, cy, R);
-      ctx.save();
-      ctx.strokeStyle = 'rgba(226, 184, 87, 0.35)';
-      ctx.setLineDash([4, 4]);
-      ctx.beginPath();
-      ctx.moveTo(poleN.x, poleN.y - 16);
-      ctx.lineTo(poleS.x, poleS.y + 12);
-      ctx.stroke();
-      ctx.restore();
+      function projectBlended(latD, lonD) {
+        const p3 = project3D(latD, lonD, yawEff, tiltEff, cx, cy, R);
+        if (u <= 0.001) return p3;
+        const p2 = projectMercator2D(latD, lonD, mapX, mapY, mapW, mapH);
+        return {
+          x: p3.x + (p2.x - p3.x) * u,
+          y: p3.y + (p2.y - p3.y) * u,
+          z: p3.z * (1 - u) + u
+        };
+      }
 
-      // Sphere shading
-      const grad = ctx.createRadialGradient(cx - 38, cy - 38, 18, cx, cy, R);
-      grad.addColorStop(0, '#1D4E89');
-      grad.addColorStop(0.7, '#0D264B');
-      grad.addColorStop(1, '#061226');
-      ctx.fillStyle = grad;
-      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = '#38BDF8'; ctx.lineWidth = 1.6; ctx.stroke();
+      // 3D Polar axis & Sphere shading (fades out as globe unfolds)
+      const poleN = project3D(90, 0, yawEff, tiltEff, cx, cy, R);
+      const poleS = project3D(-90, 0, yawEff, tiltEff, cx, cy, R);
+      if (u < 0.99) {
+        ctx.save();
+        ctx.globalAlpha = 1 - u;
+        ctx.strokeStyle = 'rgba(226, 184, 87, 0.35)';
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(poleN.x, poleN.y - 16);
+        ctx.lineTo(poleS.x, poleS.y + 12);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        const grad = ctx.createRadialGradient(cx - 38, cy - 38, 18, cx, cy, R);
+        grad.addColorStop(0, '#1D4E89');
+        grad.addColorStop(0.7, '#0D264B');
+        grad.addColorStop(1, '#061226');
+        ctx.fillStyle = grad;
+        ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#38BDF8'; ctx.lineWidth = 1.6; ctx.stroke();
+        ctx.restore();
+      }
+
+      // 2D Mercator frame (fades in as globe unfolds)
+      if (u > 0.01) {
+        ctx.save();
+        ctx.globalAlpha = u;
+        const mGrad = ctx.createLinearGradient(mapX, mapY, mapX, mapY + mapH);
+        mGrad.addColorStop(0, '#0B2244');
+        mGrad.addColorStop(0.5, '#102F5C');
+        mGrad.addColorStop(1, '#0B2244');
+        ctx.fillStyle = mGrad;
+        ctx.fillRect(mapX, mapY, mapW, mapH);
+        ctx.strokeStyle = '#38BDF8';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(mapX, mapY, mapW, mapH);
+        ctx.restore();
+      }
 
       // Graticule parallels (-60 to 60 step 30)
       for (let lat = -60; lat <= 60; lat += 30) {
         const pts = [];
         for (let lon = -180; lon <= 180; lon += 6) {
-          pts.push(project3D(lat, lon, yawDeg, tiltDeg, cx, cy, R));
+          pts.push(projectBlended(lat, lon));
         }
-        drawSphereCurve(ctx, pts, lat === 0 ? 'rgba(56, 189, 248, 0.65)' : 'rgba(148, 163, 184, 0.32)', lat === 0 ? 1.6 : 1, true);
+        drawSphereCurve(ctx, pts, lat === 0 ? 'rgba(56, 189, 248, 0.72)' : 'rgba(148, 163, 184, 0.34)', lat === 0 ? 1.6 : 1, true, u);
       }
 
       // Graticule meridians (every 30 deg)
-      for (let lon = -150; lon <= 180; lon += 30) {
+      for (let lon = -180; lon <= 180; lon += 30) {
+        if (lon === -180 && u < 0.1) continue;
         const pts = [];
-        for (let lat = -90; lat <= 90; lat += 6) {
-          pts.push(project3D(lat, lon, yawDeg, tiltDeg, cx, cy, R));
+        const maxLat = u > 0.01 ? MERC_MAX_LAT : 90;
+        for (let lat = -maxLat; lat <= maxLat; lat += 6) {
+          pts.push(projectBlended(lat, lon));
         }
-        drawSphereCurve(ctx, pts, lon === 0 ? 'rgba(96, 165, 250, 0.55)' : 'rgba(148, 163, 184, 0.28)', lon === 0 ? 1.5 : 1, true);
+        if (maxLat % 6 !== 0) pts.push(projectBlended(maxLat, lon));
+        drawSphereCurve(ctx, pts, lon === 0 ? 'rgba(96, 165, 250, 0.58)' : 'rgba(148, 163, 184, 0.28)', lon === 0 ? 1.5 : 1, true, u);
       }
 
-      // Active parallel Loxodromie & Great Circle Orthodromie (full dlon up to 180 deg)
+      // 2D Mercator axis tick labels (latitude on left, longitude along bottom)
+      if (u > 0.55) {
+        ctx.save();
+        ctx.globalAlpha = clamp((u - 0.55) / 0.45, 0, 1);
+        [60, 30, 0, -30, -60].forEach(lat => {
+          const p = projectMercator2D(lat, -180, mapX, mapY, mapW, mapH);
+          const lbl = lat === 0 ? '0°' : (lat > 0 ? `${lat}°N` : `${-lat}°S`);
+          drawTextClamped(ctx, lbl, mapX - 6, p.y + 3.5, w, h, lat === 0 ? '#38BDF8' : '#94A3B8', 9.5, lat === 0, 'right');
+        });
+        [-180, -120, -60, 0, 60, 120, 180].forEach(lon => {
+          const p = projectMercator2D(0, lon, mapX, mapY, mapW, mapH);
+          const lbl = lon === 0 ? '0°' : (lon > 0 ? `${lon}°E` : `${-lon}°W`);
+          drawTextClamped(ctx, lbl, p.x, mapY + mapH + 12, w, h, lon === 0 ? '#60A5FA' : '#94A3B8', 9.0, lon === 0, 'center');
+        });
+        ctx.restore();
+      }
+
+      // Active parallel Rhumb Line & Great Circle (full dlon up to 180 deg)
       const span = dlon;
       const loxoPts = [];
       for (let i = 0; i <= 48; i++) {
         const lo = -span / 2 + (span * i) / 48;
-        loxoPts.push(project3D(phi, lo, yawDeg, tiltDeg, cx, cy, R));
+        loxoPts.push(projectBlended(phi, lo));
       }
-      drawSphereCurve(ctx, loxoPts, '#F59E0B', 3.0, true);
+      drawSphereCurve(ctx, loxoPts, '#F59E0B', 3.0, true, u);
 
-      // Exact 3D slerp between A(phi, -span/2) and B(phi, +span/2)
+      // Exact 3D slerp between A(phi, -span/2) and B(phi, +span/2), projected via blended 3D/Mercator
       const laR = phi * DEG;
       const p1 = { x: Math.cos(laR) * Math.sin(-span / 2 * DEG), y: Math.sin(laR), z: Math.cos(laR) * Math.cos(-span / 2 * DEG) };
       const p2 = { x: Math.cos(laR) * Math.sin(span / 2 * DEG), y: Math.sin(laR), z: Math.cos(laR) * Math.cos(span / 2 * DEG) };
       const dot = clamp(p1.x * p2.x + p1.y * p2.y + p1.z * p2.z, -1, 1);
       const omega = Math.acos(dot);
       const orthoPts = [];
-      const yawR = yawDeg * DEG, tiltR = tiltDeg * DEG;
       const isAntipodal = phi === 0 && span >= 179.9;
+      let vertexLat = phi;
       for (let i = 0; i <= 48; i++) {
         const t = i / 48;
         if (isAntipodal) {
-          orthoPts.push(project3D(0, -span / 2 + span * t, yawDeg, tiltDeg, cx, cy, R));
+          orthoPts.push(projectBlended(0, -span / 2 + span * t));
           continue;
         }
         let x3, y3, z3;
@@ -650,17 +737,15 @@
           y3 = s1 * p1.y + s2 * p2.y;
           z3 = s1 * p1.z + s2 * p2.z;
         }
-        // Apply yaw then tilt matching project3D
-        const xY = x3 * Math.cos(yawR) - z3 * Math.sin(yawR);
-        const zY = x3 * Math.sin(yawR) + z3 * Math.cos(yawR);
-        const yT = y3 * Math.cos(tiltR) - zY * Math.sin(tiltR);
-        const zT = y3 * Math.sin(tiltR) + zY * Math.cos(tiltR);
-        orthoPts.push({ x: cx + xY * R, y: cy - yT * R, z: zT });
+        const latGC = Math.asin(clamp(y3, -1, 1)) * RAD;
+        const lonGC = Math.atan2(x3, z3) * RAD;
+        if (latGC > vertexLat) vertexLat = latGC;
+        orthoPts.push(projectBlended(latGC, lonGC));
       }
-      drawSphereCurve(ctx, orthoPts, '#34D399', 3.0, true);
+      drawSphereCurve(ctx, orthoPts, '#34D399', 3.0, true, u);
 
-      // Animated race along Ortho vs Loxo at equal ground speed
-      const racePhase = (animTime % 5.5) / 5.5; // 0..1
+      // Animated race along GC vs RL at equal ground speed
+      const racePhase = (animTime % 5.5) / 5.5;
       const distDone = racePhase * Math.max(1, loxo);
       const fOrtho = clamp(distDone / Math.max(1, ortho), 0, 1);
       const fLoxo = clamp(distDone / Math.max(1, loxo), 0, 1);
@@ -693,9 +778,12 @@
         });
       });
 
-      // North Pole label placed cleanly above the polar axis tip
-      if (poleN.z >= -0.2) {
+      // North Pole label placed cleanly above polar axis tip in 3D mode (poles are at infinity on Mercator)
+      if (u < 0.45 && poleN.z >= -0.2) {
+        ctx.save();
+        ctx.globalAlpha = 1 - u / 0.45;
         drawTextClamped(ctx, 'NP (90°N)', poleN.x, poleN.y - 20, w, h, '#E2B857', 11, true, 'center');
+        ctx.restore();
       }
 
       // Top readable badges
@@ -710,15 +798,78 @@
         drawBadge(ctx, `✓ GC Arrived (−${Math.round(gain)} NM)`, w - 12, 20, {
           w, h, align: 'right', color: '#34D399', border: 'rgba(52, 211, 153, 0.65)', fontSize: 11
         });
+      } else if (u > 0.55) {
+        const modeTxt = phi > 0.5 && span > 5
+          ? `Mercator 2D · GC Vertex ${vertexLat.toFixed(1)}°N`
+          : `Mercator 2D · Straight Line = Rhumb`;
+        drawBadge(ctx, modeTxt, w - 12, 20, {
+          w, h, align: 'right', color: '#7DD3FC', border: 'rgba(56, 189, 248, 0.55)', fontSize: 11
+        });
       }
 
-      drawTextClamped(ctx, `WGS-84 : a = 6 378 137 m · f = 1/298.257 · 1 NM = 1′ meridian`, 12, h - 10, w, h, '#94A3B8', 11, false, 'left');
+      const footerTxt = u > 0.55
+        ? `Mercator 2D : Rhumb = straight (090°) · GC curves poleward · scale ∝ sec(φ)`
+        : `WGS-84 : a = 6 378 137 m · f = 1/298.257 · 1 NM = 1′ meridian`;
+      drawTextClamped(ctx, footerTxt, 12, h - 8, w, h, '#94A3B8', 10.5, false, 'left');
+    }
+
+    // Smoothly animate unfold transition even when race animation is paused
+    let unfoldRaf = null;
+    function stepUnfoldIfPaused() {
+      const entry = animRegistry.get('lab2a');
+      if (entry && entry.visible && !entry.paused) {
+        unfoldRaf = null;
+        return;
+      }
+      if (Math.abs(unfoldVal - targetUnfold) <= 0.001) {
+        unfoldVal = targetUnfold;
+        renderEarth(entry ? entry.time : 0);
+        unfoldRaf = null;
+        return;
+      }
+      const step = 0.05;
+      unfoldVal = unfoldVal < targetUnfold
+        ? Math.min(targetUnfold, unfoldVal + step)
+        : Math.max(targetUnfold, unfoldVal - step);
+      renderEarth(entry ? entry.time : 0);
+      if (typeof window.requestAnimationFrame === 'function') {
+        unfoldRaf = window.requestAnimationFrame(stepUnfoldIfPaused);
+      }
+    }
+
+    function setUnfoldMode(is2D) {
+      targetUnfold = is2D ? 1 : 0;
+      if (prefersReduced) unfoldVal = targetUnfold;
+      if (unfoldBtn) {
+        unfoldBtn.textContent = is2D ? '🌐 Fold 3D Globe · 收起球体' : '🗺 Unfold 2D Map · 二维展开';
+        unfoldBtn.classList.toggle('active', is2D);
+      }
+      if (earthHint) {
+        earthHint.textContent = is2D
+          ? '2D Mercator Projection · Rhumb Line = straight · Great Circle bends poleward · 墨卡托二维展开图'
+          : 'Drag on the 3D globe to rotate view · 拖拽旋转地球（可点击上方一键二维展开）';
+      }
+      const entry = animRegistry.get('lab2a');
+      if (!entry || entry.paused || !entry.visible) {
+        if (typeof window.requestAnimationFrame === 'function') {
+          if (unfoldRaf) window.cancelAnimationFrame(unfoldRaf);
+          unfoldRaf = window.requestAnimationFrame(stepUnfoldIfPaused);
+        } else {
+          unfoldVal = targetUnfold;
+          renderEarth(entry ? entry.time : 0);
+        }
+      }
+    }
+
+    if (unfoldBtn) {
+      unfoldBtn.addEventListener('click', () => setUnfoldMode(targetUnfold === 0));
     }
 
     let earthLastPt = null;
     attachCanvasDrag(canvas, 520, 340, {
       onDown: (pt) => { earthLastPt = pt; },
       onDrag: (pt) => {
+        if (targetUnfold === 1) return;
         if (!earthLastPt) { earthLastPt = pt; return; }
         yawDeg = clamp(yawDeg - (pt.x - earthLastPt.x) * 0.45, -75, 75);
         tiltDeg = clamp(tiltDeg + (pt.y - earthLastPt.y) * 0.35, 5, 60);

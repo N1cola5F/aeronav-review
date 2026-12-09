@@ -361,6 +361,7 @@
               <h4>Great Circle vs. Rhumb Line &amp; Parallel Scaling (\(\times\cos\varphi\))</h4>
             </div>
             <div class="preset-bar">
+              <button class="preset-btn" id="earth-unfold-btn" style="border-color:rgba(56,189,248,0.65);color:#38BDF8;font-weight:700;">🗺 Unfold 2D Map · 二维展开</button>
               <button class="preset-btn" data-earth-preset="30.4,122.4">Class 4 Case (5,909 vs 6,235)</button>
               <button class="preset-btn" data-earth-preset="30,120">30°N · 120°</button>
               <button class="preset-btn" data-earth-preset="60,1">60°N Trap (1° lon)</button>
@@ -371,7 +372,7 @@
           <div class="lab-body">
             <div class="lab-visual">
               <canvas id="canvas-earth" width="520" height="340" data-interactive="drag"></canvas>
-              <div class="canvas-hint">Drag on the 3D globe to rotate view · 拖拽旋转地球</div>
+              <div class="canvas-hint" id="earth-hint">Drag on the 3D globe to rotate view · 拖拽旋转地球（可点击上方一键二维展开）</div>
             </div>
             <div class="lab-controls">
               <div class="control-row">
