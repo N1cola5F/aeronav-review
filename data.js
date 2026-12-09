@@ -734,5 +734,399 @@ window.AERONAV_DATA = {
         </div>
       `
     }
+  },
+
+  shortestPath: {
+    stages: [
+      {
+        id: "s1",
+        step: "Stage 01",
+        mins: 25,
+        anchors: ["TD 1", "LFMT ①②"],
+        titleEn: "Foundations, Aeronautical Units & UTC Time Anchor",
+        titleZh: "三维基础、航空单位与 UTC 时间锚点",
+        whyEn: "Locks in the pilot priority rule, LNAV/VNAV decoupling, unit arithmetic, and UTC date rollover — freeing mental bandwidth before geometry and wind.",
+        whyZh: "先用 25 分钟拿下最稳定基础分：飞行员任务优先级、LNAV/VNAV 解耦、单位心算与跨午夜 UTC 时间加减。",
+        items: [
+          {
+            id: "p01",
+            coverage: "dual",
+            coverageLabel: "DUAL ★ TD + CHART",
+            source: "TD 1 Ex.1 & 3 · TD 4 Ex.3(7) · LFMT ①–⑤",
+            titleEn: "3D Air-Mass Kinematics, Priority Hierarchy & LNAV/VNAV Decoupling",
+            titleZh: "三维气团本质、任务优先级与 LNAV/VNAV 解耦",
+            detailEn: "Master the 5 questions / 6 parameters, apply <code>AVIATE → NAVIGATE → COMMUNICATE</code> under workload, and decouple <strong>LNAV</strong> (lateral track, LOC <code>303°</code>, waypoints) from <strong>VNAV</strong> (vertical profile, GS <code>3.00°</code>, FL/altitude constraints).",
+            detailZh: "熟记 5 大问题与 6 大参数；高压场景先操纵（Aviate）再导航（Navigate）后通信（Communicate）；准确区分水平轨迹（LNAV，如航向道 303°）与垂直剖面（VNAV，如 3.00° 下滑道）。",
+            links: [
+              { label: "TD 1 Guide", href: "#mod-exam-td", td: "td1" },
+              { label: "Module 01", href: "#mod-1" }
+            ]
+          },
+          {
+            id: "p02",
+            coverage: "dual",
+            coverageLabel: "DUAL ★ TD + CHART",
+            source: "TD 1 Ex.2 · LFMT ①⑤⑥",
+            titleEn: "Aeronautical Units & Mental Speed/Distance/Altitude Conversions",
+            titleZh: "航空单位（NM / kt / ft）与快速心算换算",
+            detailEn: "Fluent conversions: \\(120\\,\\text{kt} = 2\\,\\text{NM/min}\\) (\\(60\\,\\text{NM} \\rightarrow 30\\,\\text{min}\\)); \\(15\\,\\text{min}\\) at \\(140\\,\\text{kt} = 35\\,\\text{NM}\\); \\(210\\,\\text{NM}\\) at \\(140\\,\\text{kt} = 1\\,\\text{h}\\,30\\,\\text{min}\\); \\(1\\,\\text{ft} = 0.3048\\,\\text{m}\\) (\\(3\\,000\\,\\text{ft} = 914.4\\,\\text{m}\\), \\(\\text{FL 120} = 12\\,000\\,\\text{ft} = 3\\,657.6\\,\\text{m}\\)).",
+            detailZh: "熟练口算与换算：120 kt = 2 NM/min；140 kt 飞 15 分钟 = 35 NM、飞 210 NM = 1 小时 30 分；英尺换米乘 0.3048（进近图所有高程与 FL 均基于 ft）。",
+            links: [
+              { label: "Lab 01 Converter", href: "#mod-1", lab: "1" },
+              { label: "TD 1 Ex.2", href: "#mod-exam-td", td: "td1" }
+            ]
+          },
+          {
+            id: "p03",
+            coverage: "td",
+            coverageLabel: "TD CORE",
+            source: "TD 1 Ex.4–5 · TD 2 Ex.5B",
+            titleEn: "Navigation Modes (VFR / IFR / DR), 3 Navaid Families & UTC Rollover",
+            titleZh: "导航模式（VFR/IFR/DR）、三大设施族与跨午夜 UTC",
+            detailEn: "Contrast VFR, IFR, and DR limitations; match <code>VOR/DME/NDB</code> (ground), <code>GNSS/GPS/Galileo</code> (satellite), and <code>IRS/INS</code> (inertial); compute UTC ETAs including midnight rollover (<code>08:30 + 2h40 = 11:10 UTC</code>; <code>22:45 + 1h35 = 00:20 UTC J+1</code>).",
+            detailZh: "掌握 VFR/IFR/DR 适用与局限；匹配地基/卫星/惯导三类设施；熟练计算 UTC 到达时间并注意跨零点日期变更（J+1）。",
+            links: [
+              { label: "Lab 02B UTC", href: "#mod-2", lab: "2b" },
+              { label: "TD 1 Ex.4–5", href: "#mod-exam-td", td: "td1" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "s2",
+        step: "Stage 02",
+        mins: 30,
+        anchors: ["TD 2", "LFMT ③④"],
+        titleEn: "Earth Datum, Coordinates, Three Norths & Radio Bearings",
+        titleZh: "地球基准、经纬度、三北换算与无线电方位",
+        whyEn: "Directly connects TD 2's reference definitions and angular transforms with the inbound/outbound radial geometry on approach plates.",
+        whyZh: "将 TD 2 的地球基准、坐标转换与三北换算，直接对接到进近图的向台/背台径向线（MSA 与复飞 R-329）。",
+        items: [
+          {
+            id: "p04",
+            coverage: "td",
+            coverageLabel: "TD CORE",
+            source: "TD 2 Ex.1–2 · TD 4 Ex.3(1)",
+            titleEn: "Earth Model Progression (WGS-84) & Coordinate / Decimal Parsing",
+            titleZh: "地球四级模型（WGS-84）与经纬度半球/小数换算",
+            detailEn: "Match <code>Sphere → Geoid → Ellipsoid → WGS-84</code> and explain why GNSS needs a common mathematical datum; read latitude first, longitude second, identify N/S & E/W hemispheres, and convert \\(D^\\circ M'\\) via \\(\\div 60\\) (e.g., \\(31^\\circ 30'\\text{N} = 31.5^\\circ\\text{N}\\)).",
+            detailZh: "分清球体、大地水准面、椭球体与 WGS-84；永远先读纬度后读经度并核对 N/S/E/W 半球；度分转小数除以 60（31°30′ = 31.5°）。",
+            links: [
+              { label: "Module 02", href: "#mod-2" },
+              { label: "TD 2 Ex.1–2", href: "#mod-exam-td", td: "td2" }
+            ]
+          },
+          {
+            id: "p05",
+            coverage: "dual",
+            coverageLabel: "DUAL ★ TD + CHART",
+            source: "TD 2 Ex.3 · Class 3 · LFMT ③④",
+            titleEn: "Heading, Track, RB (ADF) & VOR Radial (TO / FROM) Geometry",
+            titleZh: "航向、航迹、相对方位 RB 与 VOR 径向线（TO/FROM）",
+            detailEn: "Apply \\(\\text{QDM} = \\text{HDG} + \\text{RB} \\pmod{360^\\circ}\\) and \\(\\text{Radial (FROM)} = \\text{QDM} \\pm 180^\\circ\\) (\\(000^\\circ\\) ahead, \\(090^\\circ\\) right, \\(180^\\circ\\) behind, \\(270^\\circ\\) left). Unlocks <code>TD 2 Ex.3</code> (<code>HDG 090°</code>, <code>RB 020°</code>, track <code>080°</code> → left drift) AND <code>LFMT</code> MSA inbound tracks (<code>084°/194° TO FJR</code>), Missed Approach <code>R-329 FJR</code> (FROM), and <code>ESPIG</code> hold (<code>304°/124°</code>).",
+            detailZh: "掌握方位 = 航向 + 相对方位与径向线 ±180° 互换：既解 TD 2 练习 3（航向 090°、右侧 20° 即 RB 020°、航迹 080° 为左偏），又直接看懂 LFMT 图上 MSA 向台角、复飞 R-329 背台径向线与 ESPIG 等待航线。",
+            links: [
+              { label: "Lab 04 ADF/VOR", href: "#mod-3", lab: "4" },
+              { label: "TD 2 Ex.3", href: "#mod-exam-td", td: "td2" },
+              { label: "LFMT Zone ③", href: "#mod-lfmt", lfmt: "msa" }
+            ]
+          },
+          {
+            id: "p06",
+            coverage: "td",
+            coverageLabel: "TD CORE",
+            source: "TD 2 Ex.4–5 · TD 3 Ex.4C–D",
+            titleEn: "Three Norths Chain (Var / Dev) & 3 Conformal Chart Projections",
+            titleZh: "三北换算链（磁差/罗差）与三大等角地图投影",
+            detailEn: "Link <code>True ─[Var]→ Magnetic ─[Dev]→ Compass</code> via \\(\\text{MT} = \\text{TT} - \\text{Var}\\) and \\(\\text{MH} = \\text{MT} - X\\) (guard West/Left double-negative sign traps; TD 2 Ex.4D requires conceptual Dev only). Match <code>Mercator</code> (straight rhumb lines, low lat), <code>Lambert</code> (mid-lat aero), and <code>Stereographic</code> (polar).",
+            detailZh: "理顺真北→磁北→罗北换算链与真磁加减口诀（TD 2 明确罗差仅考概念不考数值算）；熟记墨卡托、兰伯特、极射赤面三大等角投影的变形与适用场景。",
+            links: [
+              { label: "Lab 03 3-Norths", href: "#mod-3", lab: "3" },
+              { label: "Lab 06 Projections", href: "#mod-5", lab: "6" },
+              { label: "TD 2 Ex.4–5", href: "#mod-exam-td", td: "td2" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "s3",
+        step: "Stage 03",
+        mins: 35,
+        anchors: ["TD 3", "TD 4", "LFMT ④"],
+        titleEn: "Route Geometry, Wind Triangle & 6-Phase IFR Structure",
+        titleZh: "大圆/等角航线、速度三角形与 IFR 六阶段",
+        whyEn: "Carries the core calculation engine of Part 2: turning wind direction FROM, TAS, and track into WCA, Heading, GS, and ETE, plus IFR phase & DME slant range logic.",
+        whyZh: "本阶段是 Part 2 计算大题的核心引擎：把航距、来风向、TAS 准确算出偏流修正、航向、地速与飞行时间，并打通 IFR 六阶段与 DME 斜距。",
+        items: [
+          {
+            id: "p07",
+            coverage: "td",
+            coverageLabel: "TD CORE",
+            source: "TD 3 Ex.1 · Class 2/4/5",
+            titleEn: "Great Circle vs. Rhumb Line & Meridian vs. Parallel Distance Rule",
+            titleZh: "大圆航线 vs 等角航线与经纬线量距铁律",
+            detailEn: "Contrast Great Circle (shortest spherical arc, changing heading) with Rhumb Line (constant meridian angle, straight on Mercator, longer). Apply \\(1'\\text{ lat} = 1\\,\\text{NM}\\) on meridians ONLY; along a parallel use \\(D = \\Delta\\lambda^\\circ \\times 60 \\times \\cos\\varphi\\).",
+            detailZh: "分清最短大圆航线与恒向等角航线；牢记 1′ 弧长 = 1 NM 仅在经线上成立，东西向沿纬线必须乘 cos φ。",
+            links: [
+              { label: "Lab 02A Globe", href: "#mod-2", lab: "2a" },
+              { label: "TD 3 Ex.1", href: "#mod-exam-td", td: "td3" }
+            ]
+          },
+          {
+            id: "p08",
+            coverage: "td",
+            coverageLabel: "TD CORE",
+            source: "TD 3 Ex.2–3 · TD 4 Ex.3(2–5)",
+            titleEn: "Triangle of Velocities, WCA, Ground Speed & ETE Calculation",
+            titleZh: "速度三角形作图、WCA 修正、地速 GS 与 ETE",
+            detailEn: "Solve \\(\\vec{V}_{\\text{GS}} = \\vec{V}_{\\text{TAS}} + \\vec{V}_{\\text{wind}}\\) (wind reported FROM): turn nose into wind; \\(V_{\\text{eff}} = V_w\\cos\\alpha\\), \\(V_t = V_w\\sin\\alpha\\), \\(\\sin(\\text{WCA}) \\approx V_t/\\text{TAS}\\) (or \\(F_b V_w \\sin\\alpha\\)), \\(\\text{GS} = \\text{TAS}\\cos(\\text{WCA}) \\pm V_{\\text{eff}}\\), \\(\\text{ETE} = (D/\\text{GS})\\times 60\\). Verify <code>TD 3 Ex.3</code> (<code>180°/20kt</code> → <code>HDG ≈ 098°</code>, <code>GS ≈ 138.6 kt</code>) and <code>TD 4 Ex.3</code> (<code>330°/20kt</code> → <code>HDG ≈ 116°</code>, <code>GS ≈ 167 kt</code>, <code>36 min</code>).",
+            detailZh: "务必记住风向是「来风方向」，机头向来风一侧修正（迎风偏）；可用 Technique 1（60/GS × D 或 D/GS × 60）一步算出含风时间，并亲手复算 TD 3 与 TD 4 两道标准风三角形题。",
+            links: [
+              { label: "Lab 05 Wind Triangle", href: "#mod-4", lab: "5" },
+              { label: "TD 3 Ex.2–3", href: "#mod-exam-td", td: "td3" }
+            ]
+          },
+          {
+            id: "p09",
+            coverage: "dual",
+            coverageLabel: "DUAL ★ TD + CHART",
+            source: "TD 3 Ex.4–5 · TD 4 Ex.4 · LFMT/LFBO",
+            titleEn: "6-Phase IFR Sequence, GNSS-Loss Backup & DME Slant Range",
+            titleZh: "IFR 六阶段顺序、GNSS 失效备份与 DME 斜距",
+            detailEn: "Order <code>Airport → SID → En-route → STAR → Approach → Runway</code>; split terminal vs. en-route; sum legs (<code>35+48+62+25 = 170 NM → 68 min @ 150 kt</code>); state GNSS backup (<code>INS/IRS + VOR/DME + DR</code>) and DME slant range \\(D_{\\text{slant}} = \\sqrt{D_{\\text{gnd}}^2 + h^2}\\).",
+            detailZh: "熟记 IFR 六阶段串联、进离场终端区与航路段的划分、GNSS 失效后的惯导+地基+推算备份，以及 DME 测距机给出空间斜距的特性。",
+            links: [
+              { label: "Module 05", href: "#mod-5" },
+              { label: "Lab 07 DME Slant", href: "#mod-5", lab: "7" },
+              { label: "TD 3 Ex.4–5", href: "#mod-exam-td", td: "td3" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "s4",
+        step: "Stage 04",
+        mins: 30,
+        anchors: ["TD 4", "LFMT ②⑤"],
+        titleEn: "Barometric Altimetry, TA/TL Transition & 3° Vertical Profile",
+        titleZh: "气压高度表、TA/TL 基准切换与 3° 垂直剖面",
+        whyEn: "Bridges TD 4's vertical questions (FL 180 vs QNH 1008, Vz time) directly to the approach chart's Alt Set, TA 5000', and 3.00° glidepath ROD table.",
+        whyZh: "把 TD 4 的垂直导航考题（FL 180 vs QNH 1008、升降时间）与进近图的过渡高度 5000′、3.00° 下降率表完整打通。",
+        items: [
+          {
+            id: "p10",
+            coverage: "dual",
+            coverageLabel: "DUAL ★ TD + CHART",
+            source: "TD 4 Ex.1 & Ex.3(6) · LFMT ②",
+            titleEn: "Geometric vs. Barometric Altitude, QNH vs. STD & FL 180 Meaning",
+            titleZh: "几何与气压高度、三种读数两种表及 FL 180 定义",
+            detailEn: "Distinguish 3 readings with 2 instruments: Radio Altimeter (<code>AGL</code>) + Baro Altimeter (<code>QNH → AMSL</code>, ground = airfield elev e.g. <code>LFMT 17'</code>; <code>STD 1013.25 hPa → FL</code>). Explain <code>FL 180</code> = 18,000 ft pressure-altitude isobar above <code>1013.25 hPa</code> for uniform separation (NOT geometric height).",
+            detailZh: "三种垂直读数仅用两块表；记住 QNH 在地面显示机场标高，而 FL 180 永远是相对 STD 1013.25 hPa 等压面的气压高度（用于统一高空垂直间隔），不是几何真高。",
+            links: [
+              { label: "Lab 08 Altimetry", href: "#mod-6", lab: "8" },
+              { label: "TD 4 Ex.1", href: "#mod-exam-td", td: "td4" }
+            ]
+          },
+          {
+            id: "p11",
+            coverage: "dual",
+            coverageLabel: "DUAL ★ TD + CHART",
+            source: "TD 4 Ex.2 · Class 6 E14 · LFMT ②",
+            titleEn: "TA / TL Transition Rule & Vertical Speed / Time Calculations",
+            titleZh: "TA/TL 气压切换规则与垂直速度/时间计算",
+            detailEn: "Two directions, two heights: climb through <code>TA</code> (e.g., <code>LFMT 5000'</code>) → set <code>STD</code>; descend through <code>TL</code> (<code>By ATC</code>) → set <code>QNH</code> (layer \\(\\ge 1\\,000\\,\\text{ft}\\)). Compute \\(t = \\Delta h / V_z\\) (<code>6,000/1,000 = 6 min</code>, <code>4,500/1,500 = 3 min</code>, <code>8×750 = 6,000 ft</code>) and note why these are planning approximations.",
+            detailZh: "上升过 TA 切 STD，下降过 TL 切回 QNH（过渡层 ≥ 1,000 ft）；掌握 t = Δh ÷ Vz（TD 4 练习 2 原题数值）并理解其属于规划近似值的原因。",
+            links: [
+              { label: "Module 06", href: "#mod-6" },
+              { label: "LFMT Zone ②", href: "#mod-lfmt", lfmt: "briefing" }
+            ]
+          },
+          {
+            id: "p12",
+            coverage: "dual",
+            coverageLabel: "DUAL ★ TD + CHART",
+            source: "Class 6 E17–18 · TD 4 · LFMT ⑤",
+            titleEn: "3° Glide / Descent Rule (TOD & Vz) vs. Exact Chart 3.00° ROD Table",
+            titleZh: "3° 规则（TOD 与 Vz）与进近图精确下降率对照",
+            detailEn: "Use one 3° rule two ways: \\(\\text{TOD (NM)} = \\Delta h / 300\\) and \\(V_z\\text{ (ft/min)} \\approx 5 \\times \\text{GS}\\), cross-checked via time. Compare mental rule at <code>140 kt</code> (<code>700 ft/min</code>, \\(300\\,\\text{ft/NM}\\)) with LFMT exact <code>3.00°</code> geometry (\\(318.4\\,\\text{ft/NM}\\), \\(5.31 \\times \\text{GS} = 743\\,\\text{ft/min}\\)).",
+            detailZh: "牢记 3° ≈ 300 ft/NM ≈ 5×GS（例如 140 kt 心算 700 ft/min），同时知道进近图下表是精确三角值 5.31×GS（140 kt 查表得 743 ft/min）。",
+            links: [
+              { label: "Lab 09 3° Profile", href: "#mod-6", lab: "9" },
+              { label: "LFMT Zone ⑤", href: "#mod-lfmt", lfmt: "profile" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "s5",
+        step: "Stage 05",
+        mins: 35,
+        anchors: ["LFMT 11-1", "LFBO IAC"],
+        titleEn: "Approach Plate 6-Zone Decoding (LFMT 11-1 + LFBO 2D/3D)",
+        titleZh: "仪表进近图六区逐项精解（LFMT 11-1 为主）",
+        whyEn: "Locks in every high-yield chart-reading question: comms order, Rwy 6' height datum, 0.3 NM DME offset, MSA, 3D ILS vs 2D LOC, and Missed Approach.",
+        whyZh: "集中攻克进近图读图必考点：频率顺序、跑道入口 6′ 高程基准、FG/FJR 0.3 NM 偏置、MSA、ILS 与 LOC 区别及复飞路径。",
+        items: [
+          {
+            id: "p13",
+            coverage: "chart",
+            coverageLabel: "CHART CORE",
+            source: "LFMT Zones ①–②",
+            titleEn: "Header Comms Flow, Briefing Strip & Height Datum Check (Rwy 6' vs Apt 17')",
+            titleZh: "图头频率顺序、简令条与高程基准核对（6′ vs 17′）",
+            detailEn: "Read comms left-to-right chronologically (<code>ATIS 124.130 → APP 130.855/131.055 → TWR 118.780 [30R] → GND 121.955</code>); verify <code>LOC FG 108.55</code>, <code>Crs 303°</code>, <code>TA 5000'</code>; prove all HAT heights reference <strong>Rwy 30R thresh <code>6'</code></strong> (<code>DA 206' − DH 200' = 6'</code>; <code>FAF 2000' − 1994' = 6'</code>), NOT <code>Apt Elev 17'</code>.",
+            detailZh: "按进近时间流从左到右读出通信频率；核对主台 108.55 FG、航迹 303° 与 TA 5000′；记住括号内高（H）永远减去跑道入口标高 6′，不是机场标高 17′。",
+            links: [
+              { label: "LFMT Zone ①", href: "#mod-lfmt", lfmt: "header" },
+              { label: "LFMT Zone ②", href: "#mod-lfmt", lfmt: "briefing" }
+            ]
+          },
+          {
+            id: "p14",
+            coverage: "chart",
+            coverageLabel: "CHART CORE",
+            source: "LFMT Zones ③–④",
+            titleEn: "MSA (FJR VOR), +0.3 NM Dual-DME Offset & ESPIG Holding",
+            titleZh: "MSA 最低扇区高度、0.3 NM 双台偏置与 ESPIG 等待",
+            detailEn: "Read 25 NM MSA centered on <code>FJR VOR 114.45</code> (North Sector 1: <code>5000'</code> due to Cévennes terrain; South Sector 2: <code>2800'</code>; DME reductions inside <code>9 NM</code>); master the <code>+0.3 NM</code> offset (<code>FJR = FG + 0.3 NM</code>: <code>MAP D1.0/1.3</code>, <code>D4.0/4.3</code>, <code>FAF D6.2/6.5</code>, <code>ESPIG D6.7/7.0</code>); decode <code>ESPIG</code> hold (<code>304°</code> inbound / <code>124°</code> outbound, <code>MHA 2000'</code>, <code>MAX 220 KT / FL080</code>) & LOC altitude table.",
+            detailZh: "看懂北高南低的 MSA（北 5000′ / 南 2800′，角度指向 FJR 台）；熟记所有定位点 FJR 比 FG 恒多 0.3 NM（D6.2 FG = D6.5 FJR）；掌握 ESPIG 等待方向与高度/速度限制。",
+            links: [
+              { label: "LFMT Zone ③", href: "#mod-lfmt", lfmt: "msa" },
+              { label: "LFMT Zone ④", href: "#mod-lfmt", lfmt: "plan" }
+            ]
+          },
+          {
+            id: "p15",
+            coverage: "dual",
+            coverageLabel: "DUAL ★ TD + CHART",
+            source: "LFMT Zones ⑤–⑥ · LFBO 2D/3D · TD 4 Ex.4C",
+            titleEn: "Profile Checkpoints, 3D ILS vs. 2D LOC Minimums & Missed Approach",
+            titleZh: "剖面核对点、3D ILS vs 2D LOC 最低标准与复飞程序",
+            detailEn: "Trace profile: Maltese Cross FAF <code>D6.2 FG (2000')</code> → <code>D4.0 (1300')</code> → <code>Lctr D1.8 (610' GS / 580' LOC stepdown)</code> → <code>MAP D1.0 FG</code> → <code>TCH 50'</code>. Contrast <strong>3D ILS</strong> (<code>DA(H) 206'(200')</code>, <code>R750m</code>) vs. <strong>2D LOC CDFA</strong> (<code>MDA(H) 330'(324')</code>, no turn before MAP), note <strong>SW Circling Prohibited</strong>, and recite Missed Apch (<code>310' → RIGHT 3000' → R-329 → D6.0 FJR → RIGHT MAX 185 KT → VOR → ESPIG 3000'</code>).",
+            detailZh: "会核对 D4.0/D1.8 防假下滑道；分清 ILS（3D，决断高 DA）与 LOC（2D，最低下降高 MDA 且过 MAP 才可转复飞）；牢记西南禁止盘旋及右转复飞完整路径。",
+            links: [
+              { label: "LFMT Zone ⑤", href: "#mod-lfmt", lfmt: "profile" },
+              { label: "LFMT Zone ⑥", href: "#mod-lfmt", lfmt: "minimums" },
+              { label: "LFBO Charts", href: "#mod-5" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "s6",
+        step: "Stage 06",
+        mins: 25,
+        anchors: ["TD 4 Ex.3", "24 QCM"],
+        titleEn: "Full A→B Synthesis, Exam Rubric & Final Trap Sweep",
+        titleZh: "A→B 综合闭卷演练、评分规范与全盘扫雷",
+        whyEn: "Validates that you can chain every step under exam conditions with required units, cross-checks, and ≥3 operational assumptions.",
+        whyZh: "考前最后 25 分钟实战闭环：整题闭卷写全步骤、做交叉验算、补齐“≥3 条运行假设”，并扫清 12 大高频易错陷阱。",
+        items: [
+          {
+            id: "p16",
+            coverage: "dual",
+            coverageLabel: "DUAL ★ TD + CHART",
+            source: "TD 4 Ex.3(1–8) · Class 6 E20–26",
+            titleEn: "Closed-Book Dry Run: TD 4 Ex.3 (8 Tasks) & 7-Question A→B Brief",
+            titleZh: "闭卷完整演练 TD 4 练习 3 八步大题与七问简令",
+            detailEn: "Reproduce TD 4 Ex.3 from scratch (<code>100 NM</code>, <code>TAS 150 kt</code>, <code>Wind 330°/20 kt</code>, <code>Trk 120°</code>, <code>FL 180</code>, <code>02:20 UTC</code> → <code>HDG ≈ 116°</code>, <code>GS ≈ 167 kt</code>, <code>36 min</code>, <code>ETA 02:56 UTC</code>) and Class 6 A→B (<code>81 NM</code>, <code>054°/052°/061°</code>, <code>TOD 30 NM</code>, <code>740 ft/min</code>) with mutual cross-checks.",
+            detailZh: "不看答案独立写出 TD 4 练习 3 与第 6 讲 A→B 综合题的完整过程，并用 t × GS ÷ 60 ≈ D、Vz × t_desc ≈ Δh 互相验算。",
+            links: [
+              { label: "TD 4 Model", href: "#mod-exam-td", td: "td4" },
+              { label: "7-Q Brief", href: "#mod-6" }
+            ]
+          },
+          {
+            id: "p17",
+            coverage: "td",
+            coverageLabel: "TD CORE",
+            source: "TD 1–4 Rubric · TD 4 Ex.3(8)",
+            titleEn: "English Exam Write-Up Rubric & ≥3 Missing Operational Assumptions",
+            titleZh: "英文大题给分规范与“至少 3 条运行假设”标准答法",
+            detailEn: "Per TD instructions, NEVER write bare numbers: write <strong>Formula + Units + Intermediate Steps + Assumptions</strong>. Always list ≥3 missing details in Part 2: local <code>Magnetic Variation</code> (TT → MT), climb/descent distance, time & fuel (<code>TOD = Δh/300</code>), <code>SID/STAR</code> route lengths, changing winds aloft / non-ISA temperature, and ATC / MSA / alternate fuel.",
+            detailZh: "严格按 TD 首页要求作答（公式+单位+中间步骤+假设，忌只写结果）；大题最后一问至少写出 3 条待核实运行条件（磁差、爬升/下降段耗油与距离、SID/STAR 航程、高空风温变化、备降与管制许可）。",
+            links: [
+              { label: "TD 4 Task 8", href: "#mod-exam-td", td: "td4" },
+              { label: "Priority Tiers", href: "#mod-exam-td" }
+            ]
+          },
+          {
+            id: "p18",
+            coverage: "dual",
+            coverageLabel: "DUAL ★ TD + CHART",
+            source: "Module 09 · Full Verification",
+            titleEn: "Timed Verification: 12 Sign/Concept Traps & 24 English QCM Drill",
+            titleZh: "考前终极检验：12 大易错陷阱与 24 题全真英文自测",
+            detailEn: "Sweep the fatal traps (West <code>Var</code>, Left <code>X</code>, \\(\\cos\\varphi\\), Mercator rhumb, <code>TA/TL</code>, Cold Air overread, <code>0.3 NM</code> DME offset, <code>Rwy 6'</code> datum) and aim for <code>≥ 20/24</code> on the English QCM drill.",
+            detailZh: "逐一排查 12 个易丢分符号与概念陷阱，完成 24 题全英文模拟测试以验证 Part 1 选择题与进近图读图反应速度。",
+            links: [
+              { label: "24 QCM & Traps", href: "#mod-revision" }
+            ]
+          }
+        ]
+      }
+    ],
+    coverageMatrix: [
+      {
+        lec: "S1",
+        titleEn: "Fundamentals, Units & Airspace",
+        titleZh: "基础概念、单位与空域",
+        tdHits: "TD 1 Ex.1–5 (6 params, units, AVIATE, LNAV/VNAV, VFR/IFR/DR, UTC)",
+        chartHits: "LFMT ft/kt/NM units, LNAV (LOC) vs VNAV (GS) separation",
+        stageTag: "Stage 01",
+        deferEn: "Airspace A–G exact altitude floors (10k / 4k / 2.5k) & 178s VFR→IMC stat → 5-min Part-1 QCM review",
+        deferZh: "空域 A–G 细化边界高度与 178 秒统计仅作 Part 1 QCM 补充"
+      },
+      {
+        lec: "S2",
+        titleEn: "Earth Models, 3 Norths & UTC",
+        titleZh: "地球模型、三北与时间",
+        tdHits: "TD 2 Ex.1–2, 4, 5B (WGS-84, hemispheres, D°M'→deg, TN→MN→CN, UTC)",
+        chartHits: "Local Var, 360° clockwise tracks, MSA & Missed Apch magnetic headings",
+        stageTag: "Stage 01–02",
+        deferEn: "WGS-84 exact numeric constants (a = 6,378,137 m, f = 1/298.257) & Local↔UTC 3-step DST → QCM booster",
+        deferZh: "WGS-84 具体常数与巴黎冬夏令时当地时间换算作 QCM 补充"
+      },
+      {
+        lec: "S3",
+        titleEn: "Position, RB, QDM & VOR Radial",
+        titleZh: "方位角、ADF 与 VOR 径向线",
+        tdHits: "TD 2 Ex.3 (HDG vs Track, RB 020°/180°, drift sign)",
+        chartHits: "LFMT MSA inbound TO tracks (084°/194°), R-329 FJR FROM, ESPIG hold",
+        stageTag: "Stage 02",
+        deferEn: "Exact NDB/VOR/DME MHz/kHz frequency bands & ND radar tilt trivia → skip on shortest path",
+        deferZh: "无线电具体频段数值与 ND 雷达倾角等细节可跳过"
+      },
+      {
+        lec: "S4",
+        titleEn: "Great Circle, Wind Triangle & DR",
+        titleZh: "大圆距离、风三角形与推算",
+        tdHits: "TD 3 Ex.1–3 & TD 4 Ex.3(2–5) (GC vs Rhumb, WCA, GS, ETE, ETA)",
+        chartHits: "GS → ROD table selection & crosswind drift impact on final",
+        stageTag: "Stage 03 & 06",
+        deferEn: "Mental trig table, Technique 2 tc correction table (use Tech 1 D/GS instead), DR uncertainty radius R = TAS/10×t",
+        deferZh: "心算三角表、时间修正表 tc（用 Tech 1 D/GS 替代）及不确定圈可暂缓"
+      },
+      {
+        lec: "S5",
+        titleEn: "Projections, Charts & IFR Ops",
+        titleZh: "地图投影、航图与 IFR",
+        tdHits: "TD 2 Ex.5A, TD 3 Ex.4–5, TD 4 Ex.4 (Mercator/Lambert/Stereo, 6-phase IFR, GNSS backup)",
+        chartHits: "Full LFMT 11-1 6-zone decoding + LFBO 2D VOR vs 3D ILS comparison",
+        stageTag: "Stage 02–03 & 05",
+        deferEn: "LFBO apron hot spots HS1–HS5, TODA/ASDA/LDA & taxiway code letters → skip",
+        deferZh: "LFBO 地面滑行道代码与跑道公布距离细节可跳过"
+      },
+      {
+        lec: "S6",
+        titleEn: "VNAV, Altimetry & A→B Brief",
+        titleZh: "垂直导航、高度表与综合",
+        tdHits: "TD 4 Ex.1–3 (QNH/STD/FL 180, Vz time, complete 8-task A→B brief)",
+        chartHits: "LFMT Alt Set hPa, TA 5000', TL By ATC, Rwy 6' datum, 3.00° glide & ROD table",
+        stageTag: "Stage 04 & 06",
+        deferEn: "ISA exact constants (-2°C/1000 ft, 1 hPa ≈ 28 ft) & Cold Temp 4 ft/°C/1000 ft → 5-min QCM booster",
+        deferZh: "ISA 递减率与低温 4 ft 误差公式作 Part 1 QCM 补充"
+      }
+    ]
   }
 };

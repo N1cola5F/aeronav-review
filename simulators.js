@@ -2630,6 +2630,215 @@
   }
 
   /* ========================================================================
+     Shortest Review Path (TD 1–4 + Approach Chart Anchored Fast Track)
+     ======================================================================== */
+  function initShortestPath() {
+    const stagesEl = document.getElementById('path-stages-container');
+    const matrixBody = document.getElementById('path-matrix-body');
+    const pathData = window.AERONAV_DATA && window.AERONAV_DATA.shortestPath;
+    if (!stagesEl || !pathData) return;
+
+    const STORAGE_KEY = 'aeronav_path_checks';
+    const checked = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+    let activeFilter = 'all';
+
+    const doneNodesEl = document.getElementById('path-done-nodes');
+    const doneStagesEl = document.getElementById('path-done-stages');
+    const timeLeftEl = document.getElementById('path-time-left');
+    const fillEl = document.getElementById('path-progress-fill');
+    const resetBtn = document.getElementById('btn-path-reset');
+    const filterBtns = document.querySelectorAll('[data-path-filter]');
+
+    function saveChecks() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...checked]));
+    }
+
+    function updatePathStats() {
+      const totalItems = pathData.stages.reduce((acc, s) => acc + s.items.length, 0);
+      const doneItems = pathData.stages.reduce(
+        (acc, s) => acc + s.items.filter(it => checked.has(it.id)).length,
+        0
+      );
+      const doneStages = pathData.stages.filter(
+        s => s.items.length > 0 && s.items.every(it => checked.has(it.id))
+      ).length;
+      const minsLeft = Math.round(
+        pathData.stages.reduce((acc, s) => {
+          const rem = s.items.filter(it => !checked.has(it.id)).length;
+          return acc + (s.items.length ? (s.mins * rem) / s.items.length : 0);
+        }, 0)
+      );
+      const pct = totalItems ? Math.round((doneItems / totalItems) * 100) : 0;
+
+      if (doneNodesEl) doneNodesEl.textContent = `${doneItems} / ${totalItems}`;
+      if (doneStagesEl) doneStagesEl.textContent = `${doneStages} / ${pathData.stages.length}`;
+      if (timeLeftEl) timeLeftEl.textContent = `${minsLeft} min`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+    }
+
+    function handleDeepJump(btn) {
+      const href = btn.dataset.href || '#mod-path';
+      const jumpTd = btn.dataset.jumpTd;
+      const jumpLfmt = btn.dataset.jumpLfmt;
+      const jumpLab = btn.dataset.jumpLab;
+
+      if (jumpTd) {
+        const tdBtn = document.querySelector(`.td-tabs [data-td-tab="${jumpTd}"]`);
+        if (tdBtn) tdBtn.click();
+        const mod = document.getElementById('mod-exam-td');
+        if (mod) mod.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+      if (jumpLfmt) {
+        const lfmtBtn = document.querySelector(`.lfmt-zone-bar [data-lfmt-zone="${jumpLfmt}"]`);
+        if (lfmtBtn) lfmtBtn.click();
+        const mod = document.getElementById('mod-lfmt');
+        if (mod) mod.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+      if (jumpLab) {
+        const labCard = document.querySelector(`.lab-card[data-lab="${jumpLab}"]`);
+        if (labCard) {
+          labCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+      }
+      const target = document.querySelector(href);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderStages() {
+      const html = pathData.stages.map(stage => {
+        const visibleItems = stage.items.filter(
+          it => activeFilter === 'all' || it.coverage === activeFilter
+        );
+        if (!visibleItems.length) return '';
+        const stageDoneCount = stage.items.filter(it => checked.has(it.id)).length;
+        const isComplete = stageDoneCount === stage.items.length;
+        const anchorBadges = stage.anchors.map(a => `<span class="tag">${a}</span>`).join('');
+
+        return `
+          <div class="path-stage ${isComplete ? 'is-complete' : ''}" data-stage-id="${stage.id}">
+            <div class="path-stage-head">
+              <div>
+                <div class="path-stage-meta">
+                  <span class="path-step-badge">${stage.step} · ${stage.mins} min</span>
+                  ${anchorBadges}
+                  <span class="tag ${isComplete ? 'tag-emerald' : 'tag-amber'} num-tabular">${stageDoneCount}/${stage.items.length}</span>
+                </div>
+                <h4 style="margin:6px 0 2px;font-size:1.04rem;">
+                  ${stage.titleEn}
+                  <span class="zh zh-inline">${stage.titleZh}</span>
+                </h4>
+              </div>
+            </div>
+            <div class="path-why">
+              <span>${stage.whyEn}</span>
+              <div class="zh zh-sub">${stage.whyZh}</div>
+            </div>
+            <div class="path-item-list">
+              ${visibleItems.map(item => {
+                const isDone = checked.has(item.id);
+                const covCls = item.coverage === 'dual' ? 'cov-dual' : item.coverage === 'chart' ? 'cov-chart' : 'cov-td';
+                return `
+                  <div class="path-item ${isDone ? 'is-done' : ''}" data-item-id="${item.id}">
+                    <label class="path-check-wrap" title="Mark checkpoint complete">
+                      <input type="checkbox" class="path-check" data-path-check="${item.id}" ${isDone ? 'checked' : ''} />
+                    </label>
+                    <div class="path-item-body">
+                      <div class="path-item-top">
+                        <span class="path-cov-badge ${covCls}">${item.coverageLabel}</span>
+                        <span class="path-item-source">${item.source}</span>
+                      </div>
+                      <div class="path-item-title">
+                        <strong>${item.titleEn}</strong>
+                        <span class="zh zh-inline">${item.titleZh}</span>
+                      </div>
+                      <div class="path-item-detail">${item.detailEn}</div>
+                      <div class="zh zh-pane">${item.detailZh}</div>
+                      <div class="path-jump-row">
+                        ${item.links.map(lk => `
+                          <button type="button" class="path-jump-btn"
+                            data-path-jump
+                            data-href="${lk.href}"
+                            ${lk.td ? `data-jump-td="${lk.td}"` : ''}
+                            ${lk.lfmt ? `data-jump-lfmt="${lk.lfmt}"` : ''}
+                            ${lk.lab ? `data-jump-lab="${lk.lab}"` : ''}>
+                            ${lk.label} ↗
+                          </button>
+                        `).join('')}
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      stagesEl.innerHTML = html || '<div class="mini-box" style="text-align:center;color:var(--text-muted);">No checkpoints match the selected filter.</div>';
+
+      stagesEl.querySelectorAll('[data-path-check]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const id = cb.dataset.pathCheck;
+          if (cb.checked) checked.add(id);
+          else checked.delete(id);
+          saveChecks();
+          updatePathStats();
+          renderStages();
+        });
+      });
+
+      stagesEl.querySelectorAll('[data-path-jump]').forEach(btn => {
+        btn.addEventListener('click', () => handleDeepJump(btn));
+      });
+
+      renderMath(stagesEl);
+    }
+
+    if (matrixBody && Array.isArray(pathData.coverageMatrix)) {
+      matrixBody.innerHTML = pathData.coverageMatrix.map(row => `
+        <tr>
+          <td>
+            <span class="tag">${row.lec}</span>
+            <div style="font-weight:700;margin-top:4px;">${row.titleEn}</div>
+            <div class="zh zh-sub">${row.titleZh}</div>
+          </td>
+          <td>${row.tdHits}</td>
+          <td>${row.chartHits}</td>
+          <td><span class="tag tag-emerald">${row.stageTag}</span></td>
+          <td>
+            <div>${row.deferEn}</div>
+            <div class="zh zh-sub">${row.deferZh}</div>
+          </td>
+        </tr>
+      `).join('');
+      renderMath(matrixBody);
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.pathFilter || 'all';
+        filterBtns.forEach(b => b.classList.toggle('active', b === btn));
+        renderStages();
+      });
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        checked.clear();
+        saveChecks();
+        updatePathStats();
+        renderStages();
+      });
+    }
+
+    updatePathStats();
+    renderStages();
+  }
+
+  /* ========================================================================
      Global Shell Controls (Bilingual Toggle, Theme, Mastery, Search, Lightbox)
      ======================================================================== */
   function initShell() {
@@ -2741,6 +2950,12 @@
         { title: 'Lab 5 · Wind Triangle, WCA, Fbw vs tc & Uncertainty', sub: 'Module 04 — Class 4', href: '#mod-4' },
         { title: 'Lab 6 & 7 · Mercator / Lambert / DME Slant Range & Charts', sub: 'Module 05 — Class 5', href: '#mod-5' },
         { title: 'Lab 8 & 9 · Altimetry ISA / Cold Error / TA-TL & 3° Rule', sub: 'Module 06 — Class 6', href: '#mod-6' },
+        { title: 'Route 00 · Shortest Review Path · 最短复习路径 (TD 1–4 + Approach Chart 180 min)', sub: '6-stage fast track, syllabus pruning & exam pocket card', href: '#mod-path' },
+        ...(window.AERONAV_DATA.shortestPath ? window.AERONAV_DATA.shortestPath.stages.map(s => ({
+          title: `${s.step} · ${s.titleEn} · ${s.titleZh}`,
+          sub: `Shortest Path (${s.mins} min) — ${s.anchors.join(' / ')}`,
+          href: '#mod-path'
+        })) : []),
         { title: 'Module 07 · Exam Blueprint & TD 1–4 Priority Guide', sub: 'Exam Part 1 QCM + Part 2 A→B Problem', href: '#mod-exam-td' },
         { title: 'Module 08 · LFMT/MPL 11-1 ILS Z / LOC Z Rwy 30R Plate Decoder', sub: 'Full 6-Zone Approach Chart Deep Dive', href: '#mod-lfmt' }
       ];
@@ -2787,6 +3002,7 @@
     initLab9();
     initTdTabs();
     initLfmtChartViewer();
+    initShortestPath();
     initRevisionTools();
     renderMath(document.body);
   });

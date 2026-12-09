@@ -6,6 +6,7 @@
 
 ## Exam-Focused Upgrades / 期末英文考试专项升级
 
+- **Route 00 · Shortest Review Path (`最短复习路径`)**: Reverse-engineered 6-stage (~180 min) exam fast track prioritizing knowledge points covered by **TD 1–4** and **Approach Chart Reading (`LFMT 11-1` / `LFBO`)**, with persistent checkpoint progress, coverage filtering (`Dual ★` / `TD` / `Chart`), syllabus pruning matrix, exam pocket cheat card, and one-click jumps to TD tabs, LFMT zones, and Labs.
 - **100% English Aviation Terminology + Chinese Bilingual Mode (全英文主界面 + 中英双语切换)**: Matches the English final exam format (Part 1 English QCM + Part 2 Integrated Flight Problem) with `B` shortcut to toggle Chinese explanations.
 - **Module 07 · Exam Blueprint & TD 1–4 Priority Guide**: Structured exam weight tiers + worked step-by-step solutions for **TD 1, TD 2, TD 3, and TD 4** (including the complete 8-task Point A → Point B scenario).
 - **Module 08 · LFMT/MPL 11-1 (`ILS Z or LOC Z Rwy 30R`) Deep Dive**: Clean restored electronic-grade Jeppesen approach chart (`assets/lfmt_ils_30r_clean.png`) with interactive 6-zone highlighting, `0.3 NM` FG/FJR DME offset analysis, `3.00°` glidepath & ROD table verification, Missed Approach routing, and DA(H)/MDA(H)/Circling minimums.
