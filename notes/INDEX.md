@@ -23,6 +23,13 @@ This directory contains the preprocessed, AI-agent-ready Markdown transcriptions
 | [05_Cours5_Cartographie_et_IFR.md](./05_Cours5_Cartographie_et_IFR.md) | **Classe 5** | Cartes Aéronautiques, Routes & Procédures IFR | 航图、航路与仪表飞行程序 | `Cours 5` (35p) + `第五讲指南` (4p) |
 | [06_Cours6_Navigation_Verticale_et_Integration.md](./06_Cours6_Navigation_Verticale_et_Integration.md) | **Classe 6** | Navigation Verticale & Intégration A→B | 垂直导航与 A→B 综合 | `Class 6` (31p) + `第六讲指南` (4p) |
 
+### Tutorials (TD 1–4) · 原版 PDF 与 Markdown
+- **Original Handout PDF**: [AV7001_TD1-4_Original.pdf](../td/AV7001_TD1-4_Original.pdf) (8 pages)
+- **TD 1**: [TD1_Fundamentals_of_Air_Navigation.md](../td/TD1_Fundamentals_of_Air_Navigation.md)
+- **TD 2**: [TD2_Position_Direction_and_Magnetic_References.md](../td/TD2_Position_Direction_and_Magnetic_References.md)
+- **TD 3**: [TD3_Distance_Wind_Speed_and_IFR_Routes.md](../td/TD3_Distance_Wind_Speed_and_IFR_Routes.md)
+- **TD 4**: [TD4_Integrated_Flight_Navigation_A_to_B.md](../td/TD4_Integrated_Flight_Navigation_A_to_B.md)
+
 ---
 
 ## 2. Master Formula Sheet（全课核心公式速查表）

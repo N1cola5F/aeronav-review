@@ -13,3 +13,14 @@
 - **Module 09 · 24-Question English QCM + 12 Exam Traps + Trilingual Glossary**.
 - **9 Interactive Labs (`Lab 01` – `Lab 09`)**: HiDPI animated Canvas & SVG simulators covering ICAO Airspace `A–G`, 3D Great Circle vs. Rhumb Line, UTC 3-Step Timeline, Three Norths (`TT → MT → MH → CH`), ADF + VOR (`TO / FROM / CDI`), Wind Triangle (`TAS + Wind = GS`), Map Projections, DME Slant Range, Barometric Altimetry (`QNH / STD / QFE`), and 3° Vertical Profile (`TOD / Vz`).
 - **Preprocessed Lecture Notes (`./notes/`)**: Full Markdown study notes (`INDEX.md` + `01`–`06`).
+
+## Tutorials (TD 1–4) — Original PDF & Markdown / 四个 TD 原版与 Markdown
+
+Full index in [`./td/README.md`](./td/README.md):
+
+| Tutorial | Coverage | Original PDF | Markdown |
+|---|---|---|---|
+| **TD 1** | Fundamentals, Units, Priorities & UTC | [AV7001_TD1-4_Original.pdf (pp. 1–2)](./td/AV7001_TD1-4_Original.pdf) | [TD1_Fundamentals_of_Air_Navigation.md](./td/TD1_Fundamentals_of_Air_Navigation.md) |
+| **TD 2** | WGS-84, Coords, RB & Three Norths | [AV7001_TD1-4_Original.pdf (pp. 3–4)](./td/AV7001_TD1-4_Original.pdf) | [TD2_Position_Direction_and_Magnetic_References.md](./td/TD2_Position_Direction_and_Magnetic_References.md) |
+| **TD 3** | GC/Rhumb, Wind Triangle & IFR Routes | [AV7001_TD1-4_Original.pdf (pp. 5–6)](./td/AV7001_TD1-4_Original.pdf) | [TD3_Distance_Wind_Speed_and_IFR_Routes.md](./td/TD3_Distance_Wind_Speed_and_IFR_Routes.md) |
+| **TD 4** | Altimetry, Vz & Integrated A→B | [AV7001_TD1-4_Original.pdf (pp. 7–8)](./td/AV7001_TD1-4_Original.pdf) | [TD4_Integrated_Flight_Navigation_A_to_B.md](./td/TD4_Integrated_Flight_Navigation_A_to_B.md) |
