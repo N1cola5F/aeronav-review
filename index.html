@@ -53,7 +53,7 @@
       <div class="progress-card">
         <div class="progress-header">
           <span>Study Progress · 复习进度</span>
-          <span class="num-tabular" id="progress-text">0/10 (0%)</span>
+          <span class="num-tabular" id="progress-text">0/11 (0%)</span>
         </div>
         <div class="progress-track">
           <div class="progress-fill" id="progress-fill"></div>
@@ -96,6 +96,10 @@
       <a class="nav-link" href="#mod-exam-td">
         <span class="nav-badge">TD</span>
         <span>Exam Priorities &amp; TD 1–4<span class="nav-sub-zh">考试题型拆解、重点分级与TD精讲</span></span>
+      </a>
+      <a class="nav-link" href="#mod-td-workbook">
+        <span class="nav-badge">WB</span>
+        <span>Digital TD 1–4 Workbook<span class="nav-sub-zh">74问逐题拆解 + 参考答案显隐自测</span></span>
       </a>
       <a class="nav-link" href="#mod-lfmt">
         <span class="nav-badge">11-1</span>
@@ -1292,6 +1296,53 @@
       </section>
 
       <!-- ==================================================================
+           MODULE 7B · DIGITAL TD 1–4 WORKBOOK (ITEMIZED DRILL + TOGGLE ANSWERS)
+           ================================================================== -->
+      <section class="module-section" id="mod-td-workbook">
+        <div class="module-header">
+          <div>
+            <div class="module-kicker">Digital TD Workbook · Interactive Practice Bank</div>
+            <h2>Interactive Digital TD 1–4 Workbook <span class="zh zh-inline">TD 1–4 电子版逐题拆解练习台（支持隐去/显示参考答案）</span></h2>
+          </div>
+          <button class="master-toggle" data-master="mod-td-workbook">○ Mark Mastered</button>
+        </div>
+
+        <div class="card">
+          <div class="td-wb-toolbar">
+            <div class="td-wb-top-row">
+              <div class="td-tabs" style="margin:0;flex:1 1 520px;">
+                <button class="seg-btn active" data-wb-td="td1">TD 1 · Fundamentals (17)</button>
+                <button class="seg-btn" data-wb-td="td2">TD 2 · Position &amp; Norths (17)</button>
+                <button class="seg-btn" data-wb-td="td3">TD 3 · Wind &amp; IFR (20)</button>
+                <button class="seg-btn" data-wb-td="td4">TD 4 · A→B Exam Model (20)</button>
+                <button class="seg-btn" data-wb-td="all">All TD 1–4 (74)</button>
+              </div>
+              <div class="td-wb-stats">
+                <div class="td-wb-stat-row">
+                  <span>Done: <strong id="wb-done-count" class="num-tabular">0 / 74</strong></span>
+                  <span>Answers Shown: <strong id="wb-open-count" class="num-tabular">0</strong></span>
+                </div>
+                <div class="progress-track td-wb-track">
+                  <div class="progress-fill" id="wb-progress-fill"></div>
+                </div>
+              </div>
+            </div>
+            <div class="td-wb-controls">
+              <button class="preset-btn" id="btn-wb-show-all">👁 Show All Answers · 全部显示答案</button>
+              <button class="preset-btn" id="btn-wb-hide-all">🙈 Hide All Answers · 全部隐藏答案</button>
+              <button class="preset-btn" id="btn-wb-unfinished">🎯 Unfinished Only · 只看未过</button>
+              <button class="preset-btn" id="btn-wb-reset">↺ Reset · 重置进度</button>
+            </div>
+          </div>
+          <div class="zh zh-pane" style="margin-top:10px;margin-bottom:0;">
+            <strong>高效刷题用法：</strong>每道小问默认隐藏答案，建议先在草稿纸写出公式与单位，再点击单题右侧 <code>Show Answer · 显示参考答案</code> 核对过程；做对即点 <code>Mark Done</code> 标绿，刷新页面进度会自动保留。也可切换上方 <code>TD 1–4</code> 或点击 <code>全部显示答案</code> 快速通览一遍。
+          </div>
+        </div>
+
+        <div id="td-workbook-container"></div>
+      </section>
+
+      <!-- ==================================================================
            MODULE 8 · SPECIAL TOPIC: LFMT/MPL 11-1 APPROACH PLATE FULL DECODING
            ================================================================== -->
       <section class="module-section" id="mod-lfmt">
@@ -1439,6 +1490,7 @@
         <li><a href="#mod-5">05 · Projections &amp; IFR Ops</a></li>
         <li><a href="#mod-6">06 · VNAV &amp; Brief A→B</a></li>
         <li><a href="#mod-exam-td">TD · Exam Priorities &amp; TD 1–4</a></li>
+        <li><a href="#mod-td-workbook">WB · Digital TD 1–4 Workbook</a></li>
         <li><a href="#mod-lfmt">11-1 · LFMT Chart Deep Dive</a></li>
         <li><a href="#mod-revision">★ 24 QCM, Traps &amp; Glossary</a></li>
       </ul>

@@ -2839,6 +2839,221 @@
   }
 
   /* ========================================================================
+     Digital TD 1–4 Workbook (Itemized Questions + Toggleable Reference Answers)
+     ======================================================================== */
+  function initTdWorkbook() {
+    const container = document.getElementById('td-workbook-container');
+    const wbData = window.AERONAV_DATA && window.AERONAV_DATA.tdWorkbook;
+    if (!container || !wbData) return;
+
+    const STORAGE_KEY = 'aeronav_td_wb_done';
+    const doneSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+    const openSet = new Set();
+    let activeTd = 'td1';
+    let onlyUnfinished = false;
+
+    const tdBtns = document.querySelectorAll('[data-wb-td]');
+    const showAllBtn = document.getElementById('btn-wb-show-all');
+    const hideAllBtn = document.getElementById('btn-wb-hide-all');
+    const unfinishedBtn = document.getElementById('btn-wb-unfinished');
+    const resetBtn = document.getElementById('btn-wb-reset');
+    const doneCountEl = document.getElementById('wb-done-count');
+    const openCountEl = document.getElementById('wb-open-count');
+    const fillEl = document.getElementById('wb-progress-fill');
+
+    const allTds = ['td1', 'td2', 'td3', 'td4'].map(k => wbData[k]).filter(Boolean);
+    const allItems = allTds.flatMap(td => td.groups.flatMap(g => g.items));
+
+    function saveDone() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...doneSet]));
+    }
+
+    function getActiveTds() {
+      return activeTd === 'all' ? allTds : allTds.filter(td => td.id === activeTd);
+    }
+
+    function getVisibleItems() {
+      return getActiveTds().flatMap(td =>
+        td.groups.flatMap(g => g.items.filter(it => !onlyUnfinished || !doneSet.has(it.id)))
+      );
+    }
+
+    function updateStats() {
+      const total = allItems.length;
+      const done = allItems.filter(it => doneSet.has(it.id)).length;
+      const visible = getVisibleItems();
+      const shown = visible.filter(it => openSet.has(it.id)).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+
+      if (doneCountEl) doneCountEl.textContent = `${done} / ${total}`;
+      if (openCountEl) openCountEl.textContent = `${shown} / ${visible.length}`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+    }
+
+    function renderWorkbook() {
+      const tds = getActiveTds();
+      const html = tds.map(td => {
+        const tdTotal = td.groups.reduce((acc, g) => acc + g.items.length, 0);
+        const tdDone = td.groups.reduce(
+          (acc, g) => acc + g.items.filter(it => doneSet.has(it.id)).length,
+          0
+        );
+
+        const groupsHtml = td.groups.map(grp => {
+          const items = grp.items.filter(it => !onlyUnfinished || !doneSet.has(it.id));
+          if (!items.length) return '';
+
+          const labJumpHtml = grp.labLink
+            ? `<button type="button" class="path-jump-btn" data-wb-jump="${grp.labLink.href}">${grp.labLink.label}</button>`
+            : '';
+
+          const ctxHtml = grp.contextEn
+            ? `<div class="td-wb-context">
+                 <div>${grp.contextEn}</div>
+                 ${grp.contextZh ? `<div class="zh zh-sub" style="margin-top:4px;">${grp.contextZh}</div>` : ''}
+               </div>`
+            : '';
+
+          return `
+            <div class="td-wb-group">
+              <div class="td-wb-group-head">
+                <div>
+                  <h4>${grp.titleEn}</h4>
+                  <div class="zh zh-sub">${grp.titleZh}</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span class="tag">${grp.timeLabel}</span>
+                  ${labJumpHtml}
+                </div>
+              </div>
+              ${ctxHtml}
+              <div class="td-q-list">
+                ${items.map(item => {
+                  const isOpen = openSet.has(item.id);
+                  const isDone = doneSet.has(item.id);
+                  return `
+                    <div class="td-q-card ${isDone ? 'is-done' : ''}" data-wb-card="${item.id}">
+                      <div class="td-q-head">
+                        <div class="td-q-code">
+                          <span>${item.code}</span>
+                          ${isDone ? '<span class="td-q-done-pill">✓ Done · 已过</span>' : ''}
+                        </div>
+                        <div class="td-q-actions">
+                          <button type="button" class="td-q-btn ${isOpen ? 'active' : ''}" data-wb-toggle-ans="${item.id}">
+                            ${isOpen ? '🙈 Hide Answer · 隐藏答案' : '👁 Show Answer · 显示参考答案'}
+                          </button>
+                          <button type="button" class="td-q-btn ${isDone ? 'done' : ''}" data-wb-toggle-done="${item.id}">
+                            ${isDone ? '✓ Done · 已过' : '○ Mark Done · 标记已过'}
+                          </button>
+                        </div>
+                      </div>
+                      <div class="td-q-prompt">
+                        <div>${item.promptEn}</div>
+                        <div class="zh zh-sub" style="margin-top:4px;">${item.promptZh}</div>
+                      </div>
+                      <div class="td-q-answer ${isOpen ? 'open' : ''}">
+                        <span class="td-q-answer-label">Reference Answer · 参考解答</span>
+                        <div>${item.answerEn}</div>
+                        <div class="zh zh-pane" style="margin-top:6px;margin-bottom:0;">${item.answerZh}</div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="td-wb-section-banner">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <span class="tag tag-emerald">${td.coverage}</span>
+              <span class="tag ${tdDone === tdTotal ? 'tag-emerald' : 'tag-amber'} num-tabular">${tdDone} / ${tdTotal} Completed</span>
+            </div>
+            <h3>${td.titleEn}</h3>
+            <div class="zh zh-sub">${td.titleZh}</div>
+          </div>
+          ${groupsHtml || '<div class="card" style="text-align:center;color:var(--accent-emerald);font-weight:700;">✓ All questions in this TD are marked Done!</div>'}
+        `;
+      }).join('');
+
+      container.innerHTML = html;
+
+      container.querySelectorAll('[data-wb-toggle-ans]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.wbToggleAns;
+          if (openSet.has(id)) openSet.delete(id);
+          else openSet.add(id);
+          renderWorkbook();
+        });
+      });
+
+      container.querySelectorAll('[data-wb-toggle-done]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.wbToggleDone;
+          if (doneSet.has(id)) doneSet.delete(id);
+          else doneSet.add(id);
+          saveDone();
+          renderWorkbook();
+        });
+      });
+
+      container.querySelectorAll('[data-wb-jump]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = document.querySelector(btn.dataset.wbJump);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      updateStats();
+      renderMath(container);
+    }
+
+    tdBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTd = btn.dataset.wbTd || 'td1';
+        tdBtns.forEach(b => b.classList.toggle('active', b === btn));
+        renderWorkbook();
+      });
+    });
+
+    if (showAllBtn) {
+      showAllBtn.addEventListener('click', () => {
+        getVisibleItems().forEach(it => openSet.add(it.id));
+        renderWorkbook();
+      });
+    }
+
+    if (hideAllBtn) {
+      hideAllBtn.addEventListener('click', () => {
+        getVisibleItems().forEach(it => openSet.delete(it.id));
+        renderWorkbook();
+      });
+    }
+
+    if (unfinishedBtn) {
+      unfinishedBtn.addEventListener('click', () => {
+        onlyUnfinished = !onlyUnfinished;
+        unfinishedBtn.classList.toggle('active', onlyUnfinished);
+        renderWorkbook();
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        doneSet.clear();
+        openSet.clear();
+        onlyUnfinished = false;
+        if (unfinishedBtn) unfinishedBtn.classList.remove('active');
+        saveDone();
+        renderWorkbook();
+      });
+    }
+
+    renderWorkbook();
+  }
+
+  /* ========================================================================
      Global Shell Controls (Bilingual Toggle, Theme, Mastery, Search, Lightbox)
      ======================================================================== */
   function initShell() {
@@ -2957,6 +3172,7 @@
           href: '#mod-path'
         })) : []),
         { title: 'Module 07 · Exam Blueprint & TD 1–4 Priority Guide', sub: 'Exam Part 1 QCM + Part 2 A→B Problem', href: '#mod-exam-td' },
+        { title: 'WB · Digital TD 1–4 Workbook (74 Itemized Questions)', sub: 'Show/Hide Reference Answers + Progress Check', href: '#mod-td-workbook' },
         { title: 'Module 08 · LFMT/MPL 11-1 ILS Z / LOC Z Rwy 30R Plate Decoder', sub: 'Full 6-Zone Approach Chart Deep Dive', href: '#mod-lfmt' }
       ];
       searchInput.addEventListener('input', () => {
@@ -3001,6 +3217,7 @@
     initLab8();
     initLab9();
     initTdTabs();
+    initTdWorkbook();
     initLfmtChartViewer();
     initShortestPath();
     initRevisionTools();

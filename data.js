@@ -1128,5 +1128,818 @@ window.AERONAV_DATA = {
         deferZh: "ISA 递减率与低温 4 ft 误差公式作 Part 1 QCM 补充"
       }
     ]
+  },
+
+  tdWorkbook: {
+    td1: {
+      id: "td1",
+      shortLabel: "TD 1 · Fundamentals",
+      titleEn: "TD 1 — Fundamentals of Air Navigation",
+      titleZh: "TD 1 — 空中导航基础（6问、单位换算、AVIATE优先级、导航方法与UTC时间）",
+      coverage: "Class 1 & selected Class 2 · 180 min",
+      groups: [
+        {
+          groupId: "td1-ex1",
+          titleEn: "Exercise 1 — The Six Navigation Questions & 3D Nature",
+          titleZh: "练习 1 — 飞行前核心提问与三维导航本质",
+          timeLabel: "15 min",
+          items: [
+            {
+              id: "td1-ex1-1",
+              code: "TD1 · Ex.1",
+              promptEn: "A crew is preparing a flight from Point A to Point B. For each question — <em>Where am I? Where do I want to go? How do I get there? How long will it take? At what altitude should I fly?</em> — identify the main navigation parameter(s). Then explain in two sentences why air navigation is three-dimensional.",
+              promptZh: "针对“我在哪、我去哪、怎么去、走多久、飞多高”五个核心问题，分别指出对应的核心导航参数，并用两句话说明为何空中导航是三维的。",
+              answerEn: "<ul style='margin:0;padding-left:18px;'><li><strong>Where am I?</strong> → <strong>Position</strong> \\((\\varphi, \\lambda)\\)</li><li><strong>Where do I want to go?</strong> → <strong>Destination Position</strong> \\((\\varphi_B, \\lambda_B)\\)</li><li><strong>How do I get there?</strong> → <strong>Direction</strong> (Heading/Track) &amp; <strong>Distance</strong> (\\(D\\) in NM)</li><li><strong>How long will it take?</strong> → <strong>Speed</strong> (TAS/GS in kt) &amp; <strong>Time</strong> (ETE/ETA in UTC)</li><li><strong>At what altitude should I fly?</strong> → <strong>Altitude / Flight Level</strong> (\\(Z / \\text{FL}\\) in ft)</li><li><strong>Why 3D:</strong> Aircraft move continuously inside a moving 3D air mass \\((\\varphi, \\lambda, Z)\\) and cannot stop mid-air; vertical separation and terrain clearance are just as vital as lateral routing.</li></ul>",
+              answerZh: "6 大基础参数为位置、方向、距离、速度、时间、高度；飞机在三维运动气团中连续运动且不能空中悬停，必须同时管理水平轨迹与垂直超障/间隔。"
+            }
+          ]
+        },
+        {
+          groupId: "td1-ex2",
+          titleEn: "Exercise 2 — Aeronautical Units & Mental Time/Distance",
+          titleZh: "练习 2 — 航空单位换算与时间/距离心算",
+          timeLabel: "30 min",
+          contextEn: "Show each calculation and include units.",
+          contextZh: "每道题都必须写出算式与单位。",
+          labLink: { href: "#mod-1", label: "Open Lab 01 Converter →" },
+          items: [
+            {
+              id: "td1-ex2-a",
+              code: "TD1 · Ex.2A",
+              promptEn: "Convert <code>120 kt</code> into NM per minute.",
+              promptZh: "将 120 kt 换算为 NM/min（每分钟海里）。",
+              answerEn: "\\(120\\text{ kt} = 120\\text{ NM/h} \\Rightarrow \\dfrac{120}{60} = \\mathbf{2.0\\text{ NM/min}}\\).",
+              answerZh: "120 节即每小时 120 海里，除以 60 分钟得 2.0 NM/min。"
+            },
+            {
+              id: "td1-ex2-b",
+              code: "TD1 · Ex.2B",
+              promptEn: "How long does it take to fly <code>60 NM</code> at <code>120 kt</code>?",
+              promptZh: "以 120 kt 飞行 60 NM 需要多少分钟？",
+              answerEn: "\\(t = \\dfrac{D}{V} = \\dfrac{60\\text{ NM}}{120\\text{ kt}} = 0.5\\text{ h} = \\mathbf{30\\text{ min}}\\).",
+              answerZh: "耗时 0.5 小时 = 30 分钟。"
+            },
+            {
+              id: "td1-ex2-c",
+              code: "TD1 · Ex.2C",
+              promptEn: "Estimate the distance covered in <code>15 minutes</code> at <code>140 kt</code>.",
+              promptZh: "以 140 kt 飞行 15 分钟能飞多少海里？",
+              answerEn: "\\(15\\text{ min} = 0.25\\text{ h} \\Rightarrow D = 140\\text{ kt} \\times 0.25\\text{ h} = \\mathbf{35\\text{ NM}}\\).",
+              answerZh: "15 分钟为 0.25 小时，140 × 0.25 = 35 NM。"
+            },
+            {
+              id: "td1-ex2-d",
+              code: "TD1 · Ex.2D",
+              promptEn: "An aircraft flies <code>210 NM</code> at a constant <code>140 kt</code>. Calculate the flight time in hours and minutes.",
+              promptZh: "飞机以 140 kt 匀速飞行 210 NM，计算飞行时间（小时+分钟）。",
+              answerEn: "\\(t = \\dfrac{210\\text{ NM}}{140\\text{ kt}} = 1.5\\text{ h} = \\mathbf{1\\text{ h }30\\text{ min}}\\).",
+              answerZh: "210 ÷ 140 = 1.5 h = 1 小时 30 分钟。"
+            },
+            {
+              id: "td1-ex2-e",
+              code: "TD1 · Ex.2E",
+              promptEn: "Convert <code>3,000 feet</code> into meters.",
+              promptZh: "将 3,000 ft 换算为米（m）。",
+              answerEn: "\\(3\\,000\\text{ ft} \\times 0.3048\\text{ m/ft} = \\mathbf{914.4\\text{ m}}\\).",
+              answerZh: "3,000 × 0.3048 = 914.4 米。"
+            },
+            {
+              id: "td1-ex2-f",
+              code: "TD1 · Ex.2F",
+              promptEn: "Convert Flight Level <code>FL120</code> into meters.",
+              promptZh: "将飞行高度层 FL120 换算为米（m）。",
+              answerEn: "\\(\\text{FL 120} = 12\\,000\\text{ ft} \\times 0.3048\\text{ m/ft} = \\mathbf{3\\,657.6\\text{ m}}\\).",
+              answerZh: "FL120 代表 12,000 ft，乘以 0.3048 得 3,657.6 米。"
+            }
+          ]
+        },
+        {
+          groupId: "td1-ex3",
+          titleEn: "Exercise 3 — Aviate, Navigate, Communicate; LNAV & VNAV",
+          titleZh: "练习 3 — 飞行员优先级顺序与 LNAV/VNAV 分类",
+          timeLabel: "25 min",
+          contextEn: "<strong>Scenario:</strong> During a busy phase of flight, a pilot notices a lateral deviation while also needing to respond to a radio call.",
+          contextZh: "高工作负荷场景：飞行员发现横向偏航，同时无线电呼叫要求应答。",
+          items: [
+            {
+              id: "td1-ex3-a",
+              code: "TD1 · Ex.3A",
+              promptEn: "Identify the priority sequence from the course and explain why.",
+              promptZh: "指出课程规定的处理优先级顺序并解释原因。",
+              answerEn: "<strong>Priority Sequence:</strong> <code>1. AVIATE → 2. NAVIGATE → 3. COMMUNICATE</code>. First stabilize aircraft attitude and airspeed (<em>Aviate</em>), then correct the lateral deviation back onto track (<em>Navigate</em>), and only then answer the ATC radio call (<em>Communicate</em>). If flight control is lost, navigation and radio calls have no value.",
+              answerZh: "先稳住飞机姿态与空速（Aviate），再修正横向偏航（Navigate），最后回复陆空通话（Communicate）。"
+            },
+            {
+              id: "td1-ex3-b",
+              code: "TD1 · Ex.3B",
+              promptEn: "Classify each task as primarily <strong>LNAV</strong> or <strong>VNAV</strong>: <code>(i)</code> intercepting an airway; <code>(ii)</code> maintaining a planned descent profile; <code>(iii)</code> tracking a waypoint; <code>(iv)</code> complying with an altitude constraint.",
+              promptZh: "判断以下四项任务主要属于 LNAV 还是 VNAV：(i) 切入航路；(ii) 保持下滑剖面；(iii) 追踪航路点；(iv) 遵守高度约束。",
+              answerEn: "<strong>(i)</strong> Intercepting an airway → <strong>LNAV</strong> · <strong>(ii)</strong> Maintaining descent profile → <strong>VNAV</strong> · <strong>(iii)</strong> Tracking a waypoint → <strong>LNAV</strong> · <strong>(iv)</strong> Altitude constraint → <strong>VNAV</strong>.",
+              answerZh: "(i) LNAV；(ii) VNAV；(iii) LNAV；(iv) VNAV。"
+            }
+          ]
+        },
+        {
+          groupId: "td1-ex4",
+          titleEn: "Exercise 4 — Navigation Methods & System Families",
+          titleZh: "练习 4 — 导航方法与三类导航系统辨析",
+          timeLabel: "30 min",
+          items: [
+            {
+              id: "td1-ex4-a",
+              code: "TD1 · Ex.4A",
+              promptEn: "A pilot uses visual geographical features and a chart in suitable conditions. Identify the navigation method and give one limitation.",
+              promptZh: "飞行员利用地面视觉地标与航图导航，指出方法及局限性。",
+              answerEn: "<strong>VFR / Visual Navigation (Pilotage):</strong> Requires good meteorological visibility (VMC) and recognizable terrain landmarks; unusable in clouds, fog, or over featureless sea/at night.",
+              answerZh: "目视飞行规则（VFR / 地标领航）；受气象能见度（VMC）与地形特征限制，穿云或海上不可用。"
+            },
+            {
+              id: "td1-ex4-b",
+              code: "TD1 · Ex.4B",
+              promptEn: "A flight follows published instrument procedures using instruments and navigation systems. Identify the method and one consideration.",
+              promptZh: "按公布仪表程序依靠机载仪表和导航系统飞行，指出方法及注意事项。",
+              answerEn: "<strong>IFR (Instrument Flight Rules):</strong> Works in all weather (IMC), but requires certified onboard avionics, instrument-rated crew, and mandatory ATC clearance/separation.",
+              answerZh: "仪表飞行规则（IFR）；需要认证航电、仪表资质以及强制性的 ATC 放行与间隔管制。"
+            },
+            {
+              id: "td1-ex4-c",
+              code: "TD1 · Ex.4C",
+              promptEn: "A pilot estimates future position from known position, heading, speed, elapsed time and wind. Identify the method and one limitation.",
+              promptZh: "根据已知起点、航向、速度、时间与风估算当前位置，指出方法及局限性。",
+              answerEn: "<strong>Dead Reckoning (DR):</strong> Fully autonomous with no external signal needed, but forecast wind or heading errors accumulate over time (the uncertainty circle grows proportionally with flight time).",
+              answerZh: "航位推算（DR）；完全自主无需外部信号，但风与航向误差会随时间不断累积扩大。"
+            },
+            {
+              id: "td1-ex4-d",
+              code: "TD1 · Ex.4D",
+              promptEn: "Match <code>VOR, DME, NDB/ADF</code>, <code>GNSS/GPS/Galileo</code>, and <code>IRS/INS</code> to their system families and give one limitation for each.",
+              promptZh: "将 VOR/DME/NDB、GNSS/GPS/Galileo、IRS/INS 归类并各列举一项局限性。",
+              answerEn: "<ul style='margin:0;padding-left:18px;'><li><strong>Ground-based</strong> (<code>VOR, DME, NDB/ADF</code>): Line-of-sight terrain shadowing (VOR/DME), slant-range error (DME), thunderstorm/night coastal errors (NDB).</li><li><strong>Satellite</strong> (<code>GNSS/GPS/Galileo</code>): Relies on external RF constellations (vulnerable to jamming/spoofing).</li><li><strong>Inertial</strong> (<code>IRS/INS</code>): 100% autonomous, but drifts slowly over time and requires ground alignment + radio/GNSS updating.</li></ul>",
+              answerZh: "地基台（视距受限/斜距/雷电干扰）、星基 GNSS（依赖外部信号易受干扰）、惯导 IRS/INS（自主但存在时间漂移）。"
+            }
+          ]
+        },
+        {
+          groupId: "td1-ex5",
+          titleEn: "Exercise 5 & Exit Ticket — UTC Time & Midnight Rollover",
+          titleZh: "练习 5 与课堂小结 — UTC 时间计算、跨零点与核心定义",
+          timeLabel: "30 min",
+          labLink: { href: "#mod-2", label: "Open Lab 02B UTC Simulator →" },
+          items: [
+            {
+              id: "td1-ex5-a",
+              code: "TD1 · Ex.5A",
+              promptEn: "An aircraft departs at <code>08:30 UTC</code> and flies for <code>2 h 40 min</code>. Determine the estimated arrival time in UTC.",
+              promptZh: "08:30 UTC 起飞，飞行 2 小时 40 分钟，求 ETA UTC。",
+              answerEn: "\\(08:30\\text{ UTC} + 2\\text{ h }40\\text{ min} = 10:70 = \\mathbf{11:10\\text{ UTC}}\\).",
+              answerZh: "08:30 + 2h 40m = 11:10 UTC。"
+            },
+            {
+              id: "td1-ex5-b",
+              code: "TD1 · Ex.5B",
+              promptEn: "A second flight departs at <code>22:45 UTC</code> and has a planned duration of <code>1 h 35 min</code>. Determine the arrival time and explain why the date may change.",
+              promptZh: "22:45 UTC 起飞，飞行 1 小时 35 分钟，求到达时间并解释为何日期会变。",
+              answerEn: "\\(22:45\\text{ UTC} + 1\\text{ h }35\\text{ min} = 24:20 = \\mathbf{00:20\\text{ UTC (Next Calendar Day, J+1)}}\\). Because the elapsed duration crosses <code>24:00 UTC</code> (midnight), the UTC calendar date advances by one day.",
+              answerZh: "22:45 + 1h 35m = 次日（J+1）00:20 UTC，因飞越了 24:00 零点子夜线。"
+            },
+            {
+              id: "td1-ex5-c",
+              code: "TD1 · Ex.5C",
+              promptEn: "Explain why flight plans and aviation coordination commonly use a standardized time reference.",
+              promptZh: "解释为什么飞行计划和全球民航协作必须统一使用标准时间（UTC）。",
+              answerEn: "<strong>UTC (Coordinated Universal Time)</strong> acts as a single global clock that eliminates errors across time zones and Daylight Saving Time (DST) shifts when filing flight plans, issuing ATC slot clearances, or reading weather reports (METAR/TAF).",
+              answerZh: "UTC 消除了跨时区和夏令时切换导致的时刻混淆，保证全球飞行计划、管制协调与气象报文基准一致。"
+            },
+            {
+              id: "td1-exit",
+              code: "TD1 · Exit",
+              promptEn: "<strong>Exit Ticket:</strong> In one sentence each, define <code>LNAV</code>, define <code>VNAV</code>, and state one reason why wind matters to navigation.",
+              promptZh: "一句话定义 LNAV、VNAV，并说明风为何影响导航。",
+              answerEn: "<strong>LNAV</strong> controls horizontal trajectory (tracks, headings, waypoints); <strong>VNAV</strong> controls vertical profile (climbs, FL, descents, altitude constraints); <strong>Wind</strong> adds vectorially to TAS (\\(\\vec{V}_{\\text{GS}} = \\vec{V}_{\\text{TAS}} + \\vec{V}_{\\text{wind}}\\)), changing both Ground Speed (flight time) and Track (drift).",
+              answerZh: "LNAV 管水平航迹，VNAV 管垂直剖面；风矢与空速叠加，同时改变地速（耗时）与实际航迹（偏流）。"
+            }
+          ]
+        }
+      ]
+    },
+
+    td2: {
+      id: "td2",
+      shortLabel: "TD 2 · Position & Norths",
+      titleEn: "TD 2 — Position, Direction and Magnetic References",
+      titleZh: "TD 2 — 地球参考系、经纬度坐标、相对方位与三北换算",
+      coverage: "Classes 2–3; projection intro from Class 5 · 180 min",
+      groups: [
+        {
+          groupId: "td2-ex1",
+          titleEn: "Exercise 1 — Earth Models and WGS-84",
+          titleZh: "练习 1 — 四类地球模型匹配与 WGS-84 的必要性",
+          timeLabel: "25 min",
+          labLink: { href: "#mod-2", label: "Review Module 02 Earth Geometry →" },
+          items: [
+            {
+              id: "td2-ex1-a",
+              code: "TD2 · Ex.1A",
+              promptEn: "Match each term (<code>sphere</code>, <code>geoid</code>, <code>ellipsoid</code>, <code>WGS-84</code>) to: <code>(1)</code> Mathematical approximation of Earth's shape; <code>(2)</code> Simplified representation; <code>(3)</code> Approximation of mean sea level; <code>(4)</code> Global geodetic reference system used by modern GNSS.",
+              promptZh: "将 sphere、geoid、ellipsoid、WGS-84 分别与四种描述进行配对。",
+              answerEn: "<code>1 → ellipsoid</code> · <code>2 → sphere</code> · <code>3 → geoid</code> (equipotential mean sea level surface) · <code>4 → WGS-84</code> (\\(a = 6\\,378\\,137\\text{ m},\\ f = 1/298.257\\)).",
+              answerZh: "1-旋转椭球体；2-球体；3-大地水准面；4-WGS-84 世界大地坐标系。"
+            },
+            {
+              id: "td2-ex1-b",
+              code: "TD2 · Ex.1B",
+              promptEn: "In 3–4 sentences, explain why an aircraft position needs a common reference system.",
+              promptZh: "用 3–4 句话解释为什么飞机定位必须采用统一的全球参考系统。",
+              answerEn: "Different local geodetic datums can shift the exact same \\((\\varphi, \\lambda)\\) coordinates by hundreds of meters. Because modern IFR flights cross borders using GNSS, FMS databases, published charts, and ATC radar, everyone must reference the same 3D model (<code>WGS-84</code>) so waypoints, runways, and terrain clearances align seamlessly worldwide.",
+              answerZh: "不同国家局部大地基准可能造成数百米的位置偏移；跨国飞行时，GNSS、机载 FMS 数据库、航图与 ATC 雷达必须基于同一 WGS-84 基准才能保证航点与障碍物数据严丝合缝。"
+            }
+          ]
+        },
+        {
+          groupId: "td2-ex2",
+          titleEn: "Exercise 2 — Latitude, Longitude & Decimal Conversion",
+          titleZh: "练习 2 — 半球判读、0°基准线与度分转十进制度",
+          timeLabel: "30 min",
+          items: [
+            {
+              id: "td2-ex2-a",
+              code: "TD2 · Ex.2A",
+              promptEn: "For <code>31°12′ N, 121°30′ E</code>, identify the hemisphere for latitude and longitude.",
+              promptZh: "判断 31°12′ N, 121°30′ E 的纬度半球和经度半球。",
+              answerEn: "<strong>Northern Hemisphere</strong> (latitude <code>N</code>) and <strong>Eastern Hemisphere</strong> (longitude <code>E</code>).",
+              answerZh: "北半球（N）、东半球（E）。"
+            },
+            {
+              id: "td2-ex2-b",
+              code: "TD2 · Ex.2B",
+              promptEn: "For <code>22°18′ S, 043°12′ W</code>, identify the hemisphere for latitude and longitude.",
+              promptZh: "判断 22°18′ S, 043°12′ W 的纬度半球和经度半球。",
+              answerEn: "<strong>Southern Hemisphere</strong> (latitude <code>S</code>) and <strong>Western Hemisphere</strong> (longitude <code>W</code>).",
+              answerZh: "南半球（S）、西半球（W）。"
+            },
+            {
+              id: "td2-ex2-c",
+              code: "TD2 · Ex.2C",
+              promptEn: "Explain the meaning of <code>0° latitude</code> and <code>0° longitude</code>.",
+              promptZh: "解释 0° 纬线和 0° 经线的地理定义。",
+              answerEn: "<code>0° latitude</code> is the <strong>Equator</strong> (great circle perpendicular to Earth's spin axis midway between the poles); <code>0° longitude</code> is the <strong>Prime / Greenwich Meridian</strong> (reference meridian separating East and West longitudes).",
+              answerZh: "0° 纬线是赤道，0° 经线是格林尼治本初子午线。"
+            },
+            {
+              id: "td2-ex2-d",
+              code: "TD2 · Ex.2D",
+              promptEn: "Convert <code>31°30′ N</code> to decimal degrees. Show the conversion.",
+              promptZh: "将 31°30′ N 换算为十进制度，写出步骤。",
+              answerEn: "Since \\(1^\\circ = 60'\\), \\(31^\\circ 30'\\text{ N} = 31 + \\dfrac{30}{60} = \\mathbf{31.5^\\circ\\text{ N}}\\). <em>(Never write 31.30°!)</em>",
+              answerZh: "30′ ÷ 60 = 0.5°，故为 31.5°N（切勿误写为 31.30°）。"
+            }
+          ]
+        },
+        {
+          groupId: "td2-ex3",
+          titleEn: "Exercise 3 — Direction Vocabulary (Heading, Track & Bearing)",
+          titleZh: "练习 3 — 航向、航迹、方位与相对方位辨析",
+          timeLabel: "35 min",
+          contextEn: "An aircraft is pointing on heading <code>090°</code>. A destination is located <code>20°</code> to the right of the aircraft's nose.",
+          contextZh: "已知飞机机头航向 090°，目标位于机头右侧 20° 方向。",
+          labLink: { href: "#mod-3", label: "Open Lab 04 ADF/VOR Simulator →" },
+          items: [
+            {
+              id: "td2-ex3-a",
+              code: "TD2 · Ex.3A",
+              promptEn: "What is the relative bearing (<code>RB</code>) to the destination?",
+              promptZh: "求目标相对于飞机的相对方位（RB）。",
+              answerEn: "\\(\\text{RB} = \\mathbf{020^\\circ}\\) (measured clockwise from nose). Bonus: Magnetic bearing \\(\\text{QDM} = \\text{HDG} + \\text{RB} = 090^\\circ + 020^\\circ = 110^\\circ\\).",
+              answerZh: "相对方位 RB = 020°（从机头顺时针量取）；若求向台磁方位 QDM = 090° + 020° = 110°。"
+            },
+            {
+              id: "td2-ex3-b",
+              code: "TD2 · Ex.3B",
+              promptEn: "If the aircraft's ground track is <code>080°</code>, is its track the same as its heading?",
+              promptZh: "若地面航迹为 080°，航迹是否与航向（090°）相同？",
+              answerEn: "<strong>No.</strong> Heading (nose) is <code>090°</code> while ground track is <code>080°</code> — the aircraft is experiencing <strong>10° left drift</strong> (\\(X = \\text{TRK} - \\text{HDG} = -10^\\circ\\)) due to wind from the right.",
+              answerZh: "不同。机头指 090° 而实际航迹 080°，说明受到右侧来风影响产生了 10° 左偏流（X = −10°）。"
+            },
+            {
+              id: "td2-ex3-c",
+              code: "TD2 · Ex.3C",
+              promptEn: "Define <strong>heading</strong>, <strong>track</strong> and <strong>bearing</strong> in your own words.",
+              promptZh: "用自己的话区分航向（Heading）、航迹（Track）与方位（Bearing）。",
+              answerEn: "<strong>Heading:</strong> direction the nose points clockwise from North. <strong>Track:</strong> actual horizontal ground path flown. <strong>Bearing:</strong> clockwise direction from North (True or Magnetic) toward a station or target.",
+              answerZh: "航向指机头方向；航迹指飞机在地面上的实际轨迹方向；方位指从北基准指向台站/目标的角度。"
+            },
+            {
+              id: "td2-ex3-d",
+              code: "TD2 · Ex.3D",
+              promptEn: "Give the relative bearing (<code>RB</code>) for an object directly behind the aircraft.",
+              promptZh: "正后方目标的相对方位是多少？",
+              answerEn: "\\(\\text{RB} = \\mathbf{180^\\circ}\\).",
+              answerZh: "正后方即相对机头顺时针 180°。"
+            }
+          ]
+        },
+        {
+          groupId: "td2-ex4",
+          titleEn: "Exercise 4 — True, Magnetic and Compass References",
+          titleZh: "练习 4 — 真北、磁北、罗北三北转换链",
+          timeLabel: "25 min",
+          labLink: { href: "#mod-3", label: "Open Lab 03 Three Norths →" },
+          items: [
+            {
+              id: "td2-ex4-a",
+              code: "TD2 · Ex.4A",
+              promptEn: "Define <strong>magnetic variation</strong> (<code>Var / Dm</code>) and <strong>compass deviation</strong> (<code>Dev / d</code>).",
+              promptZh: "定义磁差（Variation）与罗差（Deviation）。",
+              answerEn: "<strong>Magnetic Variation:</strong> angle between True North and Magnetic North caused by Earth's geomagnetic field (East +, West −). <strong>Compass Deviation:</strong> angle between Magnetic North and Compass North caused by aircraft metal structures, engines, and electrical currents.",
+              answerZh: "磁差是真北与磁北之间的夹角（地磁场引起，东+西−）；罗差是磁北与罗北之间的夹角（机身金属与机载电流引起）。"
+            },
+            {
+              id: "td2-ex4-b",
+              code: "TD2 · Ex.4B",
+              promptEn: "Complete the reference sequence: <code>True → ____ → Magnetic → ____ → Compass</code>.",
+              promptZh: "补全换算链：True → ____ → Magnetic → ____ → Compass。",
+              answerEn: "<code>True → <strong>Variation (Dm)</strong> → Magnetic → <strong>Deviation (d)</strong> → Compass</code>. Formulas: \\(\\text{MT} = \\text{TT} - \\text{Var}\\), \\(\\text{CH} = \\text{MH} - \\text{Dev}\\).",
+              answerZh: "True → Variation（磁差）→ Magnetic → Deviation（罗差）→ Compass。"
+            },
+            {
+              id: "td2-ex4-c",
+              code: "TD2 · Ex.4C",
+              promptEn: "Explain why a compass indication may not exactly match true heading.",
+              promptZh: "解释为什么座舱磁罗盘读数通常不等于真航向。",
+              answerEn: "A magnetic compass aligns with the disturbed local magnetic field inside the cockpit, so it differs from True North by <strong>both</strong> local geomagnetic Variation and aircraft Compass Deviation.",
+              answerZh: "罗盘对齐的是受机身干扰的“局部罗北”，它与真北之间同时隔着地区磁差和飞机罗差。"
+            }
+          ]
+        },
+        {
+          groupId: "td2-ex5",
+          titleEn: "Exercise 5 & Exit Ticket — Projections and Key Contrasts",
+          titleZh: "练习 5 与课堂小结 — 地图投影特性与核心概念对比",
+          timeLabel: "25 min",
+          labLink: { href: "#mod-5", label: "Open Lab 06 Projections →" },
+          items: [
+            {
+              id: "td2-ex5-a",
+              code: "TD2 · Ex.5A",
+              promptEn: "Match <code>Mercator</code>, <code>Lambert Conformal Conic</code>, and <code>stereographic</code> to: <code>(i)</code> mid-latitude aeronautical charts; <code>(ii)</code> rhumb lines appear straight; <code>(iii)</code> polar/high-latitude applications.",
+              promptZh: "将三种地图投影与典型用途进行配对。",
+              answerEn: "<strong>(i)</strong> <code>Lambert Conformal Conic</code> · <strong>(ii)</strong> <code>Mercator</code> · <strong>(iii)</strong> <code>Stereographic</code>.",
+              answerZh: "(i) 兰伯特等角圆锥投影（中纬度航图）；(ii) 墨卡托投影（等角线为直线）；(iii) 球极平面投影（高纬/极区）。"
+            },
+            {
+              id: "td2-ex5-b",
+              code: "TD2 · Ex.5B",
+              promptEn: "A flight departs at <code>16:20 UTC</code> and lasts <code>2 h 15 min</code>. Find <code>ETA UTC</code>.",
+              promptZh: "16:20 UTC 起飞，飞行 2 小时 15 分钟，求到达时间 UTC。",
+              answerEn: "\\(16:20\\text{ UTC} + 2\\text{ h }15\\text{ min} = \\mathbf{18:35\\text{ UTC}}\\).",
+              answerZh: "18:35 UTC。"
+            },
+            {
+              id: "td2-ex5-c",
+              code: "TD2 · Ex.5C",
+              promptEn: "Explain why a flat chart cannot preserve every geometric property of the Earth.",
+              promptZh: "解释为什么平面航图无法同时保真地球的全部几何性质。",
+              answerEn: "Earth's curved spherical/ellipsoidal surface is non-developable: flattening it onto a 2D plane inevitably introduces distortion. A projection can preserve angles locally (<em>conformal</em>) or areas, or scale along selected standard parallels, but never all geometric properties everywhere simultaneously.",
+              answerZh: "球面/椭球面是不可展曲面，展开成平面必然产生畸变，只能局部保角、保面积或保某条基准线距离，不可能全部保真。"
+            },
+            {
+              id: "td2-exit",
+              code: "TD2 · Exit",
+              promptEn: "<strong>Exit Ticket:</strong> State one clear difference between <strong>heading</strong> and <strong>track</strong>, and one clear difference between <strong>variation</strong> and <strong>deviation</strong>.",
+              promptZh: "清晰对比「航向 vs 航迹」以及「磁差 vs 罗差」。",
+              answerEn: "<strong>Heading</strong> is nose direction through the air, whereas <strong>Track</strong> is actual path over the ground (differing by wind drift). <strong>Variation</strong> is Earth's geomagnetic offset (geographic, read from charts), whereas <strong>Deviation</strong> is aircraft magnetic disturbance (airframe-specific, read from cockpit card).",
+              answerZh: "航向对空气（机头指向），航迹对地面（差一个偏流角）；磁差来自地球磁场（查航图），罗差来自飞机自身磁干扰（查罗差卡）。"
+            }
+          ]
+        }
+      ]
+    },
+
+    td3: {
+      id: "td3",
+      shortLabel: "TD 3 · Wind & IFR",
+      titleEn: "TD 3 — Distance, Wind, Speed and IFR Routes",
+      titleZh: "TD 3 — 大圆/等角线、速度三角形、侧风修正与 IFR 航线结构",
+      coverage: "Class 4; selected Class 5 · 180 min",
+      groups: [
+        {
+          groupId: "td3-ex1",
+          titleEn: "Exercise 1 — Great Circle or Rhumb Line?",
+          titleZh: "练习 1 — 大圆航线与等角线几何辨析",
+          timeLabel: "20 min",
+          labLink: { href: "#mod-2", label: "Open Lab 02A 3D/2D Unfold →" },
+          items: [
+            {
+              id: "td3-ex1-a",
+              code: "TD3 · Ex.1A",
+              promptEn: "Define a <strong>great-circle route</strong> and a <strong>rhumb line</strong>.",
+              promptZh: "定义大圆航线（Great Circle）与等角线/恒向线（Rhumb Line）。",
+              answerEn: "<strong>Great Circle (Orthodromy):</strong> intersection of a sphere with a plane passing through Earth's center (heading varies along track). <strong>Rhumb Line (Loxodrome):</strong> curve crossing every meridian at the exact same constant angle.",
+              answerZh: "大圆：过球心平面截球面所得圆弧，方向角不断变化；等角线：与所有经线保持相同交角的曲线（可保持固定航向）。"
+            },
+            {
+              id: "td3-ex1-b",
+              code: "TD3 · Ex.1B",
+              promptEn: "Which is the shortest path between two points on a sphere?",
+              promptZh: "球面上两点之间的最短路径是哪一种？",
+              answerEn: "The <strong>Great-Circle route</strong> (minor arc).",
+              answerZh: "大圆航线（劣弧）。"
+            },
+            {
+              id: "td3-ex1-c",
+              code: "TD3 · Ex.1C",
+              promptEn: "Which route crosses successive meridians at a constant angle?",
+              promptZh: "哪一种航线以恒定角度穿越各条经线？",
+              answerEn: "The <strong>Rhumb line (Loxodrome)</strong>.",
+              answerZh: "等角线（恒向线）。"
+            },
+            {
+              id: "td3-ex1-d",
+              code: "TD3 · Ex.1D",
+              promptEn: "Explain why the two routes may look different on different chart projections.",
+              promptZh: "解释为什么大圆与等角线在不同投影航图上的形状完全不同。",
+              answerEn: "On <strong>Mercator</strong> charts, meridians are parallel so a <strong>rhumb line is straight</strong> while a great circle curves toward the pole. On <strong>Lambert Conformal Conic</strong> charts, converging meridians make a <strong>great circle nearly straight</strong> while a rhumb line curves toward the Equator.",
+              answerZh: "墨卡托图经线平行，等角线是直线而大圆向极点弯曲；兰伯特图经线收敛，大圆近似直线而等角线向赤道弯曲。"
+            }
+          ]
+        },
+        {
+          groupId: "td3-ex2",
+          titleEn: "Exercise 2 — TAS, Wind, Ground Speed and Time",
+          titleZh: "练习 2 — 真空速、顺逆风与地速/耗时计算",
+          timeLabel: "30 min",
+          contextEn: "Assume the wind is directly along the route for parts A–C.",
+          contextZh: "A–C 题假定风向与航线完全共线。",
+          items: [
+            {
+              id: "td3-ex2-a",
+              code: "TD3 · Ex.2A",
+              promptEn: "<code>TAS</code> is <code>140 kt</code> with a <code>20 kt</code> headwind. Estimate <code>GS</code>.",
+              promptZh: "TAS 140 kt 遇 20 kt 顶风，求地速 GS。",
+              answerEn: "\\(\\text{GS} = 140 - 20 = \\mathbf{120\\text{ kt}}\\).",
+              answerZh: "140 − 20 = 120 kt。"
+            },
+            {
+              id: "td3-ex2-b",
+              code: "TD3 · Ex.2B",
+              promptEn: "<code>TAS</code> is <code>140 kt</code> with a <code>20 kt</code> tailwind. Estimate <code>GS</code>.",
+              promptZh: "TAS 140 kt 遇 20 kt 顺风，求地速 GS。",
+              answerEn: "\\(\\text{GS} = 140 + 20 = \\mathbf{160\\text{ kt}}\\).",
+              answerZh: "140 + 20 = 160 kt。"
+            },
+            {
+              id: "td3-ex2-c",
+              code: "TD3 · Ex.2C",
+              promptEn: "At a <code>GS</code> of <code>120 kt</code>, how long will <code>90 NM</code> take?",
+              promptZh: "GS = 120 kt 飞行 90 NM 需要多久？",
+              answerEn: "\\(t = \\dfrac{90\\text{ NM}}{120\\text{ kt}} = 0.75\\text{ h} = \\mathbf{45\\text{ min}}\\).",
+              answerZh: "90 ÷ 120 = 0.75 h = 45 分钟。"
+            },
+            {
+              id: "td3-ex2-d",
+              code: "TD3 · Ex.2D",
+              promptEn: "An aircraft covers <code>175 NM</code> in <code>1 h 15 min</code>. Calculate average <code>GS</code>.",
+              promptZh: "飞机在 1 小时 15 分钟内飞了 175 NM，计算平均地速 GS。",
+              answerEn: "\\(1\\text{ h }15\\text{ min} = 1.25\\text{ h} \\Rightarrow \\text{GS} = \\dfrac{175\\text{ NM}}{1.25\\text{ h}} = \\mathbf{140\\text{ kt}}\\).",
+              answerZh: "1.25 小时除 175 NM 得平均地速 140 kt。"
+            },
+            {
+              id: "td3-ex2-e",
+              code: "TD3 · Ex.2E",
+              promptEn: "State the likely effect of a crosswind on track.",
+              promptZh: "说明侧风对地面航迹的影响。",
+              answerEn: "A crosswind pushes the aircraft laterally downwind off its intended route (<strong>drift</strong>), requiring the pilot to steer into the wind by a <strong>Wind Correction Angle (WCA)</strong> to maintain track, while slightly reducing GS.",
+              answerZh: "侧风会使飞机向下风向发生横向偏流，必须顶风修正一个风修正角（WCA）才能保持航迹，同时会轻微降低地速。"
+            }
+          ]
+        },
+        {
+          groupId: "td3-ex3",
+          titleEn: "Exercise 3 — Triangle of Velocities & Wind Correction",
+          titleZh: "练习 3 — 经典正南正侧风速度三角形计算（Lab 05 联动预设）",
+          timeLabel: "45 min",
+          contextEn: "<strong>Training case:</strong> <code>TAS = 140 kt</code>; desired track <code>090°</code>; wind <code>180° / 20 kt</code> (<em>wind reported as direction FROM which it blows</em>).",
+          contextZh: "训练算例：TAS 140 kt，期望航迹 090°，风 180°/20 kt（气象风向为来向）。",
+          labLink: { href: "#mod-4", label: "Open Lab 05 (Click TD 3 Ex.3 Preset) →" },
+          items: [
+            {
+              id: "td3-ex3-ab",
+              code: "TD3 · Ex.3A–B",
+              promptEn: "Describe/sketch the desired eastbound ground track and the wind vector.",
+              promptZh: "画图说明期望航迹向量与风向量的指向。",
+              answerEn: "The desired ground track vector points <strong>East (<code>090°</code>)</strong>. Wind reported as <code>180°/20 kt</code> blows <strong>FROM South (180°) TOWARD North (<code>000°</code>)</strong> with magnitude <code>20 kt</code>.",
+              answerZh: "期望地速矢量指向正东 090°；来向 180° 的风，其矢量指向正北 000°，长度代表 20 kt。"
+            },
+            {
+              id: "td3-ex3-c",
+              code: "TD3 · Ex.3C",
+              promptEn: "Explain qualitatively which way the aircraft must point to maintain an eastbound track.",
+              promptZh: "定性判断飞机机头必须向哪一侧修正以保持正东航迹。",
+              answerEn: "Because the southerly wind pushes the aircraft northward (left of <code>090°</code>), the pilot must steer <strong>RIGHT (south of east, &gt; 090°)</strong> into the wind.",
+              answerZh: "南风把飞机往北（航迹左侧）吹偏，因此必须向右转（往南迎风修，航向 > 090°）。"
+            },
+            {
+              id: "td3-ex3-d",
+              code: "TD3 · Ex.3D",
+              promptEn: "Estimate the Wind Correction Angle using \\(\\sin(\\text{WCA}) \\approx \\text{crosswind}/\\text{TAS}\\) (treat <code>20 kt</code> as crosswind component).",
+              promptZh: "用正弦近似估算风修正角 WCA 与应飞航向。",
+              answerEn: "\\(\\sin(\\text{WCA}) \\approx \\dfrac{20}{140} \\approx 0.1429 \\Rightarrow \\text{WCA} \\approx \\mathbf{+8.2^\\circ}\\). Required Heading: \\(090^\\circ + 8.2^\\circ \\approx \\mathbf{098^\\circ}\\). <em>(Mental check: \\(F_b = 60/140 \\approx 0.43\\text{ min/NM} \\Rightarrow X_m = 0.43 \\times 20 \\approx 8.6^\\circ\\).)</em>",
+              answerZh: "sin(WCA) ≈ 20/140 ≈ 0.143 ⇒ WCA ≈ +8.2°，故应飞航向约为 098°。"
+            },
+            {
+              id: "td3-ex3-e",
+              code: "TD3 · Ex.3E",
+              promptEn: "Estimate <code>GS</code>, noting that this wind is predominantly crosswind.",
+              promptZh: "估算此正侧风条件下的地速 GS。",
+              answerEn: "Since the wind is \\(90^\\circ\\) perpendicular to track, \\(\\text{GS} = \\sqrt{140^2 - 20^2} = 140\\cos(8.2^\\circ) \\approx \\mathbf{138.6\\text{ kt}}\\) (slightly less than <code>TAS = 140 kt</code>).",
+              answerZh: "正侧风下，地速略小于真空速：GS = 140 × cos(8.2°) ≈ 138.6 kt。"
+            }
+          ]
+        },
+        {
+          groupId: "td3-ex4",
+          titleEn: "Exercise 4 — IFR Route Structure & Chart Projections",
+          titleZh: "练习 4 — IFR 六阶段航路排序、SID/STAR 与投影应用",
+          timeLabel: "25 min",
+          items: [
+            {
+              id: "td3-ex4-a",
+              code: "TD3 · Ex.4A",
+              promptEn: "Put these in the normal sequence: <code>approach</code>, <code>en-route</code>, <code>SID</code>, <code>airport/runway departure</code>, <code>STAR</code>, <code>destination runway</code>.",
+              promptZh: "将 IFR 飞行的六个阶段按正常飞行顺序排列。",
+              answerEn: "<code>Airport/runway departure → SID → En-route → STAR → Approach → Destination runway</code>.",
+              answerZh: "起飞机场/跑道离场 → SID 标准仪表离场 → En-route 航路巡航 → STAR 标准进场 → Approach 仪表进近 → 目的跑道。"
+            },
+            {
+              id: "td3-ex4-b",
+              code: "TD3 · Ex.4B",
+              promptEn: "Define <code>SID</code> and <code>STAR</code>.",
+              promptZh: "写出 SID 和 STAR 的全称与作用定义。",
+              answerEn: "<strong>SID (Standard Instrument Departure):</strong> published IFR departure route connecting the departure runway to the en-route airway structure. <strong>STAR (Standard Terminal Arrival Route):</strong> published IFR arrival route connecting en-route airways to the Initial Approach Fix (IAF).",
+              answerZh: "SID（标准仪表离场）：连接起飞跑道与高空航路；STAR（标准终端进场）：连接高空航路与起始进近定位点 IAF。"
+            },
+            {
+              id: "td3-ex4-c",
+              code: "TD3 · Ex.4C",
+              promptEn: "Match <code>Mercator</code>, <code>Lambert Conformal Conic</code> and <code>stereographic</code> with their key introductory uses.",
+              promptZh: "归纳三种投影在航空导航中的主要使用区域与用途。",
+              answerEn: "<strong>Mercator:</strong> low/equatorial zones &amp; straight rhumb-line courses. <strong>Lambert Conformal Conic:</strong> mid-latitude aeronautical charts (France/Europe, near-straight great circles). <strong>Stereographic:</strong> polar &amp; high-latitude routes.",
+              answerZh: "墨卡托（低纬/等角线）、兰伯特（中纬航图/接近大圆）、球极平面（极地/高纬）。"
+            },
+            {
+              id: "td3-ex4-d",
+              code: "TD3 · Ex.4D",
+              promptEn: "Explain why a chart projection is selected according to region and task.",
+              promptZh: "说明为什么航图投影的选择取决于运行区域与导航任务。",
+              answerEn: "No flat map is distortion-free globally. Selecting the projection suited to the operating latitude band (low, mid, polar) and navigation method (rhumb vs. great circle) keeps angle and scale errors negligible.",
+              answerZh: "任何平面图都有畸变，根据纬度带（低/中/极地）和导航方式（等角/大圆）选用匹配投影，可将测角和测距误差压到最小。"
+            }
+          ]
+        },
+        {
+          groupId: "td3-ex5",
+          titleEn: "Exercise 5 & Exit Ticket — Simplified IFR Route Planning",
+          titleZh: "练习 5 与课堂小结 — 简化 IFR 航路累加计时与迎风修正原则",
+          timeLabel: "25 min",
+          contextEn: "A simplified IFR route is: <code>Airport A → SID → WPT 1 → WPT 2 → WPT 3 → STAR → approach → Airport B</code>. Leg distances are <code>35 NM, 48 NM, 62 NM, 25 NM</code> for the four en-route legs (<code>GS = 150 kt</code>).",
+          contextZh: "简化 IFR 航路四段航路距离分别为 35、48、62、25 NM，GS = 150 kt。",
+          items: [
+            {
+              id: "td3-ex5-a",
+              code: "TD3 · Ex.5A",
+              promptEn: "Calculate the total en-route distance and estimated flight time for those legs.",
+              promptZh: "计算四段总航程以及以 150 kt 飞行的预计耗时。",
+              answerEn: "Total Distance \\(= 35 + 48 + 62 + 25 = \\mathbf{170\\text{ NM}}\\). Time \\(t = \\dfrac{170}{150}\\times 60 = \\mathbf{68\\text{ min} = 1\\text{ h }08\\text{ min}}\\).",
+              answerZh: "总航程 170 NM；飞行时间 (170 ÷ 150) × 60 = 68 min = 1 h 08 min。"
+            },
+            {
+              id: "td3-ex5-b",
+              code: "TD3 · Ex.5B",
+              promptEn: "Identify <strong>two pieces of information</strong>, other than distance, that the pilot must consider.",
+              promptZh: "除航段距离外，列出飞行员还必须考虑的两项以上运行因素。",
+              answerEn: "Any two+: upper winds aloft (affecting GS &amp; WCA); SID &amp; STAR lateral/vertical distances; minimum safe altitudes (MSA) &amp; cruise Flight Level; fuel reserves &amp; alternate airport; local magnetic variation (<code>TT → MT</code>).",
+              answerZh: "高空风对地速/偏流的影响、SID/STAR 本身航段距离、安全高度 MSA/巡航高度层、备用油与备降场等。"
+            },
+            {
+              id: "td3-exit",
+              code: "TD3 · Exit",
+              promptEn: "<strong>Exit Ticket:</strong> Explain in one sentence why a pilot should not simply point directly at the destination when wind is present.",
+              promptZh: "一句话解释有风时为什么不能直接把机头对准目的地。",
+              answerEn: "Pointing directly at the destination ignores crosswind drift, pushing the aircraft downwind into a curved pursuit trajectory; the pilot must apply a wind correction angle (WCA) into the wind so the ground track stays on course.",
+              answerZh: "机头直指目的地会不断被侧风吹偏成“狗追兔子”弧线，必须向来风方向预留偏流修正角 WCA 才能保持直线航迹。"
+            }
+          ]
+        }
+      ]
+    },
+
+    td4: {
+      id: "td4",
+      shortLabel: "TD 4 · Exam Part 2 Model",
+      titleEn: "TD 4 — Integrated Flight Navigation: Point A to Point B",
+      titleZh: "TD 4 — 综合航行大题母版（气压高度、升降速率与 A→B 全流程八问）",
+      coverage: "Class 6 integrating Classes 1–5 · 180 min",
+      groups: [
+        {
+          groupId: "td4-ex1",
+          titleEn: "Exercise 1 — Altimetry and Vertical References",
+          titleZh: "练习 1 — 几何与气压高度、QNH 与 STD 1013.25 hPa",
+          timeLabel: "20 min",
+          labLink: { href: "#mod-6", label: "Open Lab 08 Altimetry →" },
+          items: [
+            {
+              id: "td4-ex1-a",
+              code: "TD4 · Ex.1A",
+              promptEn: "Define <strong>geometric altitude</strong> and <strong>barometric altitude</strong>.",
+              promptZh: "定义几何高度（Geometric）与气压高度（Barometric）。",
+              answerEn: "<strong>Geometric altitude:</strong> actual physical vertical distance above a datum (e.g., GNSS height above WGS-84 ellipsoid or Radio Altimeter AGL above terrain). <strong>Barometric altitude:</strong> altitude inferred from static atmospheric pressure via the ISA pressure–altitude law.",
+              answerZh: "几何高度是物理实测垂直距离（如无线电高度表 AGL 或 GNSS）；气压高度是由静压经 ISA 律换算出的高度。"
+            },
+            {
+              id: "td4-ex1-b",
+              code: "TD4 · Ex.1B",
+              promptEn: "What is <code>QNH</code> used for at an introductory level?",
+              promptZh: "说明 QNH 拨正值的用途。",
+              answerEn: "<code>QNH</code> is the sea-level pressure setting used below Transition Altitude (TA) so that an altimeter reads <strong>Altitude (AMSL)</strong> and displays airfield elevation when parked on the runway.",
+              answerZh: "用于过渡高度 TA 以下，使高度表显示海平面高程（AMSL），落地时指示本场标高。"
+            },
+            {
+              id: "td4-ex1-c",
+              code: "TD4 · Ex.1C",
+              promptEn: "What is the standard pressure setting, in <code>hPa</code>, associated with <code>STD</code>?",
+              promptZh: "写出 STD 标准气压拨正值（hPa）。",
+              answerEn: "<strong><code>1013.25 hPa</code></strong> (<code>29.92 inHg</code>).",
+              answerZh: "1013.25 hPa。"
+            },
+            {
+              id: "td4-ex1-d",
+              code: "TD4 · Ex.1D",
+              promptEn: "Complete: <code>QNH</code> is associated with <code>____</code>; <code>STD</code> is associated with <code>____</code>.",
+              promptZh: "填空：QNH 对应 ____；STD 对应 ____。",
+              answerEn: "<code>QNH</code> → <strong>Altitude (AMSL, ft)</strong>; <code>STD</code> → <strong>Flight Level (FL)</strong>.",
+              answerZh: "QNH 对应 Altitude（海平面高/ft）；STD 对应 Flight Level（飞行高度层 FL）。"
+            },
+            {
+              id: "td4-ex1-e",
+              code: "TD4 · Ex.1E",
+              promptEn: "Explain why pressure altitude is a useful reference concept in aviation.",
+              promptZh: "解释为什么在航空中引入气压高度/标准等压面如此重要。",
+              answerEn: "When all cruising aircraft above TA dial the exact same <code>1013.25 hPa</code> (STD) datum, everyone flies on identical pressure isobars — guaranteeing safe vertical separation across regions without constant QNH resets.",
+              answerZh: "高空所有飞机统一拨正 1013.25 hPa 后都以同一等压面为基准，无需随地面气象频繁调表即可可靠维持垂直间隔。"
+            }
+          ]
+        },
+        {
+          groupId: "td4-ex2",
+          titleEn: "Exercise 2 — Vertical Speed & Planning Calculations",
+          titleZh: "练习 2 — 垂直速度与爬升/下降时间估算",
+          timeLabel: "20 min",
+          labLink: { href: "#mod-6", label: "Open Lab 09 VNAV →" },
+          items: [
+            {
+              id: "td4-ex2-a",
+              code: "TD4 · Ex.2A",
+              promptEn: "An aircraft must climb <code>6,000 ft</code> at <code>1,000 ft/min</code>. Estimate climb time.",
+              promptZh: "以 1,000 ft/min 爬升 6,000 ft，估算所需时间。",
+              answerEn: "\\(t = \\dfrac{6\\,000\\text{ ft}}{1\\,000\\text{ ft/min}} = \\mathbf{6\\text{ min}}\\).",
+              answerZh: "6 分钟。"
+            },
+            {
+              id: "td4-ex2-b",
+              code: "TD4 · Ex.2B",
+              promptEn: "An aircraft descends <code>4,500 ft</code> at <code>1,500 ft/min</code>. Estimate descent time.",
+              promptZh: "以 1,500 ft/min 下降 4,500 ft，估算所需时间。",
+              answerEn: "\\(t = \\dfrac{4\\,500\\text{ ft}}{1\\,500\\text{ ft/min}} = \\mathbf{3\\text{ min}}\\).",
+              answerZh: "3 分钟。"
+            },
+            {
+              id: "td4-ex2-c",
+              code: "TD4 · Ex.2C",
+              promptEn: "A climb takes <code>8 minutes</code> at an average <code>750 ft/min</code>. Estimate the altitude gained.",
+              promptZh: "以平均 750 ft/min 爬升 8 分钟，共上升多少英尺？",
+              answerEn: "\\(\\Delta h = 8\\text{ min} \\times 750\\text{ ft/min} = \\mathbf{6\\,000\\text{ ft}}\\).",
+              answerZh: "8 × 750 = 6,000 ft。"
+            },
+            {
+              id: "td4-ex2-d",
+              code: "TD4 · Ex.2D",
+              promptEn: "Explain why these are approximate planning calculations.",
+              promptZh: "解释为什么这些计算只属于近似规划值。",
+              answerEn: "Actual climb/descent performance varies continuously with altitude, air density, non-ISA temperature, aircraft mass, flap/gear configuration changes, and ATC speed/step-climb constraints.",
+              answerZh: "实际升降率受高度、空气密度、温度偏差、重量变化、构型转换及 ATC 限制影响而动态变化。"
+            }
+          ]
+        },
+        {
+          groupId: "td4-ex3",
+          titleEn: "Exercise 3 — Integrated A → B Scenario (8-Task Exam Part 2 Model)",
+          titleZh: "练习 3 — 完整 A→B 综合航行大题（拆解 8 步逐问练习 · 期末 Part 2 母版）",
+          timeLabel: "60 min",
+          contextEn: "<strong>Scenario:</strong> Dep A: <code>31°12′ N, 121°30′ E</code> → Dest B: <code>30°00′ N, 123°00′ E</code> · Planned route distance: <code>100 NM</code> · <code>TAS = 150 kt</code> · Wind: <code>330° / 20 kt</code> · Desired track: <code>120°</code> · Cruise: <code>FL 180</code> · Dep: <code>02:20 UTC</code> · Dep QNH: <code>1008 hPa</code> (STD <code>1013.25 hPa</code>).",
+          contextZh: "已知条件：A (31°12′N, 121°30′E) → B (30°00′N, 123°00′E)，距离 100 NM，TAS 150 kt，风 330°/20 kt，航迹 120°，巡航 FL 180，02:20 UTC 出发，离场 QNH 1008 hPa。",
+          labLink: { href: "#mod-4", label: "Open Lab 05 (Click TD 4 Ex.3 Preset) →" },
+          items: [
+            {
+              id: "td4-ex3-1",
+              code: "TD4 · Ex.3 (1)",
+              promptEn: "State the coordinates of <code>A</code> and <code>B</code> and identify their hemispheres.",
+              promptZh: "写出 A、B 两点坐标并指明其所属南北与东西半球。",
+              answerEn: "<code>A: 31°12′ N, 121°30′ E</code> and <code>B: 30°00′ N, 123°00′ E</code> — both points lie in the <strong>Northern Hemisphere</strong> and <strong>Eastern Hemisphere</strong>.",
+              answerZh: "A 与 B 均位于北半球、东半球。"
+            },
+            {
+              id: "td4-ex3-2",
+              code: "TD4 · Ex.3 (2)",
+              promptEn: "Calculate the no-wind flight time for <code>100 NM</code> at <code>150 kt</code>.",
+              promptZh: "计算无风条件下的预计飞行时间。",
+              answerEn: "\\(T_{\\text{nw}} = \\dfrac{100\\text{ NM}}{150\\text{ kt}} \\times 60 = \\mathbf{40\\text{ min}}\\) (base factor \\(F_b = 60/150 = 0.40\\text{ min/NM}\\)).",
+              answerZh: "无风时间 (100 ÷ 150) × 60 = 40 min（Fb = 0.40 min/NM）。"
+            },
+            {
+              id: "td4-ex3-3",
+              code: "TD4 · Ex.3 (3)",
+              promptEn: "Assess qualitatively whether the wind (<code>330°/20 kt</code>) has a headwind/tailwind and crosswind component relative to track <code>120°</code>. State the likely need for heading correction.",
+              promptZh: "定性判断 330°/20 kt 风对 120° 航迹的顺逆风与侧风性质，以及机头修正方向。",
+              answerEn: "Wind from <code>330°</code> blows <strong>toward <code>150°</code></strong>, which is <code>30°</code> off the aft-left quarter relative to track <code>120°</code>. Therefore it produces a <strong>strong tailwind + left crosswind</strong> (pushing the aircraft right), so the pilot must steer <strong>LEFT</strong> into the wind (Heading &lt; <code>120°</code>).",
+              answerZh: "330° 来风吹向 150°，与 120° 航迹成左后侧 30° 夹角，属「顺风 + 左侧风」，飞机向右偏，需向左（Heading < 120°）迎风修正。"
+            },
+            {
+              id: "td4-ex3-4",
+              code: "TD4 · Ex.3 (4)",
+              promptEn: "Calculate an approximate <code>GS</code> (and heading) using a vector sketch or reasonable component estimate; state assumptions.",
+              promptZh: "估算有风地速 GS 与应飞航向，并写明前提假设。",
+              answerEn: "\\(V_{\\text{eff}} = +20\\cos 30^\\circ \\approx +17.3\\text{ kt}\\) (tailwind); \\(V_t = 20\\sin 30^\\circ = 10\\text{ kt}\\) (left crosswind). \\(\\text{WCA} = -\\arcsin(10/150) \\approx -3.8^\\circ \\Rightarrow \\mathbf{\\text{HDG} \\approx 116^\\circ}\\); \\(\\mathbf{\\text{GS}} = 150\\cos 3.8^\\circ + 17.3 \\approx \\mathbf{167\\text{ kt}}\\) (mental: \\(150 + 17 = 167\\)). Assumptions: constant cruise TAS and uniform wind aloft.",
+              answerZh: "有效顺风 +17.3 kt，侧风 10 kt；WCA ≈ −3.8° ⇒ 航向约 116°，GS ≈ 167 kt（假设巡航高度风向风速与 TAS 恒定）。"
+            },
+            {
+              id: "td4-ex3-5",
+              code: "TD4 · Ex.3 (5)",
+              promptEn: "Estimate en-route time using your <code>GS</code> and calculate <code>ETA UTC</code>.",
+              promptZh: "用估算地速计算航路耗时与到达时刻 ETA UTC。",
+              answerEn: "\\(t = \\dfrac{100\\text{ NM}}{167\\text{ kt}} \\times 60 \\approx \\mathbf{36\\text{ min}}\\). \\(\\text{ETA} = 02:20\\text{ UTC} + 36\\text{ min} = \\mathbf{02:56\\text{ UTC}}\\).",
+              answerZh: "耗时 (100 ÷ 167) × 60 ≈ 36 min；ETA = 02:56 UTC。"
+            },
+            {
+              id: "td4-ex3-6",
+              code: "TD4 · Ex.3 (6)",
+              promptEn: "State what <code>FL 180</code> means in the context of <code>STD</code>, without converting it to geometric altitude.",
+              promptZh: "解释在 STD 基准下 FL 180 的物理含义（不要换算成几何高度）。",
+              answerEn: "<code>FL 180</code> means cruising on the <strong>18,000 ft pressure-altitude isobar</strong> referenced to <strong><code>STD 1013.25 hPa</code></strong> (above Transition Altitude, local departure <code>QNH 1008 hPa</code> is NOT set).",
+              answerZh: "代表飞在以标准海平面气压 1013.25 hPa 为零点的 18,000 ft 气压等压面上（不再使用离场 QNH 1008）。"
+            },
+            {
+              id: "td4-ex3-7",
+              code: "TD4 · Ex.3 (7)",
+              promptEn: "Identify which parameters belong to <code>LNAV</code> and which belong to <code>VNAV</code>.",
+              promptZh: "将本题参数划分为 LNAV 与 VNAV 两类。",
+              answerEn: "<strong>LNAV:</strong> coordinates <code>A/B</code>, distance <code>100 NM</code>, track <code>120°</code>, heading <code>116°</code>, GS <code>167 kt</code>. <strong>VNAV:</strong> cruise <code>FL 180</code>, <code>QNH 1008 hPa</code> vs <code>STD</code>, climb/descent TOD &amp; vertical speed \\(V_z\\).",
+              answerZh: "LNAV 管经纬度/距离/航迹/航向/地速；VNAV 管 FL 180、QNH/STD 基准切换与升降剖面。"
+            },
+            {
+              id: "td4-ex3-8",
+              code: "TD4 · Ex.3 (8)",
+              promptEn: "List at least three assumptions or missing operational details that would need verification before a real flight.",
+              promptZh: "列出至少三条实飞前必须核实的假设或缺失运行信息。",
+              answerEn: "Any 3+: (1) Climb/descent time, distance (<code>TOD = Δh/300</code>) and fuel burn; (2) Local <strong>Magnetic Variation</strong> (converting True Track 120° to Magnetic Track); (3) <code>SID/STAR</code> route distances &amp; ATC clearances; (4) Non-standard <code>OAT</code> temperature error; (5) Wind variations with altitude &amp; alternate/reserve fuel.",
+              answerZh: "必答踩分点：爬升/下降段耗时与 TOD、当地磁差 Dm、SID/STAR 离进场航段、非标准气温偏差以及备用油/备降场。"
+            }
+          ]
+        },
+        {
+          groupId: "td4-ex4",
+          titleEn: "Exercise 4 — Route and Systems Integration",
+          titleZh: "练习 4 — IFR 终端/航路段划分、导航源备份与进近三维协同",
+          timeLabel: "25 min",
+          contextEn: "A simplified IFR flight is: <code>Airport A → SID → WPT 1 → WPT 2 → STAR → instrument approach → Airport B</code>.",
+          contextZh: "IFR 航路结构：机场 A → SID → WPT 1 → WPT 2 → STAR → 仪表进近 → 机场 B。",
+          items: [
+            {
+              id: "td4-ex4-a",
+              code: "TD4 · Ex.4A",
+              promptEn: "Identify the terminal and en-route portions.",
+              promptZh: "区分终端区航段与高空航路段。",
+              answerEn: "<strong>Terminal portions:</strong> <code>SID</code>, <code>STAR</code>, and <code>instrument approach</code>. <strong>En-route portion:</strong> airway between <code>WPT 1 → WPT 2</code> (from SID exit to STAR entry).",
+              answerZh: "终端区：SID、STAR 与仪表进近；航路段：WPT 1 → WPT 2。"
+            },
+            {
+              id: "td4-ex4-b",
+              code: "TD4 · Ex.4B",
+              promptEn: "State one relevant navigation source/concept for each: (i) <code>WPT tracking</code>; (ii) <code>distance to a fix</code>; (iii) <code>position estimate if GNSS fails</code>; (iv) <code>vertical path on approach</code>.",
+              promptZh: "分别为航点追踪、测距、GNSS 失效定位、进近垂直引导匹配对应导航源。",
+              answerEn: "<ul style='margin:0;padding-left:18px;'><li><strong>WPT tracking:</strong> GNSS / FMS (or VOR radial intersection)</li><li><strong>Distance to fix:</strong> DME (<em>slant range</em>) or GNSS distance</li><li><strong>No-GNSS backup:</strong> IRS/INS (autonomous) updated by ground VOR/DME &amp; Dead Reckoning</li><li><strong>Vertical path:</strong> ILS Glideslope (<code>3.00°</code>), Baro-VNAV/SBAS (3D), or DME stepdown/CDFA table (2D)</li></ul>",
+              answerZh: "航点用 GNSS/FMS；距离用 DME（注意斜距）或 GNSS；无 GNSS 用惯导+地基 VOR/DME+推算；进近垂直用 ILS GS 或 CDFA 查表。"
+            },
+            {
+              id: "td4-ex4-c",
+              code: "TD4 · Ex.4C",
+              promptEn: "Explain the relationship between <code>LNAV</code> and <code>VNAV</code> during an approach.",
+              promptZh: "解释仪表进近阶段 LNAV 与 VNAV 之间的协同关系。",
+              answerEn: "During approach, <strong>LNAV</strong> keeps the aircraft centered on the final approach course (e.g., <code>LOC 303°</code>), while <strong>VNAV</strong> maintains the glidepath angle (e.g., <code>3.00°</code>), stepdown check altitudes, and <code>DA(H)/MDA(H)</code> minima — both must remain within tolerances simultaneously to land safely.",
+              answerZh: "进近中 LNAV 对准跑道中心延伸线（如 303°），VNAV 控制 3.00° 下滑剖面与检查高度，二者必须同时满足限差才能安全着陆。"
+            }
+          ]
+        }
+      ]
+    }
   }
 };
